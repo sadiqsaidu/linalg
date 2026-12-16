@@ -1,2 +1,253 @@
 \chapter{Linear Mappings}\label{ch:09}
-\emph{In preparation.}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~9:
+\begin{itemize}
+  \item the motivating example of block-transform image compression;
+  \item \S9.1 mappings, domain, codomain and range (Defs.~9.1--9.2), with projection and rotation as examples;
+  \item \S9.2 transformation matrices, the definition of linearity (Def.~9.3), the shopping-cart model, ``linear $\iff$ matrix form'' (Thm~9.1), and columns as images of the basis vectors (Thm~9.2);
+  \item \S9.3 composite mappings (Thm~9.3);
+  \item \S9.4 injective, surjective and bijective mappings (Defs.~9.4--9.6), the bijectivity equivalences (Thm~9.4), the inverse mapping (Thm~9.5), and shadows as a non-invertible linear mapping (Exs.~9.7--9.9).
+\end{itemize}
+The textbook does not discuss the kernel of a mapping or changes of basis for mappings explicitly. Exercises that use them build on Chapter~8 and are marked \cumulative{Ch.~8} or \enrichment.
+
+\textbf{Learning objectives.} You should be able to
+\begin{itemize}
+  \item decide whether a mapping is linear, and spot the common traps;
+  \item construct transformation matrices from geometric descriptions via the images of the basis vectors;
+  \item compose and invert linear mappings, keeping track of the order;
+  \item classify mappings as injective, surjective or bijective, and connect this with rank;
+  \item apply linear mappings in graphics, compression and sensor calibration, and judge when a linear model is appropriate.
+\end{itemize}
+
+\textbf{Prerequisites.} Chapter~6 (matrices, inverses, geometric matrices), Chapter~7 (determinants) and Chapter~8 (rank, null space).
+\end{chapteroverview}
+
+% =====================================================================
+\sectionA
+
+\begin{exfound}{CH09-EX01}{1}{Linear or not?}
+Decide which mappings are linear (Def.~9.3). For each linear one, give its matrix; for each other, show a failure of one of the two conditions.
+\begin{enumerate}
+  \item $F(x,y)=(2x-y,\ x+3y)$;
+  \item $F(x,y)=(x+1,\ y)$;
+  \item $F(x,y)=(xy,\ x)$;
+  \item $F(x,y)=(\abs x,\ y)$;
+  \item $F(\vc v)=\vc a\times\vc v$ for a fixed $\vc a\in\R^3$;
+  \item $F(\vc v)=(\vc a\cdot\vc v)\,\vc b$ for fixed $\vc a,\vc b\in\R^3$;
+  \item $F(p)=p'$ (the derivative) on polynomials of degree at most $2$, using the basis $\{1,x,x^2\}$ (ILA Ex.~2.12).
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH09-EX02}{1}{Matrices from pictures}
+Use Thm~9.2 to write down, without calculation, the matrices of the following mappings of the plane: reflection in the line $y=x$; reflection in the $x$-axis; projection onto the $y$-axis; stretching by $3$ in the $y$-direction only; rotation by $-45^\circ$. Then check one of them by applying it to $(1,2)$.
+\end{exfound}
+
+\begin{exfound}{CH09-EX03}{2}{Reflections and projections onto a line}
+Let $\ell_\theta$ be the line through the origin with direction $\vc u=(\cos\theta,\sin\theta)$.
+\begin{enumerate}
+  \item Show that the projection onto $\ell_\theta$ has the matrix $\mx P=\vc u\vc u\T$. Use $\proj{\vc u}{\vc x}=(\vc u\cdot\vc x)\vc u$ (Chapter~3).
+  \item Show that the reflection in $\ell_\theta$ has the matrix $2\mx P-\mx I=\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$, and explain the formula $\mathrm{reflection}=2\,\mathrm{projection}-\mathrm{identity}$ geometrically.
+  \item Write both matrices for the line $y=2x$ with integer entries over a common denominator, and check that $\mx P^2=\mx P$ and that the reflection squared is $\mx I$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH09-EX04}{2}{Composition and inversion}
+\begin{enumerate}
+  \item Let $F$ be ``rotate by $90^\circ$, then double the $x$-coordinate'', and $G$ ``double the $x$-coordinate, then rotate by $90^\circ$''. Find both matrices. Are $F$ and $G$ equal?
+  \item Find the matrix of $F\inv$ in two ways: by inverting the matrix of $F$, and by composing the inverse steps in reverse order.
+  \item For the composite $\mx C$ of ILA Ex.~9.4 (rotate $30^\circ$, then double $x$), compute $\det\mx C$ and $\mx C\inv$. Interpret $\det\mx C$ geometrically.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH09-EX05}{2}{Injective, surjective, bijective}
+Classify each mapping (Defs.~9.4--9.6) and justify.
+\begin{enumerate}
+  \item $F:\R^2\to\R^2$, $F(x,y)=(x+y,\ x-y)$;
+  \item $F:\R^3\to\R^2$, $F(x,y,z)=(x,y)$;
+  \item $F:\R\to\R^2$, $F(x)=(x,2x)$;
+  \item $F:\R^2\to\R^2$, $F(x,y)=(x+2y,\ 2x+4y)$;
+  \item $F:\R\to\R$, $F(x)=x^3$ and $G(x)=x^2$ (non-linear).
+\end{enumerate}
+For the linear ones, relate your answer to the rank and nullity of the matrix.
+\end{exfound}
+
+\begin{exfound}{CH09-EX06}{2}{Shadows under a different sun}[\cumulative{Ch.~7}]
+The ground is the plane $z=0$, and sunlight travels in the direction $-\vc r$ with $\vc r=(1,2,4)$ (the sun is far away in the direction $\vc r$).
+\begin{enumerate}
+  \item Following ILA Ex.~9.7, find the shadow matrix $\mx A$ by computing the shadows of $\vc e_1$, $\vc e_2$ and $\vc e_3$.
+  \item Compute $\det\mx A$, $\rank\mx A$ and the null space. Interpret the null space.
+  \item Show that $\mx A^2=\mx A$ and explain the identity geometrically.
+  \item Is the shadow map an orthogonal projection? Compare $\mx A$ with $\mx A\T$.
+\end{enumerate}
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH09-CON01}{1}{Translations are not linear}
+\begin{enumerate}
+  \item Prove that every linear mapping satisfies $F(\zv)=\zv$, and conclude that a translation by $\vc t\ne\zv$ is not linear.
+  \item Give a non-linear mapping with $F(\zv)=\zv$, so that $F(\zv)=\zv$ is necessary but not sufficient.
+  \item Graphics systems move objects all the time. How do they nevertheless use matrices for translations? (See CH09-APP03.)
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH09-CON02}{2}{The fake-matrix trap}
+ILA notes that $y_1=x_1x_2+x_2$, $y_2=x_1+\e^{x_2}$ can be ``written'' as $\vc y=\begin{psmallmatrix}x_2&1\\1&\e^{x_2}/x_2\end{psmallmatrix}\vc x$.
+\begin{enumerate}
+  \item Explain precisely why this does not make the mapping linear.
+  \item Show that \emph{every} mapping $F:\R^n\to\R^n$ can be written as $F(\vc x)=\mx M(\vc x)\vc x$ for some $\vc x$-dependent matrix when $\vc x\ne\zv$. Hint: try $\mx M(\vc x)=F(\vc x)\vc x\T/\nrm{\vc x}^2$. Why does this make such representations useless for deciding linearity?
+  \item Which properties of a true transformation matrix (Thm~9.2) does the fake matrix violate?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH09-CON03}{2}{Square linear maps are special}
+\begin{enumerate}
+  \item Use the dimension theorem to prove that a linear $F:\R^n\to\R^n$ is injective if and only if it is surjective.
+  \item Show that this fails for non-linear maps: $x\mapsto\e^x$ from $\R$ to $\R$ is injective but not surjective (ILA Ex.~9.5). Find a map from $\R$ to $\R$ that is surjective but not injective.
+  \item Differentiation maps polynomials of degree $\le2$ to polynomials of degree $\le2$. Is it injective? Surjective? Is this consistent with (a)?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH09-CON04}{2}{Is the model linear?}
+ILA's shopping-cart example (Ex.~9.2) warns that linear models are idealisations. For each situation, say whether a linear model is reasonable, over what range, and what breaks it.
+\begin{enumerate}
+  \item The extension of a spring as a function of the applied force.
+  \item The output of an audio amplifier as a function of the input signal.
+  \item Fuel cost as a function of the distance driven, with a bulk discount above $\SI{500}{L}$.
+  \item The pixel colours of a photo after the camera's gamma encoding, as a function of scene brightness.
+\end{enumerate}
+What do engineers mean by ``linearising'' a system about an operating point?
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH09-PROOF01}{1}{Determined by a basis}
+Let $F$ be linear.
+\begin{enumerate}
+  \item Prove that if two linear mappings agree on a basis, they agree everywhere.
+  \item Prove that $F$ maps the line $\{P+t\vc d\}$ to a line or to a single point, and say when each case occurs.
+  \item Prove that $F$ maps the midpoint of $AB$ to the midpoint of $F(A)F(B)$. Is the same true for a non-linear map?
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH09-PROOF02}{2}{Kernel and image}[\cumulative{Ch.~8}]
+For a linear mapping $F:\R^n\to\R^m$, define the kernel $\ker F=\{\vc x:F(\vc x)=\zv\}$ and recall the range $V_F$ (Def.~9.2).
+\begin{enumerate}
+  \item Prove that $\ker F$ and $V_F$ are subspaces, and that for $F(\vc x)=\mx A\vc x$ they are the null space and the column space of $\mx A$.
+  \item Prove that $F$ is injective if and only if $\ker F=\{\zv\}$.
+  \item Restate the dimension theorem (ILA Thm~8.8) in terms of $\dim\ker F$ and $\dim V_F$, and use it to show that $F$ is surjective if and only if $\rank\mx A=m$.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH09-PROOF03}{2}{Two reflections make a rotation}
+Let $\mx Q_\alpha=\begin{psmallmatrix}\cos2\alpha&\sin2\alpha\\\sin2\alpha&-\cos2\alpha\end{psmallmatrix}$ be the reflection in the line at angle $\alpha$ (CH09-EX03).
+\begin{enumerate}
+  \item Prove that $\mx Q_\alpha\mx Q_\beta=\mx R(2(\alpha-\beta))$.
+  \item Deduce that reflections do not commute in general, and find when they do.
+  \item Explain why every rotation of the plane is a product of two reflections, and relate the signs of the determinants.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH09-PROOF04}{3}{Linearity in general dimensions}
+\begin{enumerate}
+  \item ILA proves Thm~9.1 for $2\times2$ and says that ``a similar proof works for any dimensionality''. Write that proof for $F:\R^n\to\R^m$, using $\sum$ notation throughout.
+  \item Prove, without using matrices, that the inverse of a bijective linear mapping is linear.
+  \item Prove that the composite of two linear mappings is linear directly from Def.~9.3, without matrices. Compare with ILA's matrix-based proof of Thm~9.3.
+\end{enumerate}
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH09-PY01}{1}{Watching a map act}
+\begin{pyspec}
+  \item[Mathematical objective] Visualise a linear mapping by its effect on a grid and on the unit circle, and observe that the circle becomes an ellipse (ILA Ex.~10.4).
+  \item[Programming objective] Implement \code{transform\_points(A, pts)}, \code{grid\_lines(n, extent)} and \code{circle\_image\_extremes(A, n=3600)}, which returns the largest and smallest $\nrm{\mx A\vc v}$ over $n$ unit vectors $\vc v$. Plot the original and transformed grid and circle for several matrices.
+  \item[Input] $2\times2$ matrices.
+  \item[Expected output] For a rotation, $(1,1)$; for $\diag(3,\tfrac12)$, $(3,\tfrac12)$; for a shear $\mx H_{xy}(1)$, approximately $(1.618,0.618)$.
+  \item[Constraints] Sampling only; no eigenvalue routines in your implementation.
+  \item[Tests] The three cases above to $10^{-4}$; the product of the extremes equals $\abs{\det\mx A}$ to $10^{-3}$ for random $\mx A$ (seed 20).
+  \item[Extension] Why is the product of the longest and shortest stretch equal to $\abs{\det\mx A}$? (Area of an ellipse: $\pi ab$.)
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH09-PY02}{2}{Probing a black box}
+\begin{pyspec}
+  \item[Mathematical objective] Test linearity empirically, and recover a transformation matrix from the images of the basis vectors (Thm~9.2).
+  \item[Programming objective] Implement \code{is\_linear(F, n, trials=200, seed=0, tol=1e-9)}, which checks additivity and homogeneity on random inputs, and \code{matrix\_of(F, n)}, which returns the matrix with columns $F(\vc e_i)$.
+  \item[Input] A Python function \code{F} taking and returning lists; the dimension $n$.
+  \item[Expected output] The provided black boxes \code{box\_a}, \code{box\_b}, \code{box\_c} are classified correctly, and the recovered matrix reproduces \code{F} on random inputs.
+  \item[Constraints] Use relative tolerances.
+  \item[Tests] \code{is\_linear} returns \code{True} for \code{box\_a} (a hidden matrix) and \code{box\_c} (a cross product), and \code{False} for \code{box\_b} (contains a tiny quadratic term); \code{matrix\_of(box\_a, 3)} reproduces \code{box\_a}.
+  \item[Extension] Can a finite number of random tests ever \emph{prove} linearity? What kind of non-linearity would your test miss?
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH09-PY03}{3}{A block-transform codec}[\enrichment]
+\begin{pyspec}
+  \item[Mathematical objective] Implement ILA Ex.~9.1 with an orthogonal $4\times4$ transform, and see why a bijective transform followed by discarding coefficients compresses an image.
+  \item[Programming objective] With the normalised Walsh--Hadamard matrix $\mx H=\frac12\begin{psmallmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{psmallmatrix}$, implement \code{block\_transform(X)} $=\mx H\mx X\mx H\T$ for $4\times4$ blocks, its inverse, \code{compress(img, keep)} (keep only the \code{keep} largest-magnitude coefficients of each block), and \code{psnr(a, b)}.
+  \item[Input] A grey-scale image with height and width divisible by $4$ (a synthetic one is provided).
+  \item[Expected output] \code{keep=16} reconstructs the image exactly (PSNR $>100$ dB); the PSNR decreases as \code{keep} decreases, while \code{keep=4} still looks good on smooth images.
+  \item[Constraints] Verify that $\mx H$ is orthogonal, and use $\mx H\T$ as the inverse.
+  \item[Tests] Orthogonality; exact reconstruction; PSNR is monotone in \code{keep}; the transform of a stacked block equals $(\mx H\otimes\mx H)\,\mathrm{vec}(\mx X)$, a $16\times16$ matrix acting on a vector as in ILA.
+  \item[Extension] Replace $\mx H$ by the $4\times4$ DCT matrix and compare the PSNR at \code{keep=4}.
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{exapp}{CH09-APP01}{2}{Calibrating an accelerometer}
+A three-axis accelerometer reports $\vc m=\mx A\vc a$ (after bias removal), where $\vc a$ is the true acceleration and $\mx A$ models scale errors and axis misalignment. To calibrate, the sensor is laid on three faces so that gravity ($g=\SI{9.81}{m/s^2}$) points along each of its axes in turn. The readings are
+\[ \vc m^{(1)}=(10.006,\ 0,\ 0.098),\quad \vc m^{(2)}=(0.098,\ 9.614,\ -0.098),\quad \vc m^{(3)}=(-0.294,\ 0.196,\ 10.300). \]
+\begin{enumerate}
+  \item Explain, using Thm~9.2, why these readings determine $\mx A$, and compute $\mx A$.
+  \item Correct the reading $\vc m=(0.5,\ 9.7,\ 1.2)$ to obtain $\vc a$.
+  \item Why must $\mx A$ be invertible for calibration to work, and what physical defect would make it singular?
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH09-APP02}{2}{Rendering shadows}
+\begin{enumerate}
+  \item Use the shadow matrix of CH09-EX06 to compute the shadow of the unit cube $[0,1]^3$ on the ground: project the eight vertices and take their convex hull.
+  \item Compute the area of the shadow, and check it against the formula $\dfrac{\abs{r_x}+\abs{r_y}+\abs{r_z}}{\abs{r_z}}$.
+  \item Explain the formula: the shadow is made up of the shadows of the three visible faces, and the face with normal $\vc e_i$ casts a shadow of area $\abs{r_i}/\abs{r_z}$.
+  \item What happens to the shadow as the sun sets ($r_z\to0$)? Relate this to the rank of the shadow matrix.
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH09-APP03}{2}{Homogeneous coordinates for robot frames}[\enrichment]
+Represent a point $(x,y)$ of the plane by $(x,y,1)\in\R^3$.
+\begin{enumerate}
+  \item Show that the translation by $(t_x,t_y)$ becomes the \emph{linear} map with matrix $\mx T=\begin{psmallmatrix}1&0&t_x\\0&1&t_y\\0&0&1\end{psmallmatrix}$, and that a rotation becomes $\begin{psmallmatrix}\mx R(\phi)&\zv\\\zv\T&1\end{psmallmatrix}$.
+  \item Write the end-effector position of the two-link arm as $\tilde{\mx R}(\theta_1)\,\mx T(l_1,0)\,\tilde{\mx R}(\theta_2)\,\mx T(l_2,0)\,(0,0,1)\T$, and check it against CH06-APP01 for the numbers there.
+  \item Why does this not contradict CH09-CON01? What is special about the set $\{(x,y,1)\}$?
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{exchallenge}{CH09-CHAL01}{3}{A small graphics pipeline}
+A renderer draws the unit cube $[0,1]^3$ and its shadow. It uses three stages: a model rotation $\mx M=\mx R_z(30^\circ)$, the shadow matrix $\mx S$ of CH09-EX06, and an orthographic camera that looks along the $-y$ direction, $\mx C=\begin{psmallmatrix}1&0&0\\0&0&1\end{psmallmatrix}$ (image coordinates $(x,z)$).
+\begin{enumerate}
+  \item \textbf{Composition.} Write the matrices of ``cube to image'' ($\mx{CM}$) and ``cube to shadow image'' ($\mx{CSM}$). In which order are the matrices multiplied, and why?
+  \item \textbf{Ranks and invertibility.} Find the rank of $\mx M$, $\mx S$, $\mx C$, $\mx{CM}$ and $\mx{CSM}$. Which stages are bijective? What information is lost at each stage, and can the 3D cube be recovered from one image?
+  \item \textbf{Implementation.} Implement \code{render\_cube\_and\_shadow()}, which returns the projected vertices of the cube and of its shadow, and plot the edges of both.
+  \item \textbf{Checks.} Verify numerically that $\mx S\mx M$ is again a projection, i.e.\ that $(\mx S\mx M)^2=\mx S\mx M$, \emph{or} find that it is not and explain why. Then verify that the shadow of the rotated cube has area $\bigl(\abs{r'_1}+\abs{r'_2}+\abs{r'_3}\bigr)/\abs{r_z}$ with $\vc r'=\mx M\T\vc r$, and explain this generalisation of CH09-APP02.
+  \item \textbf{Reflection.} The pipeline is a product of matrices, so it can be precomputed once. Why do real renderers still keep the stages separate, for example for lighting?
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item Eigenvectors (Chapter~10) are the directions that a linear mapping only stretches. For the shadow map they are the ground plane (eigenvalue $1$) and the sun direction (eigenvalue $0$), which explains $\mx A^2=\mx A$.
+  \item The ellipse traced in CH09-PY01 has semi-axes equal to the maximal and minimal elongations of ILA \S10.6, which are computed from the eigenvalues of $\mx A\T\mx A$.
+  \item A linear mapping looks simplest in a basis of eigenvectors: diagonalisation $\mx A=\mx V\mx D\mx V\inv$ is a change of basis for a mapping, generalising Thm~6.10.
+\end{itemize}
+\end{lookingahead}

@@ -1,2 +1,203 @@
 \chapter{Solutions: Linear Mappings}
-\emph{In preparation.}
+
+\begin{solution}{CH09-EX01}
+\begin{enumerate}
+\item Linear, with matrix $\begin{psmallmatrix}2&-1\\1&3\end{psmallmatrix}$.
+\item Not linear: $F(\zv)=(1,0)\ne\zv$, so homogeneity with $\lambda=0$ fails.
+\item Not linear: $F(2,2)=(4,2)$ but $2F(1,1)=(2,2)$.
+\item Not linear: $F(-1,0)=(1,0)\ne-F(1,0)=(-1,0)$.
+\item Linear: $\vc a\times(\vc u+\vc v)=\vc a\times\vc u+\vc a\times\vc v$ and $\vc a\times(\lambda\vc v)=\lambda\,\vc a\times\vc v$ (Thm~4.1). Its matrix is $[\vc a]_\times$ (CH04-PY01).
+\item Linear, with matrix $\vc b\vc a\T$, a rank-one matrix.
+\item Linear: $(p+q)'=p'+q'$ and $(\lambda p)'=\lambda p'$. In the basis $\{1,x,x^2\}$: $1\mapsto0$, $x\mapsto1$, $x^2\mapsto2x$, so the matrix is $\begin{psmallmatrix}0&1&0\\0&0&2\\0&0&0\end{psmallmatrix}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-EX02}
+\begin{itemize}
+\item Reflection in $y=x$: $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$.
+\item Reflection in the $x$-axis: $\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$.
+\item Projection onto the $y$-axis: $\begin{psmallmatrix}0&0\\0&1\end{psmallmatrix}$.
+\item Stretch by $3$ in $y$: $\begin{psmallmatrix}1&0\\0&3\end{psmallmatrix}$.
+\item Rotation by $-45^\circ$: $\tfrac1{\sqrt2}\begin{psmallmatrix}1&1\\-1&1\end{psmallmatrix}$.
+\end{itemize}
+Check: the reflection in $y=x$ sends $(1,2)$ to $(2,1)$.
+\end{solution}
+
+\begin{solution}{CH09-EX03}
+\begin{enumerate}
+\item $\proj{\vc u}{\vc x}=(\vc u\T\vc x)\vc u=\vc u(\vc u\T\vc x)=(\vc u\vc u\T)\vc x$.
+\item The reflection keeps the component along $\ell$ and reverses the perpendicular one: $\vc x\mapsto\mx P\vc x-(\vc x-\mx P\vc x)=(2\mx P-\mx I)\vc x$.
+With $\mx P=\begin{psmallmatrix}c^2&cs\\cs&s^2\end{psmallmatrix}$, where $c=\cos\theta$ and $s=\sin\theta$, the double-angle formulas give $2\mx P-\mx I=\begin{psmallmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{psmallmatrix}$.
+\item $\vc u=\tfrac1{\sqrt5}(1,2)$, so $\mx P=\tfrac15\begin{psmallmatrix}1&2\\2&4\end{psmallmatrix}$ and the reflection is $\tfrac15\begin{psmallmatrix}-3&4\\4&3\end{psmallmatrix}$.
+$\mx P^2=\tfrac1{25}\begin{psmallmatrix}5&10\\10&20\end{psmallmatrix}=\mx P$, and the reflection squared is $\tfrac1{25}\begin{psmallmatrix}25&0\\0&25\end{psmallmatrix}=\mx I$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-EX04}
+\begin{enumerate}
+\item $\mx F=\mx S\mx R=\begin{psmallmatrix}2&0\\0&1\end{psmallmatrix}\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}=\begin{psmallmatrix}0&-2\\1&0\end{psmallmatrix}$ and $\mx G=\mx R\mx S=\begin{psmallmatrix}0&-1\\2&0\end{psmallmatrix}$. They are not equal.
+\item $\mx F\inv=\mx R\inv\mx S\inv=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}\begin{psmallmatrix}\frac12&0\\0&1\end{psmallmatrix}=\begin{psmallmatrix}0&1\\-\frac12&0\end{psmallmatrix}$. Thm~6.3 gives the same matrix, since $\det\mx F=2$.
+\item $\det\mx C=\det\mx B\det\mx A=2\cdot1=2$: the mapping doubles all areas, because the rotation preserves area and the stretch doubles it.
+$\mx C\inv=\tfrac12\begin{psmallmatrix}\frac{\sqrt3}{2}&1\\-\frac12&\sqrt3\end{psmallmatrix}=\begin{psmallmatrix}\frac{\sqrt3}{4}&\frac12\\-\frac14&\frac{\sqrt3}{2}\end{psmallmatrix}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-EX05}
+\begin{enumerate}
+\item Bijective: the determinant is $-2\ne0$, so the rank is $2$ and the nullity $0$.
+\item Surjective, not injective: the rank is $2=m$ and the nullity is $1$; $(0,0,1)\mapsto\zv$.
+\item Injective, not surjective: the rank is $1<2$, and the range is the line $y=2x$.
+\item Neither: the rank is $1$ and the nullity $1$, since the rows are dependent.
+\item $x^3$ is bijective: it is strictly increasing and unbounded in both directions. $x^2$ is neither: $(-1)^2=1^2$, and $-1$ is never reached.
+\end{enumerate}
+For linear maps: injective $\iff$ nullity $0$; surjective $\iff$ rank $=m$.
+\end{solution}
+
+\begin{solution}{CH09-EX06}
+\begin{enumerate}
+\item The shadow of $P$ is $P-\frac{p_z}{r_z}\vc r$, the point of the line $P+\lambda\vc r$ with $z=0$. So $\vc e_1\mapsto\vc e_1$, $\vc e_2\mapsto\vc e_2$ and $\vc e_3\mapsto(-\tfrac14,-\tfrac12,0)$:
+$\mx A=\begin{psmallmatrix}1&0&-\frac14\\0&1&-\frac12\\0&0&0\end{psmallmatrix}$.
+\item $\det\mx A=0$ (zero row) and $\rank\mx A=2$. The null space is $\spn\{(1,2,4)\}$: all points on one sunbeam through the origin cast the same shadow, at the origin.
+\item A shadow lies on the ground, and the shadow of a point on the ground is the point itself. So applying the map twice changes nothing more: $\mx A^2=\mx A$.
+\item No: $\mx A\ne\mx A\T$. An orthogonal projection would cast shadows straight down (sun at the zenith). This is an \emph{oblique} projection along $\vc r$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-CON01}
+\begin{enumerate}
+\item $F(\zv)=F(0\cdot\zv)=0F(\zv)=\zv$. A translation sends $\zv$ to $\vc t\ne\zv$.
+\item $F(x,y)=(x^2,0)$ or $F(x,y)=(x,\abs y)$.
+\item With homogeneous coordinates: in one more dimension, a translation becomes a linear map (CH09-APP03).
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-CON02}
+\begin{enumerate}
+\item A transformation matrix must have \emph{constant} entries, independent of $\vc x$. Here the entries depend on $x_2$, so additivity fails; for example, $F(0,1)+F(0,1)\ne F(0,2)$.
+\item $\mx M(\vc x)\vc x=F(\vc x)\frac{\vc x\T\vc x}{\nrm{\vc x}^2}=F(\vc x)$. Every mapping can be written this way, so the representation says nothing about linearity.
+\item Thm~9.2: the columns of a true matrix are the fixed vectors $F(\vc e_i)$, and $F(\vc x)=\sum x_iF(\vc e_i)$ for every $\vc x$. The fake matrix has no fixed columns.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-CON03}
+\begin{enumerate}
+\item $\rank+\nullity=n$, and the codomain also has dimension $n$. Injective $\iff\nullity=0\iff\rank=n\iff$ surjective.
+\item $x\mapsto x^3-x$ is surjective (a cubic takes all real values) but not injective ($0$, $1$ and $-1$ all map to $0$).
+\item Neither: the constants map to $0$, and $x^2$ is not reached. This is consistent with (a): the differentiation matrix of CH09-EX01(g) has rank $2$ and nullity $1$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-CON04}
+\begin{enumerate}
+\item Linear (Hooke's law) for small extensions; it breaks at the elastic limit.
+\item Linear within the amplifier's range; it breaks at clipping (saturation), which creates distortion.
+\item Linear up to $\SI{500}{L}$; above that the cost is still linear but with a different rate (piecewise linear), and the price at zero is zero. Overall the map is not linear.
+\item Not linear: gamma encoding is roughly a power law, $v\propto L^{1/2.2}$. Image arithmetic such as blending must be done on linearised values.
+\end{enumerate}
+Linearising means replacing a non-linear $F$ near an operating point $\vc x_0$ by $F(\vc x_0)+\mx J(\vc x-\vc x_0)$, where $\mx J$ is the matrix of partial derivatives. The robot Jacobian of Chapter~7 is an example.
+\end{solution}
+
+\begin{solution}{CH09-PROOF01}
+\begin{enumerate}
+\item If $F(\vc e_i)=G(\vc e_i)$ for all $i$, then $F(\vc x)=\sum x_iF(\vc e_i)=\sum x_iG(\vc e_i)=G(\vc x)$.
+\item $F(P+t\vc d)=F(P)+tF(\vc d)$. This is a line if $F(\vc d)\ne\zv$, and the single point $F(P)$ if $\vc d$ is in the kernel.
+\item $F(\tfrac12(A+B))=\tfrac12(F(A)+F(B))$. A non-linear map need not preserve midpoints; for example, $x\mapsto x^2$ maps the midpoint $0$ of $-1,1$ to $0$, not to $1$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-PROOF02}
+\begin{enumerate}
+\item $F(\zv)=\zv$; sums and multiples of kernel vectors map to $\zv$; sums and multiples of images are images. For $F(\vc x)=\mx A\vc x$, these sets are exactly the null space and the column space.
+\item If $\ker F=\{\zv\}$ and $F(\vc u)=F(\vc v)$, then $F(\vc u-\vc v)=\zv$, so $\vc u=\vc v$. Conversely, an injective $F$ sends only $\zv$ to $\zv$.
+\item $\dim\ker F+\dim V_F=n$. $F$ is surjective $\iff V_F=\R^m\iff\dim V_F=m\iff\rank\mx A=m$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-PROOF03}
+\begin{enumerate}
+\item With $c_\alpha=\cos2\alpha$ and so on, the product's $(1,1)$ entry is $c_\alpha c_\beta+s_\alpha s_\beta=\cos2(\alpha-\beta)$ and its $(2,1)$ entry is $s_\alpha c_\beta-c_\alpha s_\beta=\sin2(\alpha-\beta)$. The other two entries complete $\mx R(2(\alpha-\beta))$.
+\item $\mx Q_\beta\mx Q_\alpha=\mx R(2(\beta-\alpha))$, which equals $\mx Q_\alpha\mx Q_\beta$ iff $4(\alpha-\beta)$ is a multiple of $2\pi$, i.e.\ iff the lines are equal or perpendicular.
+\item Given $\phi$, take $\beta=0$ and $\alpha=\phi/2$. In terms of determinants, $(-1)(-1)=+1$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-PROOF04}
+\begin{enumerate}
+\item For $\vc x=\sum_jx_j\vc e_j$, linearity gives $F(\vc x)=\sum_jx_jF(\vc e_j)$. Write $F(\vc e_j)=\sum_ia_{ij}\vc e_i'$ in the basis of $\R^m$. Then $F(\vc x)=\sum_i\bigl(\sum_ja_{ij}x_j\bigr)\vc e_i'$, i.e.\ $\vc y=\mx A\vc x$.
+Conversely, $\vc x\mapsto\mx A\vc x$ is linear by the distributive rules of Thm~6.1.
+\item Let $\vc x_k=F\inv(\vc y_k)$. Then $F(\vc x_1+\vc x_2)=\vc y_1+\vc y_2$, so $F\inv(\vc y_1+\vc y_2)=\vc x_1+\vc x_2$. Similarly $F(\lambda\vc x_1)=\lambda\vc y_1$ gives $F\inv(\lambda\vc y_1)=\lambda F\inv(\vc y_1)$.
+\item $G(F(\vc u+\vc v))=G(F(\vc u)+F(\vc v))=G(F(\vc u))+G(F(\vc v))$, and likewise for scalars. This proof uses no basis and no matrices, so it works in any vector space.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-PY01}
+\textbf{Mathematics.} The image of the unit circle under an invertible $\mx A$ is an ellipse. Its semi-axes $a\ge b$ are the largest and smallest values of $\nrm{\mx A\vc v}$ over unit vectors $\vc v$.
+Its area is $\pi ab$, and also $\abs{\det\mx A}\cdot\pi$, so $ab=\abs{\det\mx A}$.
+For $\mx H_{xy}(1)$ the extremes are $\frac{1\pm\sqrt5}{2}$ in absolute value, about $1.618$ and $0.618$.
+\begin{lstlisting}
+def circle_image_extremes(A, n=3600):
+    norms = []
+    for k in range(n):
+        t = 2*math.pi*k/n
+        x, y = math.cos(t), math.sin(t)
+        norms.append(math.hypot(A[0][0]*x + A[0][1]*y, A[1][0]*x + A[1][1]*y))
+    return max(norms), min(norms)
+\end{lstlisting}
+\end{solution}
+
+\begin{solution}{CH09-PY02}
+\textbf{Mathematics.} \code{is\_linear} checks $F(\vc u+\vc v)\approx F(\vc u)+F(\vc v)$ and $F(\lambda\vc u)\approx\lambda F(\vc u)$ for random $\vc u,\vc v,\lambda$, using relative tolerances. \code{matrix\_of} stacks the vectors $F(\vc e_i)$ as columns.
+\textbf{Limits of testing.} Finitely many tests cannot prove linearity. A map that is non-linear only on a tiny set (for example, wrong only at points with $x_1>10^6$), or a non-linearity smaller than the tolerance, can pass. The quadratic term in \code{box\_b} is detected only because its size exceeds the tolerance for the chosen test inputs.
+\end{solution}
+
+\begin{solution}{CH09-PY03}
+\textbf{Mathematics.} $\mx H\T\mx H=\mx I$ (orthonormal rows), so $\mx X=\mx H\T(\mx H\mx X\mx H\T)\mx H$ and the transform is bijective (ILA Ex.~9.9).
+Stacking columns, $\mathrm{vec}(\mx H\mx X\mx H\T)=(\mx H\otimes\mx H)\,\mathrm{vec}(\mx X)$, a $16\times16$ orthogonal matrix acting on a vector in $\R^{16}$.
+Orthogonality also means that $\sum(\text{coefficient errors})^2=\sum(\text{pixel errors})^2$. Discarding the smallest coefficients therefore minimises the squared error for a given \code{keep}.
+\textbf{Expected output} for the provided smooth synthetic image:
+\begin{center}\small\begin{tabular}{@{}lccccc@{}}\toprule
+\code{keep} & 16 & 8 & 4 & 2 & 1\\\midrule
+PSNR (dB) & $\approx320$ (rounding only) & 67.7 & 46.8 & 36.9 & 32.1\\\bottomrule
+\end{tabular}\end{center}
+Even one coefficient per block (the block mean) gives a recognisable image, because the image is smooth.
+\textbf{Extension.} The DCT concentrates the energy of smooth blocks better than Walsh--Hadamard, so at \code{keep=4} it typically gains a few dB.
+\end{solution}
+
+\begin{solution}{CH09-APP01}
+\begin{enumerate}
+\item When gravity points along axis $i$, the true acceleration is $g\vc e_i$ and the reading is $g\mx A\vc e_i=g\times(\text{column }i)$. So $\mx A=\frac1g(\vc m^{(1)}\ \vc m^{(2)}\ \vc m^{(3)})$:
+\[ \mx A\approx\begin{pmatrix}1.02&0.01&-0.03\\0&0.98&0.02\\0.01&-0.01&1.05\end{pmatrix}. \]
+\item $\vc a=\mx A\inv\vc m\approx(0.430,\ 9.873,\ 1.233)\,\si{m/s^2}$.
+\item If $\mx A$ were singular, two different accelerations would give the same reading, so no calibration could recover them. Physically this happens if two sensing axes are parallel (misassembly) or one axis is dead.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-APP02}
+\begin{enumerate}
+\item The shadows of the vertices $(x,y,z)$ are $(x-z/4,\ y-z/2)$. The hull is the hexagon with vertices $(1,0)$, $(1,1)$, $(0,1)$, $(-0.25,0.5)$, $(-0.25,-0.5)$, $(0.75,-0.5)$, in counter-clockwise order. The shadows of $(0,0,0)$ and $(1,1,1)$ lie inside.
+\item The area is $1.75=(1+2+4)/4$.
+\item Seen from the sun, the cube shows three faces. The face with normal $\vc e_i$ is a unit square, and its shadow has area $\abs{\vc e_i\cdot\vc r}/\abs{r_z}$, since an oblique projection onto $z=0$ along $\vc r$ scales the area of a plane with unit normal $\vc n$ by $\abs{\vc n\cdot\vc r}/\abs{r_z}$. The three face shadows tile the cube's shadow without overlap.
+\item As $r_z\to0$, the factor $1/r_z$ grows without bound and the shadows become infinitely long. At $r_z=0$ the shadow map is not even defined: the sunbeams never meet the ground.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-APP03}
+\begin{enumerate}
+\item $\mx T(x,y,1)\T=(x+t_x,\ y+t_y,\ 1)$, and the block rotation acts on $(x,y)$ while keeping the last coordinate $1$.
+\item With the numbers of CH06-APP01, the product applied to $(0,0,1)$ gives $(0.600,0.200,1)$.
+\item The map is linear on $\R^3$, but we only use it on the plane $\{w=1\}$, which does not pass through the origin. Restricted to that plane it is an affine map of $\R^2$. Linear maps of $\R^3$ that preserve the plane $w=1$ are exactly the affine maps of the plane.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH09-CHAL01}
+\begin{enumerate}
+\item ``Cube to image'' is $\mx{CM}$ and ``cube to shadow image'' is $\mx{CSM}$: the first stage applied is the rightmost factor.
+\item $\rank\mx M=3$ (bijective), $\rank\mx S=2$ (the sunbeam direction is lost), $\rank\mx C=2$ (depth along $y$ is lost), $\rank\mx{CM}=2$.
+$\rank\mx{CSM}=1$: the shadow lies on the ground $z=0$, which this camera sees edge-on, so the whole shadow projects onto the line $z=0$ of the image. Tilting the camera, e.g.\ $\mx C'=\mx C\mx R_x(-30^\circ)$, restores rank $2$ and makes the shadow visible.
+No single image determines the 3D cube, since the kernel of $\mx{CM}$ is a whole line of depths.
+\item The reference implementation returns the $8$ projected vertices of the cube and of its shadow, and plots the $12$ edges of each, with the tilted camera of (b) for the shadow.
+\item $(\mx S\mx M)^2\ne\mx S\mx M$ in general: $\mx{SM}$ maps onto the ground, but it does not fix the ground pointwise, because the rotation moves ground points before the shadow is taken. So $\mx{SM}$ is not a projection.
+The shadow area is $\sum_i\abs{(\mx M\vc e_i)\cdot\vc r}/\abs{r_z}=\sum_i\abs{r'_i}/\abs{r_z}$ with $\vc r'=\mx M\T\vc r$. For $\mx M=\mx R_z(30^\circ)$ this is $\approx1.7745$, which matches the convex-hull area.
+\item The stages are needed separately: lighting and shadows are computed in world space (after $\mx M$, before $\mx C$), visibility needs depth (which $\mx C$ discards), and different objects have different $\mx M$ but share $\mx C$.
+\end{enumerate}
+\end{solution}
