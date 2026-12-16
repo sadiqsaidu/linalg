@@ -1,0 +1,40 @@
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+*.nav
+*.snm
+*.idx
+*.ilg
+*.ind
+*.lol
+book/_build/
+build/*
+!build/.gitkeep
+!build/*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
