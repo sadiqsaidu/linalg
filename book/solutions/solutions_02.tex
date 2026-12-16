@@ -1,2 +1,319 @@
 \chapter{Solutions: Vectors}
-\emph{In preparation.}
+
+\begin{solution}{CH02-EX01}
+\begin{enumerate}
+\item $\vc u=(3,1)$, $\vc v=(-1,2)$. Placing the tail of the second vector at the tip of the first gives
+$\vc u+\vc v=(2,3)$, $\vc u-\vc v=(4,-1)$ (the vector from the tip of $\vc v$ to the tip of $\vc u$), $2\vc u-\vc v=(7,0)$ and $-\tfrac12\vc u+\vc v=(-\tfrac52,\tfrac32)$.
+\item Geometrically, $\vc w$ goes from the tip of $\vc u$ to the tip of $\vc v$ when both start at the same point. Algebraically, $\vc w=\vc v-\vc u=(-4,1)$.
+\item Componentwise: $(3-1,1+2)=(2,3)$, and so on, which agrees with the construction.
+\end{enumerate}
+\begin{pitfall}
+$\vc u-\vc v$ points \emph{from} $\vc v$'s tip \emph{to} $\vc u$'s tip, not the other way round.
+Check: $\vc v+(\vc u-\vc v)=\vc u$.
+\end{pitfall}
+\end{solution}
+
+\begin{solution}{CH02-EX02}
+\begin{enumerate}
+\item $2\vc u-3\vc v=(2,-4,6)-(12,0,-3)=(-10,-4,9)$.
+\item $\vc u+2\vc v=(1+4,\,0+2,\,2+0,\,-1+2,\,3-2)=(5,2,2,1,1)$.
+\item Add $-\vc u$ to both sides, using rules (ii), (iv) and (iii): $2\vc x=3\vc v-\vc u$.
+Multiply by $\tfrac12$, using rules (v) and (vi): $\vc x=\tfrac12(3\vc v-\vc u)=\tfrac12(11,2,-6)=(\tfrac{11}{2},1,-3)$.
+\item $a+3b=7$ and $2a+b=4$. The second equation gives $b=4-2a$; substituting, $a+12-6a=7$, so $a=1$ and $b=2$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-EX03}
+\begin{enumerate}
+\item The midpoint of $AB$ is $\tfrac12(A+B)=(3,3)$. The centroid is $\tfrac13(A+B+C)=(3,\tfrac{14}{3})$.
+\item $ABCD$ is a parallelogram iff $\pvec{AB}=\pvec{DC}$, i.e.\ $B-A=C-D$, so $D=A+C-B=(-1,6)$.
+\item The three choices correspond to which given point is opposite the new vertex $D$:
+$D=A+C-B=(-1,6)$, \ $D=A+B-C=(3,-2)$, \ $D=B+C-A=(7,10)$.
+In each parallelogram the diagonals bisect each other (CH02-PROOF03), so the two opposite pairs have the same midpoint.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-EX04}
+\begin{enumerate}
+\item $2x+y=4$ and $x+3y=7$. The first equation gives $y=4-2x$, so $x+12-6x=7$, $x=1$ and $y=2$.
+Check: $1\cdot(2,1)+2\cdot(1,3)=(4,7)$. The grid is the slanted lattice $\{x\vc e_1+y\vc e_2\}$ with integer $x,y$.
+\item $x\cdot1+y\cdot1=0$ and $y\epsilon=1$, so $y=1/\epsilon$ and $x=-1/\epsilon$.
+For $\epsilon=0.01$ the coordinates are $(-100,100)$: to reach a point at distance $1$ we need to go $100$ steps forward along one basis vector and $100$ steps back along the other.
+\item $(-4,-2)=-2(2,1)$, so the vectors are parallel, and every combination $x(2,1)+y(-4,-2)=(x-2y)(2,1)$ lies on one line.
+The vector $(0,1)$ has no representation.
+The vector $(2,1)$ has infinitely many: $x-2y=1$, e.g.\ $(x,y)=(1,0),(3,1),(5,2),\dots$
+This is exactly the situation that ILA Thm~2.4 rules out with its hypothesis ``non-parallel''.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-EX05}
+\begin{enumerate}
+\item $\pvec{OP}=\pvec{OA}+\pvec{AP}$ and $\pvec{OP}=\pvec{OB}+\pvec{BP}$.
+Since $P$ lies on $AB$ with $\abs{AP}:\abs{PB}=m:n$, the vectors $\pvec{AP}$ and $\pvec{BP}$ have opposite directions and $n\,\pvec{AP}=-m\,\pvec{BP}$.
+Multiply the first equation by $n$ and the second by $m$ and add: the $\pvec{AP}$ and $\pvec{BP}$ terms cancel, giving $(m+n)\pvec{OP}=n\pvec{OA}+m\pvec{OB}$.
+\item $m=n$ gives $\pvec{OP}=\tfrac12(\pvec{OA}+\pvec{OB})$.
+\item $P=\tfrac13A+\tfrac23B=\tfrac13(1,1)+\tfrac23(7,4)=(5,3)$.
+\item On the median from $A$ to $A'=\tfrac12(B+C)$, the point with ratio $2:1$ is $\tfrac13A+\tfrac23A'=\tfrac13(A+B+C)$, which is the centroid.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-EX06}
+\begin{enumerate}
+\item \textbf{Yes}: sums and multiples of polynomials of degree $\le2$ again have degree $\le2$, and the arithmetic rules are those of real coefficients.
+\item \textbf{No}: there is no zero vector (the zero polynomial does not have degree $2$), and the set is not closed: $x^2+(-x^2+x)=x$.
+\item \textbf{No}: $(1,0)$ belongs to the set but $(-1)(1,0)=(-1,0)$ does not, so the negative of rule~(iv) is missing.
+\item \textbf{No}: $(0,0)$ is not in the set, and $(1,0)+(0,1)=(1,1)$ has $x+y=2$.
+\item \textbf{Yes}: if $x_1+y_1=0$ and $x_2+y_2=0$, then $(x_1+x_2)+(y_1+y_2)=0$ and $kx_1+ky_1=0$.
+\item \textbf{No}: $2\cdot A$ can have pixels larger than $1$, and $-A$ has negative pixels.
+\end{enumerate}
+$\Z_3^2$ has $3^2=9$ vectors. Computing mod~$3$: $2(1,2)+(2,1)=(2,4)+(2,1)=(4,5)\equiv(1,2)$.
+The multiples of $(1,2)$ are $(0,0)$, $(1,2)$ and $(2,4)\equiv(2,1)$.
+\begin{pitfall}
+A line or plane is a vector space (with the usual operations) only if it passes through the origin. Always check $\zv$ first.
+\end{pitfall}
+\end{solution}
+
+\begin{solution}{CH02-CON01}
+\begin{enumerate}
+\item True: $\pvec{AB}=\pvec{DC}$ and $\pvec{AD}=\pvec{BC}$, because opposite sides of a parallelogram have the same length and direction.
+False: $\pvec{AB}=\pvec{CD}$, since the length is the same but the direction is opposite, so $\pvec{CD}=-\pvec{AB}$.
+False: $\pvec{AC}=\pvec{BD}$; the diagonals are not parallel in general.
+\item The number $80$ describes both people even though they stand in different places.
+In the same way, one vector describes all arrows with the same length and direction, wherever they are drawn.
+The analogy breaks down because a vector also has a \emph{direction}; a weight is a single scalar.
+\item It is a statement about a particular \emph{representative arrow}, often called the position vector of its tip.
+The vector itself has no starting point (ILA \S2.1).
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-CON02}
+\begin{enumerate}
+\item In the tip-to-tail picture, $\vc u$, $\vc v$ and $\vc u+\vc v$ form a triangle.
+The lengths add exactly when the triangle is flat with $\vc v$ continuing in the direction of $\vc u$, i.e.\ when $\vc u$ and $\vc v$ have the same direction (or one of them is $\zv$).
+\item $\vc u+\vc v=\zv$ iff $\vc v=-\vc u$. Since only $\zv$ has length $0$ (ILA Def.~2.2), $\nrm{\vc u+\vc v}=0$ also requires $\vc v=-\vc u$; such pairs of non-zero vectors exist, for example $\vc u=(1,0)$, $\vc v=(-1,0)$.
+\item The direct path from the tail of $\vc u$ to the tip of $\vc v$ is never longer than the detour along $\vc u$ and then $\vc v$: ``a straight line is the shortest path''.
+This is the vector version of $c\le a+b$ from CH01-CON02(c), with $a=\nrm{\vc u}$, $b=\nrm{\vc v}$ and $c=\nrm{\vc u+\vc v}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-CON03}
+\begin{enumerate}
+\item By CH02-EX04(b), the coordinates of $(0,1)$ are $(-1/\epsilon,1/\epsilon)$.
+As the basis vectors become parallel ($\epsilon\to0$), the coordinates grow like $1/\epsilon$.
+Their size reflects how hard it is to reach the point, not how far away it is.
+\item A change $\delta=0.01$ in the $y$-coordinate changes $(x,y)$ by $(-\delta/\epsilon,\delta/\epsilon)=(-1,1)$, i.e.\ by a vector of length $\sqrt2\approx1.41$: the error is amplified about $141$ times.
+In the standard basis the coordinate error would equal the measurement error, $0.01$.
+\item Two nearly parallel sensors measure almost the same component of the force.
+The component perpendicular to their common direction is obtained as a small difference of two large readings, so sensor noise is strongly amplified in that direction.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-CON04}
+\begin{enumerate}
+\item With origin $O'$: $\tfrac12(\pvec{O'A}+\pvec{O'B})=\tfrac12(2\pvec{O'O}+\pvec{OA}+\pvec{OB})=\pvec{O'O}+\tfrac12(\pvec{OA}+\pvec{OB})$.
+This is the position, relative to $O'$, of the same point $M$.
+\item $\pvec{O'A}+\pvec{O'B}=2\pvec{O'O}+\pvec{OA}+\pvec{OB}$. The extra term is $2\pvec{O'O}$ rather than $\pvec{O'O}$, so the result names a different point.
+\item $B-A$: a vector (the shift cancels). $2A-B$: a point. $A+B-C$: a point. $\tfrac13(A+B+C)$: a point (the centroid). $A-B+C-D$: a vector. $3A$: meaningless.
+\item Changing the origin adds $(\sum c_i)\pvec{O'O}$ to $\sum c_i\pvec{OA_i}$.
+The result is a well-defined point iff $\sum c_i=1$, a well-defined vector iff $\sum c_i=0$, and origin-dependent otherwise.
+Combinations with $\sum c_i=1$ are called \emph{affine combinations}; they are used constantly in graphics, for example in barycentric coordinates.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-PROOF01}
+If $k=0$, $l=0$ or $\vc v=\zv$, both sides are $\zv$ by Def.~2.4 and rule (viii).
+Otherwise, both sides are parallel to $\vc v$, and
+\[ \nrm{k(l\vc v)}=\abs{k}\,\nrm{l\vc v}=\abs{k}\abs{l}\,\nrm{\vc v}=\abs{kl}\,\nrm{\vc v}=\nrm{(kl)\vc v}. \]
+For the direction, recall that multiplying by a positive scalar keeps the direction and multiplying by a negative scalar reverses it.
+$k(l\vc v)$ is $\vc v$ reversed once for each negative factor among $k$ and $l$.
+$(kl)\vc v$ is reversed iff $kl<0$, i.e.\ iff exactly one of $k,l$ is negative.
+In the four sign cases these agree: $(+,+)$ none; $(+,-)$ and $(-,+)$ one; $(-,-)$ two reversals, which give the original direction, matching $kl>0$.
+Vectors with equal length and direction are equal.
+\end{solution}
+
+\begin{solution}{CH02-PROOF02}
+\begin{enumerate}
+\item Apply the hypothesis with $\vc v=\zv$: $\zv+\vc z=\zv$. By rule (iii) with $\vc v=\vc z$: $\vc z+\zv=\vc z$. By commutativity, $\zv+\vc z=\vc z+\zv$, so $\zv=\vc z$.
+\item $0\vc v=(0+0)\vc v=0\vc v+0\vc v$ by (x). Add $-(0\vc v)$ to both sides and use (ii), (iv), (iii): $\zv=0\vc v$.
+\item If $\vc v+\vc a=\zv$ and $\vc v+\vc b=\zv$, then
+$\vc a=\vc a+\zv=\vc a+(\vc v+\vc b)=(\vc a+\vc v)+\vc b=\zv+\vc b=\vc b$.
+Also $\vc v+(-1)\vc v=1\vc v+(-1)\vc v=(1-1)\vc v=0\vc v=\zv$ by (vi), (x) and (b). By uniqueness, $(-1)\vc v=-\vc v$.
+\item Suppose $k\vc v=\zv$ and $k\ne0$. Then $\vc v=1\vc v=(k\inv k)\vc v=k\inv(k\vc v)=k\inv\zv$.
+Finally, $k\inv\zv=k\inv(0\vc v)=(k\inv\cdot0)\vc v=0\vc v=\zv$, using (b) and (v).
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-PROOF03}
+\begin{enumerate}
+\item $ABCD$ is a parallelogram iff $\pvec{AB}=\pvec{DC}$, i.e.\ $B-A=C-D$, which rearranges to $A+C=B+D$.
+Hence $\tfrac12(A+C)=\tfrac12(B+D)$: the diagonals have the same midpoint.
+\item $P=\tfrac12(A+B)$, $Q=\tfrac12(B+C)$, $R=\tfrac12(C+D)$, $S=\tfrac12(D+A)$. Then $\pvec{PQ}=Q-P=\tfrac12(C-A)$ and $\pvec{SR}=R-S=\tfrac12(C-A)$.
+Equal opposite sides means that $PQRS$ is a parallelogram, with sides parallel to the diagonal $AC$ and half as long.
+\item No. The computation uses only vector addition and scaling, which work identically in space.
+Even if $ABCD$ is a ``skew'' quadrilateral, $PQRS$ is a planar parallelogram.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-PROOF04}
+\begin{enumerate}
+\item $G_A=\tfrac13(B+C+D)$. The point with $\abs{AG}:\abs{GG_A}=3:1$ is, by the section formula (CH02-EX05), $G=\tfrac14A+\tfrac34G_A=\tfrac14(A+B+C+D)$.
+\item The expression is symmetric in $A,B,C,D$, so the analogous point on each of the four segments is the same point $G$.
+\item Let $G'=\frac1{n-1}\sum_{i<n}A_i$. Then $G=\frac1n A_n+\frac{n-1}{n}G'$.
+By the section formula, $G$ lies on $A_nG'$ with $\abs{A_nG}:\abs{GG'}=(n-1):1$.
+For $n=3$ this is the ratio $2:1$ of ILA Ex.~2.5, and for $n=4$ the ratio $3:1$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-PY01}
+\textbf{Mathematics.} ILA Def.~2.9 defines $\R^n$ by componentwise operations; the class implements exactly these definitions.
+A test of a rule such as $(k+l)\vc v=k\vc v+l\vc v$ evaluates both sides and compares them with \code{isclose}.
+Exact equality is not appropriate because floating-point addition is not exactly associative.
+\begin{lstlisting}
+class Vector:
+    def __init__(self, components):
+        self._c = tuple(float(x) for x in components)
+    def _check(self, other):
+        if not isinstance(other, Vector):
+            return NotImplemented
+        if len(self) != len(other):
+            raise ValueError("dimension mismatch")
+    def __add__(self, other):
+        if self._check(other) is NotImplemented: return NotImplemented
+        return Vector(a + b for a, b in zip(self._c, other._c))
+    def __mul__(self, k):
+        if isinstance(k, Vector):
+            raise TypeError("vector * vector is not defined in Chapter 2")
+        return Vector(k * a for a in self._c)
+    __rmul__ = __mul__
+    def __neg__(self):        return (-1) * self
+    def __sub__(self, other): return self + (-other)
+    def isclose(self, other, tol=1e-12):
+        return len(self) == len(other) and all(
+            abs(a - b) <= tol * max(1.0, abs(a), abs(b)) for a, b in zip(self._c, other._c))
+\end{lstlisting}
+\textbf{Expected output.} \code{Vector((3,-4,7)) + Vector((1,2,5)) - 2*Vector((2,-1,6))} is \code{Vector((0.0, 0.0, 0.0))}.
+\end{solution}
+
+\begin{solution}{CH02-PY02}
+\textbf{Mathematics.} Each subdivision replaces a triangle by the three corner triangles built from its edge midpoints.
+Each of these is similar to the original with ratio $\tfrac12$, so it has a quarter of the area.
+After $d$ levels there are $3^d$ triangles with total area $(3/4)^d$ times the original.
+In the chaos game, a point $X=\lambda_AA+\lambda_BB+\lambda_CC$ with $\sum\lambda=1$ and $\lambda\ge0$ moves to $\tfrac12(X+V)$, whose weights are again non-negative and sum to $1$.
+So the iterates never leave the triangle.
+\begin{lstlisting}
+def midpoint(P, Q):
+    return ((P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2)
+
+def sierpinski(A, B, C, depth):
+    if depth == 0:
+        return [(A, B, C)]
+    AB, BC, CA = midpoint(A, B), midpoint(B, C), midpoint(C, A)
+    return (sierpinski(A, AB, CA, depth - 1) + sierpinski(AB, B, BC, depth - 1)
+            + sierpinski(CA, BC, C, depth - 1))
+
+def chaos_game(A, B, C, n, seed=0):
+    rng = random.Random(seed)
+    X, pts = A, []
+    for _ in range(n):
+        X = midpoint(X, rng.choice((A, B, C)))
+        pts.append(X)
+    return pts
+\end{lstlisting}
+\textbf{Why the fractal appears.} Each move halves the distance to a vertex, which maps the triangle onto one of its three corner sub-triangles.
+Points that start in the removed middle triangle are mapped out of it after a few steps, and the visited set approximates the attractor, which is the Sierpinski triangle.
+\end{solution}
+
+\begin{solution}{CH02-PY03}
+\textbf{Derivation.} From $xe_{1x}+ye_{2x}=v_x$ and $xe_{1y}+ye_{2y}=v_y$, multiply the first equation by $e_{2y}$ and the second by $e_{2x}$ and subtract:
+\[ x=\frac{v_xe_{2y}-v_ye_{2x}}{D},\qquad y=\frac{e_{1x}v_y-e_{1y}v_x}{D},\qquad D=e_{1x}e_{2y}-e_{1y}e_{2x}. \]
+$D=0$ exactly when the vectors are parallel; this is the 2D orientation number of ILA Ex.~4.2 and the determinant of Chapter~7.
+The test $\abs D\le10^{-12}\nrm{\vc e_1}\nrm{\vc e_2}$ is scale-invariant: $\abs D=\nrm{\vc e_1}\nrm{\vc e_2}\abs{\sin\angl{e_1}{e_2}}$.
+\begin{lstlisting}
+def coords_2d(e1, e2, v):
+    D = e1[0]*e2[1] - e1[1]*e2[0]
+    if abs(D) <= 1e-12 * math.hypot(*e1) * math.hypot(*e2):
+        raise ValueError("basis vectors are parallel")
+    return ((v[0]*e2[1] - v[1]*e2[0]) / D, (e1[0]*v[1] - e1[1]*v[0]) / D)
+
+def amplification(eps, delta=1e-6):
+    e1, e2 = (1.0, 0.0), (1.0, eps)
+    x0, y0 = coords_2d(e1, e2, (0.0, 1.0))
+    x1, y1 = coords_2d(e1, e2, (0.0, 1.0 + delta))
+    return math.hypot(x1 - x0, y1 - y0) / delta
+\end{lstlisting}
+\textbf{Expected output.} $\text{amplification}(10^{-k})\approx\sqrt2\cdot10^{k}$. On log--log axes the slope is $-1$.
+\end{solution}
+
+\begin{solution}{CH02-APP01}
+\begin{enumerate}
+\item $\vc w=(50,0)$. The aircraft moves with velocity $\vc a$ relative to the air, and the air moves with $\vc w$ relative to the ground; displacements add tip to tail, so velocities do too.
+\item A due-north track requires $\vc g=(0,g)$, so $a_x+50=0$ and $a_x=-50$.
+Since $\nrm{\vc a}=250$, $a_y=\sqrt{250^2-50^2}=\sqrt{60000}\approx244.9$.
+So $\vc a=(-50,244.9)$, the ground speed is $\SI{244.9}{km/h}$, and the heading is $\arcsin(50/250)\approx11.5^\circ$ west of north.
+\item $600/244.9\approx\SI{2.45}{h}$, compared with $600/250=\SI{2.40}{h}$ without wind.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-APP02}
+\begin{enumerate}
+\item Equilibrium says $T_1\vc d_1+T_2\vc d_2=-\vc W=(0,500)$. Since $\vc d_1$ and $\vc d_2$ are not parallel, they form a basis, and by ILA Thm~2.4 the pair $(T_1,T_2)$ is the unique coordinate pair of $(0,500)$ in that basis.
+From $-\tfrac35T_1+\tfrac45T_2=0$ and $\tfrac45T_1+\tfrac35T_2=500$ we get $T_1=\SI{400}{N}$ and $T_2=\SI{300}{N}$.
+\item Vertical-ish cables: by symmetry $T_1=T_2=T$, and the vertical components give $2T\cos\delta=500$, so $T=250/\cos\delta\approx250$. This is harmless.
+Horizontal-ish cables: $2T\sin\delta=500$, so $T=250/\sin\delta\to\infty$ as $\delta\to0$.
+In both cases the basis vectors are nearly parallel up to sign, but the blow-up of CH02-CON03 occurs only when the load has a large component \emph{across} their common direction.
+A vertical load across nearly horizontal cables is the worst case.
+This is why washing lines sag.
+\item Three non-parallel vectors in the plane cannot have unique coordinates: any one of them can be written in terms of the other two (ILA Thm~2.4).
+Hence infinitely many triples $(T_1,T_2,T_3)$ satisfy the equilibrium condition.
+The structure is \emph{statically indeterminate}, and its tensions depend on the elasticity of the cables.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-APP03}
+\begin{enumerate}
+\item For each pixel, $(1-t)a+tb$ with $t\in[0,1]$ lies between $a$ and $b$: it is a weighted average with non-negative weights summing to~$1$. Hence it lies in $[0,1]$.
+\item $C=cA+\tfrac{1-c}{2}\vc 1$. With $c=2$, a pixel value $0.9$ becomes $2(0.4)+0.5=1.3>1$, so the result must be clipped.
+\item The valid images form a \emph{convex} set: it contains the whole segment between any two of its members, although it is not closed under arbitrary linear combinations.
+Part (a) only uses combinations with weights in $[0,1]$ summing to one, which are exactly the combinations a convex set is closed under.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH02-CHAL01}
+\begin{enumerate}
+\item By induction: $P_{k+1}=P_k+\Delta t\,\vc v=P_0+k\Delta t\,\vc v+\Delta t\,\vc v=P_0+(k+1)\Delta t\,\vc v$.
+This uses associativity (ii) and the distributive rule (x).
+\item $(v_x,v_y)\mapsto(-v_x,v_y)\mapsto(-v_x,-v_y)$, and in the other order $(v_x,v_y)\mapsto(v_x,-v_y)\mapsto(-v_x,-v_y)$.
+Both give $-\vc v$, because the two operations act on different components and therefore commute.
+At a corner, both bounces happen at once, so the ball returns along its incoming path.
+\item Reference implementation (excerpt):
+\begin{lstlisting}
+def simulate(P0, v0, W, H, dt, steps, speedup_every=None):
+    (x, y), (vx, vy) = P0, v0
+    traj = [(x, y)]
+    for k in range(1, steps + 1):
+        x, y = x + dt*vx, y + dt*vy
+        if x < 0:   x, vx = -x, -vx          # reflect position and velocity
+        elif x > W: x, vx = 2*W - x, -vx
+        if y < 0:   y, vy = -y, -vy
+        elif y > H: y, vy = 2*H - y, -vy
+        if speedup_every and k % speedup_every == 0:
+            vx, vy = 1.5*vx, 1.5*vy
+        traj.append((x, y))
+    return traj
+\end{lstlisting}
+Reflecting the overshoot keeps the ball exactly on its ideal path even if a wall is crossed in the middle of a step.
+(The code assumes $\Delta t\,\abs{v_x}<W$ and $\Delta t\,\abs{v_y}<H$.)
+\item Each bounce only changes a sign, so $\abs{v_x}$ and $\abs{v_y}$ are invariant.
+Unfold the box by reflecting it across its walls: the motion becomes a straight line in the plane, and $x$ and $y$ wrap with periods $2W/\abs{v_x}$ and $2H/\abs{v_y}$.
+If the ratio of these periods is rational, the trajectory is periodic; otherwise it never closes and eventually passes arbitrarily close to every point of the box.
+\item With origin $O'$: $\sum m_i\pvec{O'P_i}=(\sum m_i)\pvec{O'O}+\sum m_i\pvec{OP_i}$.
+Dividing by $\sum m_i$ shifts the result by exactly $\pvec{O'O}$, so it names the same point; the weights $m_i/\sum m_j$ sum to $1$, as in CH02-CON04.
+With $P_i(t)=P_i(0)+t\vc v_i$, we get $G(t)=G(0)+t\,\frac{\sum m_i\vc v_i}{\sum m_i}$.
+\begin{lstlisting}
+def centre_of_mass(points, masses):
+    M = sum(masses)
+    return tuple(sum(m*p[k] for p, m in zip(points, masses)) / M
+                 for k in range(len(points[0])))
+\end{lstlisting}
+\end{enumerate}
+\end{solution}

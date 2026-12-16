@@ -1,2 +1,271 @@
 \chapter{Vectors}\label{ch:02}
-\emph{In preparation.}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~2:
+\begin{itemize}
+  \item \S2.1 points and vectors, the zero vector, parallel vectors;
+  \item \S2.2 vector addition; \S2.3 scalar multiplication and subtraction;
+  \item \S2.4 the rules of vector arithmetic (Thm~2.1), the middle-point formula and the centre of mass;
+  \item \S2.5 bases and coordinates (Thms~2.3--2.5), column and row vectors, transpose, standard basis;
+  \item \S2.6 $\R^n$, bases in $\R^n$, and abstract vector spaces (polynomials, images, $\Z_3^n$).
+\end{itemize}
+
+\textbf{Learning objectives.} You should be able to
+\begin{itemize}
+  \item add, subtract and scale vectors both geometrically and in coordinates;
+  \item prove arithmetic rules from the geometric definitions and from the vector-space axioms;
+  \item use the middle-point and centroid formulas, and explain why they do not depend on the origin;
+  \item compute coordinates in a non-standard basis and explain why they are unique;
+  \item decide whether a given set with given operations is a vector space.
+\end{itemize}
+
+\textbf{Prerequisites.} Chapter~1. Similar triangles.
+\end{chapteroverview}
+
+% =====================================================================
+\sectionA
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.7,>=Stealth]
+  \draw[step=1,laGrey!30,very thin] (-4,-2) grid (8,4);
+  \draw[->,laGrey] (-4,0) -- (8.3,0); \draw[->,laGrey] (0,-2) -- (0,4.3);
+  \draw[->,very thick,laRed] (0,0) -- (3,1) node[midway,below right] {$\vc u$};
+  \draw[->,very thick,laGreen] (0,0) -- (-1,2) node[midway,left] {$\vc v$};
+\end{tikzpicture}
+\caption{The vectors $\vc{u}$ and $\vc{v}$ of CH02-EX01 on a unit grid.}
+\label{fig:ch02-grid}
+\end{figure}
+
+\begin{exfound}{CH02-EX01}{1}{Tip-to-tail on a grid}
+Copy \cref{fig:ch02-grid} onto squared paper.
+\begin{enumerate}
+  \item Construct $\vc u+\vc v$, $\vc u-\vc v$, $2\vc u-\vc v$ and $-\tfrac12\vc u+\vc v$ geometrically with the tip-to-tail rule of ILA Def.~2.3, and read off their coordinates.
+  \item Find the vector $\vc w$ with $\vc u+\vc w=\vc v$, first geometrically, then by computing.
+  \item Check (a) by componentwise arithmetic in the standard basis.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH02-EX02}{1}{Componentwise arithmetic and vector equations}
+\begin{enumerate}
+  \item With $\vc u=(1,-2,3)$ and $\vc v=(4,0,-1)$, compute $2\vc u-3\vc v$.
+  \item In $\R^5$, with $\vc u=(1,0,2,-1,3)$ and $\vc v=(2,1,0,1,-1)$, compute $\vc u+2\vc v$.
+  \item Solve the vector equation $2\vc x+\vc u=3\vc v$ for $\vc x$, with $\vc u,\vc v$ from (a). Justify each step with a rule from ILA Thm~2.1.
+  \item Find scalars $a,b$ with $a(1,2)+b(3,1)=(7,4)$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH02-EX03}{1}{Midpoints, centroids and the missing vertex}
+Let $A=(1,2)$, $B=(5,4)$ and $C=(3,8)$.
+\begin{enumerate}
+  \item Find the midpoint of $AB$ and the centre of mass (centroid) of the triangle $ABC$.
+  \item Find the point $D$ for which $ABCD$, with the vertices in this order, is a parallelogram.
+  \item There are exactly three points $D$ for which $A$, $B$, $C$, $D$ are the four vertices of a parallelogram (in some order). Find all three and sketch them.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH02-EX04}{2}{Coordinates in a non-standard basis}
+All vectors below are given in the standard basis.
+\begin{enumerate}
+  \item Find the coordinates $(x,y)$ of $\vc v=(4,7)$ in the basis $\vc e_1=(2,1)$, $\vc e_2=(1,3)$, i.e.\ solve $x\vc e_1+y\vc e_2=\vc v$. Draw the corresponding grid.
+  \item Let $\vc e_1=(1,0)$ and $\vc e_2=(1,\epsilon)$ with $\epsilon>0$. Find the coordinates of $\vc v=(0,1)$ as a function of $\epsilon$, and evaluate them for $\epsilon=0.01$. Compare with ILA Ex.~2.8.
+  \item Show that $\{(2,1),(-4,-2)\}$ is \emph{not} a basis of the plane. Give a vector with no representation and a vector with infinitely many representations.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH02-EX05}{2}{The section formula}
+Let $P$ lie on the segment $AB$ with $\abs{AP}:\abs{PB}=m:n$, where $m,n>0$.
+\begin{enumerate}
+  \item Imitate the proof of the middle-point formula (ILA Thm~2.2) to show that, for any point $O$,
+  \[ \pvec{OP}=\frac{n}{m+n}\,\pvec{OA}+\frac{m}{m+n}\,\pvec{OB}. \]
+  \item Check that $m=n$ gives the middle-point formula.
+  \item With $A=(1,1)$ and $B=(7,4)$, find the point dividing $AB$ in the ratio $2:1$.
+  \item Show that the centroid divides each median in the ratio $2:1$ by applying (a) to the median from $A$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH02-EX06}{2}{Is it a vector space?}
+For each set, with the usual addition and scalar multiplication, decide whether it is a real vector space. If it is not, name a rule of ILA Thm~2.1 (or closure) that fails and give a concrete counterexample.
+\begin{enumerate}
+  \item Polynomials of degree at most $2$ (ILA Ex.~2.12).
+  \item Polynomials of degree \emph{exactly} $2$.
+  \item The first quadrant $\{(x,y):x\ge0,\ y\ge0\}$.
+  \item The line $\{(x,y):x+y=1\}$.
+  \item The line $\{(x,y):x+y=0\}$.
+  \item Grey-scale $2\times2$ images whose pixel values all lie in $[0,1]$.
+\end{enumerate}
+Finally, in $\Z_3^2$ (ILA Ex.~2.14), how many vectors are there? Compute $2\cdot(1,2)+(2,1)$, and list all multiples $k(1,2)$, $k\in\{0,1,2\}$.
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH02-CON01}{1}{A vector has no address}
+Let $ABCD$ be a parallelogram, with the vertices listed in order around the boundary.
+\begin{enumerate}
+  \item Which of the following are true: $\pvec{AB}=\pvec{DC}$, $\pvec{AB}=\pvec{CD}$, $\pvec{AD}=\pvec{BC}$, $\pvec{AC}=\pvec{BD}$? Explain each with ILA Def.~2.1.
+  \item ILA compares a vector to the weight ``$80$~kg'' of two different people. Explain the analogy, and say where it breaks down. What does a vector have that a weight does not?
+  \item A student says: ``the vector $\vc v$ starts at the origin''. Is this a statement about $\vc v$, or about a particular arrow representing it?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH02-CON02}{2}{When do lengths add?}
+Answer with sketches and words; no lengths can be computed yet (that is Chapter~3).
+\begin{enumerate}
+  \item For which pairs $\vc u,\vc v$ is $\nrm{\vc u+\vc v}=\nrm{\vc u}+\nrm{\vc v}$?
+  \item For which pairs is $\vc u+\vc v=\zv$? Is there a pair of non-zero vectors with $\nrm{\vc u+\vc v}=0$?
+  \item Explain geometrically why $\nrm{\vc u+\vc v}\le\nrm{\vc u}+\nrm{\vc v}$ should always hold, and relate this to CH01-CON02(c).
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH02-CON03}{2}{Why nearly parallel bases are dangerous}
+In ILA's interactive illustration~2.22, the coordinates of a fixed point ``rise dramatically and erratically'' when the two basis vectors become almost parallel.
+\begin{enumerate}
+  \item Use CH02-EX04(b) to explain this behaviour quantitatively.
+  \item Suppose the point $P$ is measured with an error of $0.01$ in its $y$-coordinate, and $\epsilon=0.01$. How large can the resulting error in the coordinates be? What would happen with the standard basis?
+  \item An engineer chooses two nearly parallel force sensors to measure a 2D force. Explain why this is a poor design.
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH02-CON04}{2}{Points versus vectors: which expressions make sense?}
+ILA writes the middle-point formula as $M=\tfrac12(A+B)$, although adding points is not defined.
+Fix an origin $O$, and interpret a point $X$ as the vector $\pvec{OX}$.
+\begin{enumerate}
+  \item Show that $\tfrac12(A+B)$ gives the \emph{same point} whichever origin is used. Hint: replace $O$ by $O'$, write $\pvec{O'X}=\pvec{O'O}+\pvec{OX}$, and compare.
+  \item Show that $A+B$ does \emph{not} have this property.
+  \item Classify each expression as a point, a vector, or meaningless (origin-dependent):
+  $B-A$, \ $2A-B$, \ $A+B-C$, \ $\tfrac13(A+B+C)$, \ $A-B+C-D$, \ $3A$.
+  \item State a general rule in terms of the coefficients $c_i$ of $\sum c_iA_i$.
+\end{enumerate}
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH02-PROOF01}{1}{The rule $k(l\vc v)=(kl)\vc v$}[\ilaref{left to reader}]
+ILA proves most of Thm~2.1 but leaves rule~(v) to the reader.
+Prove it from Def.~2.4 (scalar multiplication). Show that both sides have the same length, and then the same direction, treating the cases by the signs of $k$ and $l$. Do not forget the cases $k=0$, $l=0$ and $\vc v=\zv$.
+\end{exproof}
+
+\begin{exproof}{CH02-PROOF02}{2}{Consequences of the axioms}
+In this exercise, treat rules (i)--(vi), (ix) and (x) of ILA Thm~2.1 as \emph{axioms} of a vector space, as in ILA Def.~2.11, and do not use geometry.
+\begin{enumerate}
+  \item Prove that the zero vector is unique: if $\vc v+\vc z=\vc v$ for every $\vc v$, then $\vc z=\zv$.
+  \item Prove that $0\vc v=\zv$ for every $\vc v$ (this is rule (vii)). Hint: $0\vc v=(0+0)\vc v$.
+  \item Prove that the negative is unique, and that $(-1)\vc v=-\vc v$.
+  \item Prove that if $k\vc v=\zv$, then $k=0$ or $\vc v=\zv$.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH02-PROOF03}{2}{Parallelogram diagonals and Varignon's theorem}
+\begin{enumerate}
+  \item Prove with vectors that the diagonals of a parallelogram bisect each other.
+  \item (Varignon) Let $A,B,C,D$ be \emph{any} four points in space, and let $P,Q,R,S$ be the midpoints of $AB$, $BC$, $CD$, $DA$. Prove that $\pvec{PQ}=\pvec{SR}$, so that $PQRS$ is a parallelogram.
+  \item Does (b) require $A,B,C,D$ to lie in a plane? Explain why the vector proof does not care.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH02-PROOF04}{3}{The centroid of a tetrahedron}
+Let $ABCD$ be a tetrahedron, and let $G_A$ be the centroid of the face $BCD$ opposite $A$.
+\begin{enumerate}
+  \item Show that the point $G$ on the segment $AG_A$ with $\abs{AG}:\abs{GG_A}=3:1$ satisfies $\pvec{OG}=\tfrac14(\pvec{OA}+\pvec{OB}+\pvec{OC}+\pvec{OD})$.
+  \item Deduce that the four segments from each vertex to the centroid of the opposite face all pass through one point.
+  \item Generalise: for points $A_1,\dots,A_n$, define $G=\frac1n\sum_i A_i$. Show that $G$ lies on the segment from $A_n$ to the centroid of $A_1,\dots,A_{n-1}$, and find the ratio in which it divides it. Check that $n=3$ gives ILA Ex.~2.5.
+\end{enumerate}
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH02-PY01}{1}{A vector class from scratch}
+\begin{pyspec}
+  \item[Mathematical objective] Realise $\R^n$ (ILA Def.~2.9) as a data type and test the rules of Thm~2.1 empirically.
+  \item[Programming objective] Implement the class \code{Vector} in \code{ch02\_exercises.py}, storing the components as a tuple of floats. Support \code{u + v}, \code{u - v}, \code{-u}, \code{k * u}, \code{u * k}, \code{len(u)}, \code{u[i]}, \code{repr}, and a method \code{isclose(other, tol=1e-12)}.
+  \item[Input] Any iterable of numbers.
+  \item[Expected behaviour] Operations return new \code{Vector}s; mixing dimensions raises \code{ValueError}; multiplying two vectors with \code{*} raises \code{TypeError}.
+  \item[Constraints] No NumPy.
+  \item[Tests] Each rule (i)--(x) of Thm~2.1 holds for 100 random triples of vectors in $\R^4$ and random scalars (seed 2), up to tolerance; ILA Ex.~2.6 gives $\vc u+\vc v-2\vc w=\zv$.
+  \item[Extension] Make \code{Vector} work over $\Z_3$ by adding an optional \code{modulus} argument, and check Thm~2.1 there too.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH02-PY02}{2}{Sierpinski triangles two ways}
+\begin{pyspec}
+  \item[Mathematical objective] Use the middle-point formula repeatedly (ILA Ex.~2.4).
+  \item[Programming objective] Implement (1) \code{sierpinski(A, B, C, depth)}, which returns the list of filled triangles after \code{depth} subdivisions; (2) \code{chaos\_game(A, B, C, n, seed)}, which starts at $A$ and repeatedly moves halfway towards a randomly chosen vertex, returning the $n$ visited points.
+  \item[Input] Points as pairs of floats.
+  \item[Expected output] (1) has $3^{\text{depth}}$ triangles with total area $(3/4)^{\text{depth}}$ times the original. (2) gives points inside the triangle that, when plotted, show the same fractal.
+  \item[Constraints] Write (1) recursively.
+  \item[Tests] Counts and areas for depths $0$--$5$; every chaos-game point is a convex combination of $A,B,C$ (all barycentric weights $\ge -10^{-12}$).
+  \item[Extension] Explain why the chaos game produces the Sierpinski triangle. Hint: each move is ``halve the distance to a vertex''.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH02-PY03}{2}{Coordinates in a 2D basis and their blow-up}
+\begin{pyspec}
+  \item[Mathematical objective] Compute coordinates in a basis (ILA Thm~2.4) and quantify the sensitivity found in CH02-CON03.
+  \item[Programming objective] Derive by hand (substitution) a formula for $(x,y)$ in $x\vc e_1+y\vc e_2=\vc v$, and implement \code{coords\_2d(e1, e2, v)}. Then implement \code{amplification(eps)}: for $\vc e_1=(1,0)$, $\vc e_2=(1,\epsilon)$, return the ratio (change in coordinates)/(change in $\vc v$) for a perturbation $\delta\vc v=(0,10^{-6})$.
+  \item[Input] Pairs of floats.
+  \item[Expected output] \code{coords\_2d((2,1),(1,3),(4,7))} returns \code{(1.0, 2.0)}. \code{amplification(eps)} grows like $\sqrt2/\epsilon$.
+  \item[Constraints] No \code{numpy.linalg}. Raise \code{ValueError} if the basis vectors are parallel, i.e.\ if $\abs{e_{1x}e_{2y}-e_{1y}e_{2x}}\le10^{-12}\nrm{\vc e_1}\nrm{\vc e_2}$; the lengths may be computed with \code{math.hypot}.
+  \item[Tests] Round trip $x\vc e_1+y\vc e_2=\vc v$ for random bases (seed 3); parallel input raises; the amplification for $\epsilon=10^{-3}$ is within $1\%$ of $\sqrt2\cdot10^{3}$.
+  \item[Extension] Plot the amplification against $\epsilon$ on log--log axes. What is the slope?
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{exapp}{CH02-APP01}{1}{Flying in a crosswind}
+An aircraft flies at an airspeed of $\SI{250}{km/h}$. A steady wind of $\SI{50}{km/h}$ blows from west to east. The pilot wants a ground track due north.
+Use the basis $\vc e_1=$ east and $\vc e_2=$ north, with unit length $\SI{1}{km/h}$.
+\begin{enumerate}
+  \item Write the wind velocity $\vc w$, and explain why the ground velocity is $\vc g=\vc a+\vc w$, where $\vc a$ is the velocity relative to the air.
+  \item Find $\vc a$ (its length is $250$; use Pythagoras), the ground speed $\nrm{\vc g}$, and the heading correction angle.
+  \item How long does a $\SI{600}{km}$ flight take? How long would it take without wind?
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH02-APP02}{2}{Equilibrium of a cable ring}
+A small ring carrying a load of weight $\SI{500}{N}$ hangs from two cables. The cables pull in the unit directions $\vc d_1=\tfrac15(-3,4)$ and $\vc d_2=\tfrac15(4,3)$ (coordinates: horizontal, vertical).
+\begin{enumerate}
+  \item Equilibrium requires $T_1\vc d_1+T_2\vc d_2+\vc W=\zv$, where $\vc W=(0,-500)$. Explain why the tensions $(T_1,T_2)$ are exactly the coordinates of $-\vc W$ in the basis $\{\vc d_1,\vc d_2\}$, and find them.
+  \item If both cables are made nearly vertical, pulling in the directions $(\mp\sin\delta,\cos\delta)$, show that each tension is $250/\cos\delta$. Then repeat with nearly \emph{horizontal} cables, directions $(\mp\cos\delta,\sin\delta)$: the tensions become $250/\sin\delta$. Interpret this using CH02-CON03.
+  \item A third cable is added. Explain, using ILA Thm~2.4, why the three tensions can no longer be determined from equilibrium alone. (Chapter~5 returns to this.)
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH02-APP03}{2}{Cross-fading images as vector arithmetic}
+Treat grey-scale images of size $m\times n$ as vectors (ILA Ex.~2.13).
+\begin{enumerate}
+  \item A video cross-fade shows $I(t)=(1-t)A+tB$ for $t\in[0,1]$. Show that if every pixel of $A$ and $B$ lies in $[0,1]$, then so does every pixel of $I(t)$.
+  \item ``Increase contrast'' is often implemented as $C=c(A-\tfrac12\vc 1)+\tfrac12\vc 1$, where $\vc 1$ is the all-ones image and $c>1$. Write $C$ as a linear combination of $A$ and $\vc 1$. Can $C$ leave $[0,1]$? Give an example.
+  \item By CH02-EX06(f), valid images do not form a vector space. Which property do they have instead that makes (a) work? Describe it in words.
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{exchallenge}{CH02-CHAL01}{3}{A Breakout-style particle simulator}
+ILA opens Chapter~2 with a Breakout game in which a ball moves with a velocity vector and speeds up by $50\%$.
+Model the ball as a point $P$ with velocity $\vc v$, moving in the box $[0,W]\times[0,H]$.
+\begin{enumerate}
+  \item \textbf{Motion.} With the update $P_{k+1}=P_k+\Delta t\,\vc v$, show that without walls $P_n=P_0+n\Delta t\,\vc v$. Which rules of Thm~2.1 did you use?
+  \item \textbf{Bounces.} A bounce off a vertical wall replaces $\vc v=(v_x,v_y)$ by $(-v_x,v_y)$, and a bounce off a horizontal wall by $(v_x,-v_y)$. Show that two consecutive bounces, one off each type of wall, give $-\vc v$, whichever comes first. Why does a ball hitting a corner exactly come straight back?
+  \item \textbf{Simulation.} Implement \code{simulate(P0, v0, W, H, dt, steps, speedup\_every=None)}, returning the list of positions. When a step would leave the box, reflect the position in the wall and flip the corresponding velocity component. If \code{speedup\_every} is given, scale $\vc v$ by $1.5$ every that many steps. Plot a trajectory.
+  \item \textbf{Invariants.} Without speed-ups, $\abs{v_x}$ and $\abs{v_y}$ never change. Test this. Also explain why the long-run trajectory depends on whether $v_y/v_x$ is rational.
+  \item \textbf{Centre of mass.} Several balls with masses $m_i$ are at $P_i$. Their centre of mass is $G=\sum m_iP_i/\sum m_i$. Prove that $G$ does not depend on the origin (compare CH02-CON04). Show that if all balls move with constant velocities $\vc v_i$ and no walls, then $G$ moves with the constant velocity $\sum m_i\vc v_i/\sum m_i$. Implement \code{centre\_of\_mass(points, masses)}.
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item The length $\nrm{\vc v}$, used here only geometrically, becomes computable in Chapter~3 via the dot product. The inequality of CH02-CON02(c) becomes the triangle inequality.
+  \item Uniqueness of coordinates (Thms~2.4--2.5) will be recast in Chapter~5 as \emph{linear independence}, and the existence of coordinates as \emph{spanning}.
+  \item The blow-up of coordinates for nearly parallel bases is measured in Chapter~7 by the determinant: $\det(\vc e_1\ \vc e_2)=\epsilon$ in CH02-EX04(b).
+  \item The change of coordinates between two bases becomes a matrix multiplication in Chapter~6.
+  \item The abstract vector spaces of \S2.6 (polynomials, images) are the natural domains of the linear mappings of Chapter~9; for example, differentiation acts linearly on polynomials.
+\end{itemize}
+\end{lookingahead}
