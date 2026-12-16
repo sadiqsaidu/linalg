@@ -1,2 +1,226 @@
 \chapter{Solutions: Gaussian Elimination}
-\emph{In preparation.}
+
+\begin{solution}{CH05-EX01}
+Add $-2$ times row~1 to row~2, and $-1$ times row~1 to row~3 (rule 3):
+\[ \begin{cases}x+y+z=4\\-3y+z=6\\y-2z=-7\end{cases} \]
+Swap rows~2 and~3 (rule 1), then add $3$ times the new row~2 to the new row~3 (rule 3):
+\[ \begin{cases}x+y+z=4\\y-2z=-7\\-5z=-15\end{cases} \]
+Back-substitution: $z=3$, $y=-7+6=-1$, $x=4+1-3=2$.
+Check: $2-1+3=4$, $4+1+9=14$, $2-2-3=-3$.
+\end{solution}
+
+\begin{solution}{CH05-EX02}
+\begin{enumerate}
+\item $R_2-2R_1$ gives $0=1$: \textbf{no solution}. The two lines are parallel and distinct.
+\item $R_2-2R_1$ gives $3y-3z=0$, and $R_3-R_1$ gives $3y-3z=0$, so after elimination one row is $0=0$.
+With $z=t$: $y=t$ and $x=1+y-z=1$.
+There are \textbf{infinitely many} solutions $(1,t,t)=(1,0,0)+t(0,1,1)$: the three planes share a line.
+\item The first two equations give $x=y=1$, which also satisfies $2x+y=3$. There is \textbf{exactly one} solution: three lines through the point $(1,1)$.
+\end{enumerate}
+\begin{pitfall}
+Having more equations than unknowns, as in (c), does \emph{not} imply that there is no solution. Only a contradiction such as $0=1$ after elimination does.
+\end{pitfall}
+\end{solution}
+
+\begin{solution}{CH05-EX03}
+$R_2-R_1$: $y+2z=1$. $R_3-R_1$: $2y+(k-1)z=m-1$. Subtracting twice the new $R_2$: $(k-5)z=m-3$.
+\begin{enumerate}[label=(\roman*)]
+\item $k\ne5$: exactly one solution, for every $m$ (three planes through one point).
+\item $k=5$ and $m\ne3$: no solution. The three normals are dependent but the planes have no common line, so they meet pairwise in three parallel lines.
+\item $k=5$ and $m=3$: $z=t$, $y=1-2t$, $x=1-y-z=t$, i.e.\ $(0,1,0)+t(1,-2,1)$. The three planes share a line.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-EX04}
+$R_2-2R_1$: $x_3+x_4=0$, and $R_3-3R_1$: $x_3+x_4=0$, so $R_3$ becomes $0=0$.
+The free variables are $x_2=s$ and $x_4=t$, giving $x_3=-t$ and $x_1=-2s+x_3-x_4=-2s-2t$:
+\[ \vc x=s\,\underbrace{(-2,1,0,0)}_{\vc p_1}+t\,\underbrace{(-2,0,-1,1)}_{\vc p_2}. \]
+Substitution confirms that $\vc p_1$ and $\vc p_2$ each satisfy all three equations.
+Since each equation has the form $\vc a\cdot\vc x=0$, we get $\vc a\cdot(s\vc p_1+t\vc p_2)=s\,\vc a\cdot\vc p_1+t\,\vc a\cdot\vc p_2=0$.
+\end{solution}
+
+\begin{solution}{CH05-EX05}
+\begin{enumerate}
+\item $x=1+s$, $y=2s+t$, $z=-1+t$. Eliminating $s=x-1$ and $t=z+1$ gives $y=2(x-1)+z+1$, i.e.\ $2x-y+z-1=0$.
+\item $(2,-1,1)\cdot(1,2,0)=0$ and $(2,-1,1)\cdot(0,1,1)=0$. Indeed $(2,-1,1)=(1,2,0)\times(0,1,1)$ (Chapter~4).
+\item With $y=s$ and $z=t$: $x=\tfrac12(1+s-t)$, so $P=(\tfrac12,0,0)+s(\tfrac12,1,0)+t(-\tfrac12,0,1)$.
+The base point and the directions differ, but they describe the same set: a plane has infinitely many parametrisations (ILA Fig.~5.14).
+\item The direction $(1,0,-1)$ is orthogonal to $(1,0,1)$ and to $(0,1,0)$. So the line is $\{x+z=4\}\cap\{y=2\}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-EX06}
+\begin{enumerate}
+\item Solving $k_1\vc v_1+k_2\vc v_2+k_3\vc v_3=\zv$ by elimination leaves a free variable. One solution is $(k_1,k_2,k_3)=(1,-1,1)$: $\vc v_1-\vc v_2+\vc v_3=\zv$.
+The span is the plane spanned by $\vc v_1$ and $\vc v_2$. Its normal is $\vc v_1\times\vc v_2=(-3,3,-3)$, so the plane is $x-y+z=0$.
+\item $a+c=2$, $a+b=3$ and $b+c=1$ give the unique solution $(a,b,c)=(2,1,0)$.
+Since the coefficient matrix row-reduces with three pivots, every right-hand side has exactly one solution, so the vectors are independent and spanning, i.e.\ a basis (Thm~5.6).
+\item $3\vc e_1+\vc e_2=\hat u_1(\vc e_1+\vc e_2)+\hat u_2(-\vc e_1+\vc e_2)$ gives $\hat u_1-\hat u_2=3$ and $\hat u_1+\hat u_2=1$, so $(\hat u_1,\hat u_2)=(2,-1)$.
+With $x_{11}=1$, $x_{21}=1$, $x_{12}=-1$, $x_{22}=1$: $u_1=1\cdot2+(-1)(-1)=3$ and $u_2=1\cdot2+1\cdot(-1)=1$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-CON01}
+\begin{enumerate}
+\item $x+y=1$, $x-y=3$ has the unique solution $(2,-1)$. After multiplying the second equation by $0$, it becomes $0=0$, and the whole line $x+y=1$ solves the new system.
+\item $R_i-R_i$ makes row $i$ equal to $0=0$, which is the same as multiplying it by $0$. Information is lost and the operation cannot be undone.
+\item Both new rows become $2x=4$: the information about $y$ is lost.
+The simultaneous update is the map $(R_1,R_2)\mapsto(R_1+R_2,R_2+R_1)$, which is not invertible, while every sequence of legal rules is.
+\item ``$R_2\leftarrow2R_2$'' (rule 2, factor $2\ne0$), then ``$R_2\leftarrow R_2-5R_1$'' (rule 3). Each step is legal, so the composite is too.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-CON02}
+$S_1\to$(C): the normals are equal and the right-hand sides differ (elimination gives $0=1$).
+$S_2\to$(A): the unique solution is $(\tfrac12,\tfrac12,\tfrac12)$.
+$S_3\to$(B): the third equation is the sum of the first two, so $0=0$ appears and one free variable remains.
+$S_4\to$(D): no two normals are parallel, yet $R_1-R_2$ gives $x-z=0$, which contradicts $x-z=1$.
+$S_5\to$(E): the second equation is twice the first, and the third plane crosses them along a line.
+\end{solution}
+
+\begin{solution}{CH05-CON03}
+\begin{enumerate}
+\item Two distinct points determine a unique line. If two lines share two points, they are the same line and share all of their points.
+\item Each equation $\vc a_i\cdot\vc x=b_i$ gives $\vc a_i\cdot(\vc x_1+t(\vc x_2-\vc x_1))=b_i+t(b_i-b_i)=b_i$.
+\item Linearity: $(x_1+t(x_2-x_1))^2$ is not a combination of $x_1^2$ and $x_2^2$ with the same weights.
+For example, $x_1=-1$, $x_2=1$ and $t=\tfrac12$ give $0^2\ne1$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-CON04}
+\begin{enumerate}
+\item $a_1+a_3=x$ and $a_2+a_3=y$. With $a_3=t$ free: $(a_1,a_2,a_3)=(x,y,0)+t(-1,-1,1)$.
+\item Extending actuator~3 by $t$ while retracting actuators~1 and~2 by $t$ moves the tool by $-t\vc d_1-t\vc d_2+t\vc d_3=\zv$. This is an internal motion of the actuators that leaves the tool fixed.
+\item Redundancy allows actuators to avoid their limits, to share load, or to keep working when one fails.
+Minimising $a_1^2+a_2^2+a_3^2=(x-t)^2+(y-t)^2+t^2$ gives $t=\tfrac{x+y}{3}$. (This is a least-squares choice; compare CH03-PROOF04.)
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-PROOF01}
+The inverses are: a swap undoes itself; scaling by $k\ne0$ is undone by scaling by $1/k$; adding $c\,R_j$ to $R_i$ ($j\ne i$) is undone by adding $-c\,R_j$ to $R_i$, because $R_j$ itself was unchanged.
+If $\vc x$ solves the original system, it satisfies every new row, since each new row is a combination of old rows with both sides combined in the same way.
+Applying the same argument to the inverse operation shows that every solution of the new system solves the old one.
+\end{solution}
+
+\begin{solution}{CH05-PROOF02}
+\begin{enumerate}
+\item $\vc a_i\cdot((1-t)\vc x_1+t\vc x_2)=(1-t)b_i+tb_i=b_i$.
+\item If there are two distinct solutions, the map $t\mapsto(1-t)\vc x_1+t\vc x_2$ is injective, so there are infinitely many. Otherwise there are $0$ or $1$.
+\item ILA's proof is constructive: it \emph{finds} the solutions, and it shows that the infinite case is parametrised by a definite number of free variables (the dimension of the solution set; Chapter~8). The argument in (b) only counts.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-PROOF03}
+\begin{enumerate}
+\item If $\sum x_j\vc a_j=\zv$ and $\sum y_j\vc a_j=\zv$, then $\sum(x_j+y_j)\vc a_j=\zv$ and $\sum(kx_j)\vc a_j=\zv$.
+\item If $\vc x$ is any solution, then $\vc x-\vc x_\mathrm p$ gives $\sum(x_j-x_{\mathrm p,j})\vc a_j=\vc b-\vc b=\zv$, so $\vc x=\vc x_\mathrm p+\vc x_\mathrm h$ with $\vc x_\mathrm h$ homogeneous.
+Conversely, $\sum(x_{\mathrm p,j}+x_{\mathrm h,j})\vc a_j=\vc b+\zv=\vc b$.
+\item $\vc x_\mathrm p=(1,0,0)$, and the homogeneous solutions are $t(0,1,1)$. The solution set is the line through $(1,0,0)$ parallel to the line of homogeneous solutions through the origin.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-PROOF04}
+\begin{enumerate}
+\item Each pivot sits in a different row of the echelon form, so there are at most $N$ pivots.
+\item There are $M$ variables and at most $N<M$ leading ones, so at least one variable is free. Setting it to $1$ and back-substituting gives a non-zero solution. A homogeneous system is always consistent, so no contradiction can arise.
+\item $k_1\vc v_1+\dots+k_{n+1}\vc v_{n+1}=\zv$ is a homogeneous system with $N=n$ equations (one per component) and $M=n+1$ unknowns, so it has a non-trivial solution.
+A basis is independent, so it has at most $n$ vectors.
+If $m<n$ vectors spanned $\R^n$, each $\vc e_i$ would be a combination of them. Any $n$ such combinations are $n>m$ vectors in an $m$-dimensional coordinate space, hence dependent by the same argument, which contradicts the independence of $\vc e_1,\dots,\vc e_n$.
+\item Every basis has exactly $n$ vectors, so the number of basis vectors is a property of $\R^n$ and not of the chosen basis.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-PY01}
+\textbf{Mathematics.} At step $k$, choose the row $p\ge k$ that maximises $\abs{a_{pk}}$, swap it with row $k$, and subtract $\frac{a_{ik}}{a_{kk}}$ times row $k$ from each row $i>k$. Then solve the triangular system from the bottom up.
+Every multiplier has absolute value at most $1$, which limits the growth of rounding errors.
+\begin{lstlisting}
+def gauss_solve(A, b, tol=1e-12):
+    n = len(A)
+    M = [list(map(float, row)) + [float(bi)] for row, bi in zip(A, b)]
+    scale = max(abs(x) for row in A for x in row) or 1.0
+    for k in range(n):
+        p = max(range(k, n), key=lambda i: abs(M[i][k]))
+        if abs(M[p][k]) <= tol * scale:
+            raise ValueError("singular")
+        M[k], M[p] = M[p], M[k]                       # rule 1
+        for i in range(k + 1, n):
+            f = M[i][k] / M[k][k]
+            for j in range(k, n + 1):
+                M[i][j] -= f * M[k][j]                # rule 3
+    x = [0.0] * n
+    for i in range(n - 1, -1, -1):
+        x[i] = (M[i][n] - sum(M[i][j]*x[j] for j in range(i+1, n))) / M[i][i]
+    return x
+\end{lstlisting}
+\textbf{Expected output.} \code{[2.0, -1.0, 3.0]} for EX01 and \code{[177.0, 121.0, 23.0, 29.0]} for the animals problem.
+\textbf{Operation count.} Step $k$ updates $(n-k)$ rows of about $(n-k)$ entries, with one multiplication and one subtraction each, so the total is $\sum_k2(n-k)^2\approx\tfrac23n^3$.
+\end{solution}
+
+\begin{solution}{CH05-PY02}
+\textbf{Mathematics.} Reduce to \emph{reduced} row echelon form: each pivot equals $1$ and is the only non-zero entry in its column.
+If a row reads $0=c$ with $c\ne0$, the system is inconsistent.
+Otherwise, set the free variables to $0$ to obtain $\vc x_\mathrm p$, whose pivot entries are the right-hand sides.
+For each free variable $f$, the homogeneous basis vector has $1$ in position $f$, $-r_{i f}$ in each pivot position $i$, and $0$ elsewhere.
+\textbf{Expected output.} EX02(b): \code{("infinite", [1,0,0], [[0,1,1]])}. EX04: \code{("infinite", [0,0,0,0], [[-2,1,0,0],[-2,0,-1,1]])}. ILA Ex.~5.5: $\vc x_\mathrm p=(4,0,0,-1)$, basis $\{(-1,1,0,0),(-2,0,1,0)\}$.
+\end{solution}
+
+\begin{solution}{CH05-PY03}
+\textbf{What goes wrong.} Without pivoting, the multiplier is $1/\epsilon$, so row~2 becomes $(0,\ 1-1/\epsilon\mid2-1/\epsilon)$. In floating point both entries round to $-1/\epsilon$, and the information ``$1$'' and ``$2$'' from row~2 is lost.
+Then $x_2=1$ is accurate, but $x_1=(1-x_2)/\epsilon$ is computed from the cancellation $1-x_2$, which leaves $0$ or a pure rounding error, divided by a tiny $\epsilon$.
+Exact solution: $x_1=\frac1{1-\epsilon}\approx1$, $x_2=\frac{1-2\epsilon}{1-\epsilon}\approx1$.
+\textbf{Expected output.} The unpivoted error in $x_1$ is about $10^{-16}/\epsilon$: about $10^{-9}$ at $\epsilon=10^{-7}$, $0.1$ to $1$ near $\epsilon=10^{-16}$, and exactly $1$ (computed $x_1=0$) at $\epsilon=10^{-17}$. The pivoted solver stays near $10^{-16}$ throughout.
+\textbf{Extension.} For Wilkinson's matrix ($1$ on the diagonal, $-1$ below it, $1$ in the last column), the last column doubles at every step, so the growth factor is $2^{n-1}$ even with partial pivoting.
+\end{solution}
+
+\begin{solution}{CH05-PY04}
+\textbf{Mathematics.} Expanding $(x_i-u)^2+(y_i-v)^2=r^2$ and putting $w=r^2-u^2-v^2$ gives $w+2x_iu+2y_iv=x_i^2+y_i^2$ (compare ILA Eq.~5.11): three linear equations in $(w,u,v)$.
+For ILA's points this gives $w=-6$, $u=-2.5$, $v=1.5$ and $r^2=-6+6.25+2.25=2.5$.
+For collinear points the three rows $(1,2x_i,2y_i)$ are dependent: subtracting row~1 from rows~2 and~3 leaves multiples of the direction of the line, which are parallel. Geometrically, no circle passes through three collinear points, or one may say the ``circle'' is a line with infinite radius.
+\textbf{Colours.} Solving ILA's system (5.5) gives $(R,G,B)\approx(210.88,180.79,94.96)$.
+\end{solution}
+
+\begin{solution}{CH05-APP01}
+\begin{enumerate}
+\item $3000I_2=5$ gives $I_2=\SI{1.667}{mA}$; $4000I_3=5$ gives $I_3=\SI{1.25}{mA}$; and $I_1=I_2+I_3=\SI{2.917}{mA}$.
+\item KCL: $I_1+I_2-I_3=0$. Left loop: $10-2I_1-4I_3=0$. Right loop: $5-6I_2-4I_3=0$.
+Elimination gives $I_3=\tfrac{35}{22}\approx\SI{1.591}{A}$, $I_1=\tfrac{20}{11}\approx\SI{1.818}{A}$ and $I_2=-\tfrac{5}{22}\approx\SI{-0.227}{A}$.
+\item $I_2<0$: the current in the right branch flows opposite to the arrow, i.e.\ into the positive terminal of the $\SI{5}{V}$ source. The source is being charged by the $\SI{10}{V}$ source.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-APP02}
+\begin{enumerate}
+\item C: $3a=c$; H: $8a=2d$; O: $2b=2c+d$. All terms involve unknowns, so the system is homogeneous. Any multiple of a balanced equation is again balanced, so there must be a free variable.
+With $a=1$: $c=3$, $d=4$, $b=5$.
+\item K: $a=c$; Mn: $a=d$; O: $4a=f$; H: $b=2f$; Cl: $b=c+2d+2e$.
+With $a=2$: $c=d=2$, $f=8$, $b=16$ and $16=2+4+2e$, so $e=5$. The balanced equation is $2,16\to2,2,5,8$.
+\item Two independent balanced reactions would be possible. The reactants could combine in two genuinely different ways, so chemistry, not mass balance, decides what happens.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-APP03}
+\begin{enumerate}
+\item $\theta(0)=a_0=10$; $\dot\theta(0)=a_1=0$; $\theta(2)=10+4a_2+8a_3=70$; $\dot\theta(2)=4a_2+12a_3=0$.
+Subtracting the last two equations gives $-4a_3=60$, so $a_3=-15$ and $a_2=45$: $\theta(t)=10+45t^2-15t^3$.
+\item $\dot\theta=90t-45t^2$ is largest at $t=1$, where it equals $45^\circ/\mathrm s$.
+\item $\theta(1)=10+45-15=40$, so the condition holds by symmetry.
+Requiring $45^\circ$ instead adds a fifth equation for four unknowns that contradicts the others: the system has no solution. A quartic, with five unknowns, is needed.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH05-CHAL01}
+\begin{enumerate}
+\item The unit vectors along the members are $\hat{\vc u}_{AB}=(1,0)$, $\hat{\vc u}_{AC}=\tfrac1{\sqrt2}(1,1)$ and $\hat{\vc u}_{BC}=\tfrac1{\sqrt2}(-1,1)$.
+Joint $A$: $F_{AB}+\tfrac{F_{AC}}{\sqrt2}+R_{Ax}=0$ and $\tfrac{F_{AC}}{\sqrt2}+R_{Ay}=0$.
+Joint $B$: $-F_{AB}-\tfrac{F_{BC}}{\sqrt2}=0$ and $\tfrac{F_{BC}}{\sqrt2}+R_{By}=0$.
+Joint $C$: $\tfrac{-F_{AC}+F_{BC}}{\sqrt2}=0$ and $-\tfrac{F_{AC}+F_{BC}}{\sqrt2}-10=0$.
+The solution is $F_{AC}=F_{BC}=-5\sqrt2\approx\SI{-7.07}{kN}$ (compression), $F_{AB}=\SI{5}{kN}$ (tension), $R_{Ax}=0$ and $R_{Ay}=R_{By}=\SI{5}{kN}$.
+\item There are now $9$ unknowns (four member forces, five reactions) and $8$ equations (four joints). Elimination leaves one free variable: the force in $CD$ can be anything, with the other forces adjusting.
+The free variable is fixed by the members' \emph{elasticity}: deformations must be compatible, i.e.\ the stretched members must still meet at the joints. Linear algebra alone cannot decide it.
+\item $C$ is now attached only by $AC$, so equilibrium at $C$ requires the load to be balanced by a force along $AC$.
+A load along $CA$ is carried as a tension or compression in $AC$. Any load with a component across $AC$ has no solution.
+Physically, member $AC$ swings about the pin $A$; the structure is a mechanism, not a truss.
+In matrix language (Chapter~8), the load vector is not in the column space.
+\item The reference \code{truss\_system} builds one row per joint and direction, and one column per member force and per reaction; the statuses for the three cases are \code{"unique"}, \code{"infinite"} and \code{"none"}.
+\end{enumerate}
+\end{solution}

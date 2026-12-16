@@ -1,2 +1,307 @@
 \chapter{Gaussian Elimination}\label{ch:05}
-\emph{In preparation.}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~5:
+\begin{itemize}
+  \item \S5.1--5.2 lines in implicit form and motivating systems (video compression, circuits, circle fitting, a Babylonian problem);
+  \item \S5.3 the three elimination rules (Thm~5.1) and triangular systems;
+  \item \S5.4 special cases: no solution and infinitely many solutions, with their geometric configurations of lines and planes;
+  \item \S5.5 homogeneous systems; \S5.6 implicit and explicit forms;
+  \item \S5.7 the proofs: elimination preserves solutions (Thm~5.2), and every system has $0$, $1$ or $\infty$ solutions (Thm~5.3);
+  \item \S5.8 linear combinations, independence and the basis theorem (Defs.~5.1--5.2, Thms~5.4--5.5);
+  \item \S5.9 span (Def.~5.3, Thm~5.6); \S5.10 change of basis.
+\end{itemize}
+
+\textbf{Learning objectives.} You should be able to
+\begin{itemize}
+  \item solve linear systems by elimination, justifying each step with a rule;
+  \item classify solution sets algebraically and geometrically, and write them in parametric form;
+  \item decide linear independence and span, and change basis in the plane;
+  \item prove why elimination works and why a system cannot have exactly two solutions;
+  \item implement a robust elimination solver and understand why pivoting matters.
+\end{itemize}
+
+\textbf{Prerequisites.} Chapter~2 (bases and coordinates) and Chapter~3 (lines and planes in implicit and explicit form).
+\end{chapteroverview}
+
+% =====================================================================
+\sectionA
+
+\begin{exfound}{CH05-EX01}{1}{Elimination with named rules}
+Solve the system below by Gaussian elimination. Name the rule of Thm~5.1 (swap, scale by a non-zero constant, add a multiple of another row) used at each step, and finish by back-substitution. Check your answer in every original equation.
+\[
+\begin{cases}
+x+y+z=4,\\
+2x-y+3z=14,\\
+x+2y-z=-3.
+\end{cases}
+\]
+\end{exfound}
+
+\begin{exfound}{CH05-EX02}{1}{Classifying three systems}
+For each system, decide whether it has no solution, exactly one or infinitely many. Give the solution set in parametric form where it exists, and describe it geometrically.
+\[
+\text{(a)}\ \begin{cases}x+2y=3\\2x+4y=7\end{cases}\qquad
+\text{(b)}\ \begin{cases}x-y+z=1\\2x+y-z=2\\x+2y-2z=1\end{cases}\qquad
+\text{(c)}\ \begin{cases}x+y=2\\x-y=0\\2x+y=3\end{cases}
+\]
+\end{exfound}
+
+\begin{exfound}{CH05-EX03}{2}{A system with a parameter}
+For which values of the real parameters $k$ and $m$ does the system
+\[
+\begin{cases}
+x+y+z=1,\\
+x+2y+3z=2,\\
+x+3y+kz=m
+\end{cases}
+\]
+have (i) exactly one solution, (ii) no solution, (iii) infinitely many solutions? In case (iii), find the solution set. Interpret the cases as configurations of three planes (ILA \S5.4).
+\end{exfound}
+
+\begin{exfound}{CH05-EX04}{2}{A homogeneous system with two free variables}
+Solve
+\[
+\begin{cases}
+x_1+2x_2-x_3+x_4=0,\\
+2x_1+4x_2-x_3+3x_4=0,\\
+3x_1+6x_2-2x_3+4x_4=0.
+\end{cases}
+\]
+Write the solution as $s\vc p_1+t\vc p_2$. Verify that $\vc p_1$ and $\vc p_2$ each solve the system, and explain why every combination $s\vc p_1+t\vc p_2$ does too.
+\end{exfound}
+
+\begin{exfound}{CH05-EX05}{2}{From parametric to implicit and back}[\cumulative{Ch.~3}]
+\begin{enumerate}
+  \item Following ILA \S5.6, eliminate $s,t$ to write the plane $P(s,t)=(1,0,-1)+s(1,2,0)+t(0,1,1)$ in the form $ax+by+cz+d=0$.
+  \item Check that $(a,b,c)$ is orthogonal to both direction vectors.
+  \item Convert your implicit equation back to a parametric form by choosing two free variables. Why is your answer different from the original parametrisation, and why is that not a contradiction?
+  \item A line in 3D has no single implicit equation. Write the line $(1,2,3)+t(1,0,-1)$ as the intersection of two planes.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH05-EX06}{2}{Independence, span and change of basis}
+\begin{enumerate}
+  \item Show that $\vc v_1=(1,2,1)$, $\vc v_2=(2,1,-1)$, $\vc v_3=(1,-1,-2)$ are linearly dependent, and find a non-trivial relation $k_1\vc v_1+k_2\vc v_2+k_3\vc v_3=\zv$. Which vectors does their span contain?
+  \item Show that $(1,1,0)$, $(0,1,1)$, $(1,0,1)$ form a basis of $\R^3$ (Thm~5.6), and find the coordinates of $(2,3,1)$ in this basis.
+  \item In the plane, let $\hat{\vc e}_1=\vc e_1+\vc e_2$ and $\hat{\vc e}_2=-\vc e_1+\vc e_2$. A vector has coordinates $(3,1)$ in the basis $\{\vc e_1,\vc e_2\}$. Find its coordinates in $\{\hat{\vc e}_1,\hat{\vc e}_2\}$, and check the relation $u_i=\sum_jx_{ij}\hat u_j$ of ILA Eq.~(5.107).
+\end{enumerate}
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH05-CON01}{1}{The fine print of the elimination rules}
+\begin{enumerate}
+  \item Multiplying an equation by $0$ is not allowed (ILA \S5.7.1). Give a system whose solution set changes if you do it.
+  \item ``Add a multiple of \emph{another} row''. Why must the row be another one? What happens if you add $-1$ times a row to itself?
+  \item A student replaces $R_1$ by $R_1+R_2$ and, \emph{in the same step}, $R_2$ by $R_2+R_1$, both computed from the old rows. Apply this to $x+y=1$, $x-y=3$ and show that information is lost. Why is this not a sequence of legal operations?
+  \item ILA's interactive illustration~5.9 multiplies one row by $5$ and the other by $2$ and subtracts them. Show that this \emph{is} a composition of legal rules.
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH05-CON02}{2}{Matching systems to plane pictures}
+Match each system to one of the configurations
+(A) three planes through a single point,
+(B) three planes through a common line,
+(C) three parallel distinct planes,
+(D) planes that meet pairwise in three parallel lines but have no common point,
+(E) two coincident planes cut by a third.
+First predict from the normal vectors, then confirm by elimination.
+\[
+S_1:\begin{cases}x+y+z=1\\x+y+z=2\\x+y+z=3\end{cases}\quad
+S_2:\begin{cases}x+y=1\\y+z=1\\x+z=1\end{cases}\quad
+S_3:\begin{cases}x+y+z=0\\x-y=0\\2x+z=0\end{cases}\quad
+S_4:\begin{cases}x+y=0\\y+z=0\\x-z=1\end{cases}\quad
+S_5:\begin{cases}x+y+z=1\\2x+2y+2z=2\\x-y=0\end{cases}
+\]
+\end{exconcept}
+
+\begin{exconcept}{CH05-CON03}{2}{Why never exactly two solutions?}
+\begin{enumerate}
+  \item Explain geometrically why two lines in the plane cannot meet in exactly two points.
+  \item Suppose $\vc x_1\ne\vc x_2$ both solve a linear system. Show that $\vc x_1+t(\vc x_2-\vc x_1)$ is a solution for every $t$.
+  \item The equation $x^2=1$ has exactly two solutions. Which hypothesis of (b) fails for it?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH05-CON04}{2}{Free variables as degrees of freedom}
+A planar positioning stage moves a tool to a target $(x,y)$ using three linear actuators with extensions $a_1,a_2,a_3$. The tool position is $(x,y)=a_1\vc d_1+a_2\vc d_2+a_3\vc d_3$, where $\vc d_1=(1,0)$, $\vc d_2=(0,1)$ and $\vc d_3=(1,1)$.
+\begin{enumerate}
+  \item Write the system for $(a_1,a_2,a_3)$ given the target $(x,y)$, and solve it with one free variable.
+  \item Interpret the free variable physically. What motion of the actuators leaves the tool fixed?
+  \item Why might an engineer \emph{want} such redundancy? How could the free variable be chosen, e.g.\ to keep the actuators' extensions small?
+\end{enumerate}
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH05-PROOF01}{1}{Row operations are reversible}
+For each of the three elimination rules, write down the operation that undoes it. Use this to give a short proof that the original and the transformed system have exactly the same solutions: show that every solution of either system solves the other.
+\end{exproof}
+
+\begin{exproof}{CH05-PROOF02}{2}{The three-outcome theorem}
+Let $\vc a_i\cdot\vc x=b_i$, $i=1,\dots,N$, be a linear system in $\vc x\in\R^M$.
+\begin{enumerate}
+  \item Prove that if $\vc x_1$ and $\vc x_2$ are solutions, then so is $(1-t)\vc x_1+t\vc x_2$ for every $t\in\R$.
+  \item Deduce Thm~5.3 without using elimination: the number of solutions is $0$, $1$ or infinite.
+  \item Compare your proof with ILA's proof via elimination. What does ILA's proof give that yours does not? (Think about how to \emph{find} the solutions and how many parameters they need.)
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH05-PROOF03}{2}{Particular plus homogeneous}
+Consider a system written as $\sum_jx_j\vc a_j=\vc b$ (column form) and its homogeneous version with $\vc b=\zv$.
+\begin{enumerate}
+  \item Prove that the solutions of the homogeneous system are closed under addition and scalar multiplication.
+  \item Prove that if $\vc x_\mathrm p$ is one solution of the full system, then \emph{every} solution has the form $\vc x_\mathrm p+\vc x_\mathrm h$ with $\vc x_\mathrm h$ homogeneous, and that every such vector is a solution.
+  \item Illustrate (b) with EX02(b): find $\vc x_\mathrm p$ and the homogeneous solutions, and draw the picture.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH05-PROOF04}{3}{$n+1$ vectors in $\R^n$ are dependent}
+ILA's basis theorem (Thm~5.5) shows that three vectors in the plane and four in space are dependent, using geometry. Here is a proof that works in every dimension.
+\begin{enumerate}
+  \item Show that, after elimination, a homogeneous system with $N$ equations and $M$ unknowns has at most $N$ leading variables (pivots).
+  \item Deduce that if $M>N$, then there is at least one free variable, and hence a non-trivial solution.
+  \item Conclude that any $n+1$ vectors in $\R^n$ are linearly dependent. Then show that a basis of $\R^n$ has at most $n$ vectors, and, using span, that it has at least $n$.
+  \item Explain why (c) justifies calling $n$ the \emph{dimension} of $\R^n$, a point ILA Def.~2.12 promises to show ``later''.
+\end{enumerate}
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH05-PY01}{2}{Gaussian elimination with partial pivoting}
+\begin{pyspec}
+  \item[Mathematical objective] Implement the elimination of ILA \S5.7.2 for square systems with a unique solution.
+  \item[Programming objective] Implement \code{gauss\_solve(A, b)} for a list-of-rows matrix $\mx A$ and a list $\vc b$. Reduce to triangular form using \emph{partial pivoting}: in each column, swap up the row with the largest absolute entry. Then back-substitute.
+  \item[Input] An $n\times n$ list of lists and a list of length $n$. Do not modify the inputs.
+  \item[Expected output] The solution as a list of floats. Raise \code{ValueError("singular")} if a pivot is smaller than $10^{-12}$ times the largest entry of $\mx A$.
+  \item[Constraints] No \code{numpy.linalg}. Use only the three elimination rules.
+  \item[Tests] EX01 gives $(2,-1,3)$. ILA Ex.~6.7 (four animals) gives $(177,121,23,29)$. Random $10\times10$ systems (seed 10) agree with \code{numpy.linalg.solve} to $10^{-9}$. A singular matrix raises.
+  \item[Extension] Count the floating-point operations of your solver and show that they grow like $\tfrac23n^3$.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH05-PY02}{2}{A solver that reports the whole solution set}
+\begin{pyspec}
+  \item[Mathematical objective] Implement the general case of ILA Thm~5.3: zero, one or infinitely many solutions, with a parametrisation.
+  \item[Programming objective] Implement \code{solve\_system(A, b, tol=1e-10)} for rectangular $\mx A$. It returns a tuple \code{(status, xp, basis)} with \code{status} in \code{\{"none", "unique", "infinite"\}}, a particular solution \code{xp} (or \code{None}), and a list of vectors spanning the homogeneous solutions (empty if the solution is unique).
+  \item[Input] $\mx A$ of size $N\times M$ (any $N$, $M$) and $\vc b$ of length $N$.
+  \item[Expected output] For EX02(b): \code{"infinite"}, $\vc x_\mathrm p=(1,0,0)$, basis $\{(0,1,1)\}$. For EX04: \code{"infinite"} with two basis vectors.
+  \item[Constraints] Reduce fully to reduced row echelon form, so that the free variables can be read off. Skip columns with no usable pivot (ILA Ex.~5.5).
+  \item[Tests] The EX02 and EX04 systems; ILA Ex.~5.5; random consistent systems built as $\vc b=\mx A\vc x$ (seed 11), for which $\mx A(\vc x_\mathrm p+\sum t_i\vc p_i)=\vc b$ for random $t_i$.
+  \item[Extension] Return the pivot columns too. Their number will be called the rank in Chapter~8.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH05-PY03}{3}{Why pivoting matters}[\enrichment]
+\begin{pyspec}
+  \item[Mathematical objective] See that elimination, although exact in theory, can fail badly in floating point without row swaps.
+  \item[Programming objective] Implement \code{solve\_no\_pivot(A, b)}, which never swaps rows. Compare it with \code{gauss\_solve} on $\begin{pmatrix}\epsilon&1\\1&1\end{pmatrix}\vc x=\begin{pmatrix}1\\2\end{pmatrix}$ for $\epsilon=10^{-1},10^{-2},\dots,10^{-17}$, and return the errors of both methods.
+  \item[Input] A list of $\epsilon$ values.
+  \item[Expected output] A table of errors. Without pivoting, the error in $x_1$ grows roughly like $10^{-16}/\epsilon$ and reaches order $1$ near $\epsilon=10^{-16}$; with pivoting it stays at rounding level.
+  \item[Constraints] Explain in the docstring what goes wrong: the multiplier $1/\epsilon$ is huge, and information in the second row is swamped.
+  \item[Tests] For $\epsilon=10^{-17}$, the unpivoted $x_1$ has error $>0.5$ and the pivoted error is $<10^{-12}$.
+  \item[Extension] Find a $3\times3$ matrix for which even partial pivoting gives a large \emph{growth factor} (look up Wilkinson's example) and measure it.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH05-PY04}{2}{Circles and colours}
+\begin{pyspec}
+  \item[Mathematical objective] Linearise a non-linear problem (ILA Ex.~5.3), and invert a linear colour transform (ILA Ex.~5.1).
+  \item[Programming objective] Implement \code{circle\_through(P1, P2, P3)}, which returns (centre, radius) by solving for $(w,u,v)$ with $w=r^2-u^2-v^2$, using your \code{gauss\_solve}. Implement \code{rgb\_to\_ycbcr} and \code{ycbcr\_to\_rgb}, the latter by solving the $3\times3$ system.
+  \item[Input] Three non-collinear points; RGB or YCbCr triples.
+  \item[Expected output] ILA's points $(-2,3),(-1,1),(-1,2)$ give centre $(-2.5,1.5)$ and radius $\sqrt{2.5}$. ILA's colour $(Y,Cb,Cr)=(180,80,150)$ gives $(R,G,B)\approx(210.9,180.8,95.0)$.
+  \item[Constraints] \code{circle\_through} raises \code{ValueError} for collinear points. Why does the linear system become singular exactly then?
+  \item[Tests] Both examples; the round trip RGB $\to$ YCbCr $\to$ RGB is the identity to $10^{-9}$ for random colours (seed 12).
+  \item[Extension] Fit a circle to $n>3$ noisy points. The system is then overdetermined; look up least squares (Chapter~10 hints at it).
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  \draw[thick] (0,0) -- (0,3) -- (6,3) -- (6,0) -- (0,0);
+  \draw[thick] (3,3) -- (3,0);
+  \draw[fill=white] (-0.3,1.1) rectangle (0.3,1.9); \node[left] at (-0.35,1.5) {$\SI{10}{V}$};
+  \node at (0,1.75) {\scriptsize$+$}; \node at (0,1.25) {\scriptsize$-$};
+  \draw[fill=white] (5.7,1.1) rectangle (6.3,1.9); \node[right] at (6.35,1.5) {$\SI{5}{V}$};
+  \node at (6,1.75) {\scriptsize$+$}; \node at (6,1.25) {\scriptsize$-$};
+  \draw[fill=white] (1.1,2.8) rectangle (1.9,3.2); \node[above] at (1.5,3.2) {$\SI{2}{\ohm}$};
+  \draw[fill=white] (4.1,2.8) rectangle (4.9,3.2); \node[above] at (4.5,3.2) {$\SI{6}{\ohm}$};
+  \draw[fill=white] (2.8,1.1) rectangle (3.2,1.9); \node[right] at (3.25,1.5) {$\SI{4}{\ohm}$};
+  \draw[->,laRed] (0.6,3.4) -- (1.0,3.4) node[midway,above] {\scriptsize$I_1$};
+  \draw[->,laRed] (5.4,3.4) -- (5.0,3.4) node[midway,above] {\scriptsize$I_2$};
+  \draw[->,laRed] (3.45,2.6) -- (3.45,2.2) node[midway,right] {\scriptsize$I_3$};
+\end{tikzpicture}
+\caption{The two-source circuit of CH05-APP01(b).}
+\label{fig:ch05-circuit}
+\end{figure}
+
+\begin{exapp}{CH05-APP01}{1}{Kirchhoff's laws}
+\begin{enumerate}
+  \item Solve ILA Ex.~5.2 completely: find $I_1$, $I_2$ and $I_3$ in milliamperes.
+  \item For the circuit in \cref{fig:ch05-circuit}, write Kirchhoff's current law at the top middle node and the voltage law for the left and right loops. Solve for $I_1$, $I_2$ and $I_3$ (in amperes).
+  \item One current is negative. What does this mean physically for the $\SI{5}{V}$ source?
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH05-APP02}{2}{Balancing a chemical reaction}
+\begin{enumerate}
+  \item Balance $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2}\to c\,\mathrm{CO_2}+d\,\mathrm{H_2O}$ by writing one equation per element. Why is the system homogeneous, and why must it have a free variable?
+  \item Balance $a\,\mathrm{KMnO_4}+b\,\mathrm{HCl}\to c\,\mathrm{KCl}+d\,\mathrm{MnCl_2}+e\,\mathrm{Cl_2}+f\,\mathrm{H_2O}$ with the smallest positive integers.
+  \item What would it mean chemically if the homogeneous system had \emph{two} free variables?
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH05-APP03}{2}{A cubic joint trajectory}
+A robot joint must move from $\theta(0)=10^\circ$ to $\theta(2)=70^\circ$ in $\SI{2}{s}$, starting and ending at rest.
+\begin{enumerate}
+  \item With $\theta(t)=a_0+a_1t+a_2t^2+a_3t^3$, write the four boundary conditions as a linear system for $(a_0,a_1,a_2,a_3)$ and solve it.
+  \item Find the maximum joint speed and when it occurs.
+  \item The controller requires the trajectory to also pass through $40^\circ$ at $t=1$. Show that the cubic of (a) already does. Then explain, in terms of the number of equations and unknowns, what would happen with a requirement of $45^\circ$ at $t=1$.
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (2,2);
+  \draw[very thick] (A) -- (B) -- (C) -- cycle;
+  \foreach \p in {A,B,C} \fill (\p) circle (2pt);
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+  \draw (A) -- ++(-0.25,-0.4) -- ++(0.5,0) -- cycle;
+  \draw (B) ++(0,-0.15) circle (0.12); \draw (3.7,-0.3) -- (4.3,-0.3);
+  \draw[->,thick,laRed] (2,2.9) -- (2,2.1) node[midway,right] {$\SI{10}{kN}$};
+\end{tikzpicture}
+\caption{A three-member truss with a pin at $A$, a roller at $B$ and a load at $C$ (CH05-CHAL01).}
+\label{fig:ch05-truss}
+\end{figure}
+
+\begin{exchallenge}{CH05-CHAL01}{3}{Forces in a planar truss}
+In \cref{fig:ch05-truss}, $A=(0,0)$, $B=(4,0)$ and $C=(2,2)$ (metres). The members $AB$, $AC$ and $BC$ are pin-jointed. $A$ is a pin (reactions $R_{Ax}$, $R_{Ay}$), $B$ is a roller (vertical reaction $R_{By}$), and a load of $\SI{10}{kN}$ acts downwards at $C$. A member force $F$ is positive in tension: it pulls each end node towards the other node.
+\begin{enumerate}
+  \item Write force equilibrium ($x$ and $y$) at each of the three joints. This gives $6$ equations in $6$ unknowns. Solve them by elimination and state which members are in tension and which in compression.
+  \item Add a fourth member from $C$ to a new pin support $D=(2,-1)$ below $AB$. Count the equations and unknowns again, and show that the system now has a free variable. Engineers call this \emph{statically indeterminate}. What extra physical information fixes the free variable?
+  \item Remove member $BC$ from the original truss. Show that the equations now have a solution when the load at $C$ points along the line $CA$, but none for the vertical load. What happens physically? (This is a \emph{mechanism}.)
+  \item Implement \code{truss\_system(nodes, members, supports, loads)}, which assembles the equilibrium equations, and solve them with your \code{solve\_system} from CH05-PY02. Report the status for the three cases above.
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item Chapter~6 writes every system as $\mx A\vc x=\vc b$ and the elimination tableau as an augmented matrix. Elimination on $(\mx A\mid\mx I)$ computes $\mx A\inv$.
+  \item The number of pivots found by your PY02 solver is the \emph{rank} (Chapter~8). The number of free variables is the \emph{nullity}, and the identity $\text{pivots}+\text{free variables}=M$ becomes the dimension theorem.
+  \item Chapter~7 gives a single number, $\det\mx A$, that predicts whether a square system has a unique solution. In CH05-EX03 it is $k-5$.
+  \item The truss of CH05-CHAL01 returns implicitly in Chapter~8: indeterminacy is a non-trivial null space, and a mechanism is a column space that is too small.
+\end{itemize}
+\end{lookingahead}
