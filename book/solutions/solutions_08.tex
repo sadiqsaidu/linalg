@@ -1,2 +1,187 @@
 \chapter{Solutions: Rank}
-\emph{In preparation.}
+
+\begin{solution}{CH08-EX01}
+\begin{enumerate}
+\item \textbf{Subspace}: it is the null space of the $1\times3$ matrix $(1\ 2\ -1)$ (ILA Ex.~8.2).
+\item \textbf{Not}: $\zv$ is not in the set ($0\ne1$).
+\item \textbf{Not}: $(1,1,0)$ is in the set but $2(1,1,0)=(2,2,0)$ is not, since $2\ne2^2$.
+\item \textbf{Not}: $(1,0,0)$ and $(0,1,0)$ are in the set, but their sum $(1,1,0)$ is not. The set is a union of two planes.
+\item \textbf{Subspace}: a span is always closed under addition and scaling.
+\item \textbf{Subspace}: it is the column space of $\mx A$ (ILA Ex.~8.3).
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-EX02}
+\begin{itemize}
+\item $\mx A_1$: $R_2-4R_1=(0,-3,-6)$ and $R_3-7R_1=(0,-6,-12)$, so $R_3-2R_2=\vc 0$. Rank $2$, nullity $1$.
+\item $\mx A_2$: $R_2-2R_1=(0,0,-2,2)$ and $R_3-3R_1=(0,0,-2,2)$, which then cancel. The pivots are in columns $1$ and $3$; rank $2$, nullity $2$.
+\item $\mx A_3$: the first two rows $(1,1)$ and $(1,-1)$ are independent, and the others are combinations of them. Rank $2$, nullity $0$.
+\item $\mx A_4$: every row is a multiple of $(1,2,3)$. Rank $1$, nullity $2$.
+\end{itemize}
+\end{solution}
+
+\begin{solution}{CH08-EX03}
+The echelon form is $\begin{psmallmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{psmallmatrix}$, with pivots in columns $1$ and $3$, so the rank is $2$.
+\begin{enumerate}
+\item With $x_2=s$ and $x_4=t$: $x_3=-2t$ and $x_1=-2s-t$. The null space is spanned by $(-2,1,0,0)$ and $(-1,0,-2,1)$, so the nullity is $2$.
+\item Columns $1$ and $3$ of $\mx A$: $(1,2,3)$ and $(0,1,2)$. Row space: $(1,2,0,1)$ and $(0,0,1,2)$.
+\item $R_1-2R_2+R_3=\vc 0$, so $\vc y=(1,-2,1)$. Every $\vc b=\mx A\vc x$ satisfies $\vc y\cdot\vc b=\vc y\T\mx A\vc x=0$. The column space has dimension $2$, as does the plane $b_1-2b_2+b_3=0$, so they are equal.
+\item $2+2=4$ columns.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-EX04}
+\begin{enumerate}
+\item The $3\times3$ determinant is $0$, since row~2 is twice row~1. The $2\times2$ minor from rows $1,3$ and columns $1,2$ is $1-2=-1\ne0$. So the rank is $2$, in agreement with elimination.
+\item $\det\mx C(k)=-(k-1)^2(k+2)$. For $k\ne1,-2$ the rank is $3$. For $k=1$ all entries equal $1$, so the rank is $1$. For $k=-2$ the determinant vanishes, but the minor $\begin{vmatrix}1&1\\1&-2\end{vmatrix}=-3\ne0$, so the rank is $2$.
+\item Row~4 $=$ row~2 $+$ row~3: $(1,0,1,1)+(0,2,1,-2)=(1,2,2,-1)$. Dependent rows give determinant $0$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-EX05}
+\begin{enumerate}
+\item Exactly when $b_1-2b_2+b_3=0$ (EX03(c)).
+\item $1-6+5=0$, so the system is solvable. Row reduction of $(\mx A\mid\vc b)$ gives $x_1+2x_2+x_4=1$ and $x_3+2x_4=1$. Setting the free variables to zero, $\vc x_\mathrm p=(1,0,1,0)$. The general solution is $(1,0,1,0)+s(-2,1,0,0)+t(-1,0,-2,1)$: a 2-dimensional plane in $\R^4$, not through the origin.
+\item $1-0+0=1\ne0$, so $(1,0,0)$ is not in the column space.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-EX06}
+\begin{enumerate}
+\item Rank $1$: every column is a multiple of $\vc u$. Specifically $\vc u\vc v\T=\begin{psmallmatrix}1&-1\\2&-2\\3&-3\end{psmallmatrix}$.
+\item Rank $2$. The null space is $\spn\{\vc n\}$, because $\mx P\vc n=\vc n-\vc n=\zv$. The column space is the plane $x+y+z=0$, the set of vectors that $\mx P$ leaves unchanged.
+\item Rank $2$. The null space is $\spn\{\vc u\}$ and the column space is the plane orthogonal to $\vc u$.
+\item Rank $2$. The columns are in arithmetic progression, $\vc a_{,1}-2\vc a_{,2}+\vc a_{,3}=\zv$, so $(1,-2,1)$ is a null vector.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-CON01}
+(a) rank $3$, nullity $0$: nothing collapses.
+(b) rank $2$, nullity $1$: the normal direction collapses.
+(c) rank $1$, nullity $2$.
+(d) rank $2$, nullity $1$: the sun direction collapses (ILA Ex.~10.13).
+(e) rank $0$, nullity $3$.
+\end{solution}
+
+\begin{solution}{CH08-CON02}
+\begin{enumerate}
+\item $\mx R=\begin{psmallmatrix}1&2\\0&0\end{psmallmatrix}$. The column space of $\mx A$ is $\spn\{(1,2)\}$, and that of $\mx R$ is $\spn\{(1,0)\}$: different lines of the same dimension.
+\item $\mx A\vc x=\zv\iff\mx R\vc x=\zv$, because row operations do not change the solution set. A relation $\sum x_j\vc a_{,j}=\zv$ among the columns of $\mx A$ is therefore the same as a relation among the columns of $\mx R$. So the same column indices are independent, and the same ones form a basis.
+\item Each new row is a combination of old rows and vice versa (Thm~8.2), so the set of all combinations of the rows does not change.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-CON03}
+\begin{enumerate}
+\item $\vc y$ lies in the column space of $\mx A$ (a subspace of $\R^m$). $\vc x_\mathrm p$ is a vector in $\R^n$ and need not lie in any particular subspace.
+\item The non-zero rows of $\mx R$ form a basis of the \emph{row} space of $\mx A$.
+\item The columns of $\mx A$ (not of $\mx R$) at the pivot positions form a basis of the column space of $\mx A$.
+\item Only one particular solution, the one of smallest length, lies in the row space. Adding any non-zero null vector gives another solution that does not.
+\item The nullity is $5-\rank\mx A$, and the rank can be anything from $0$ to $4$. So the nullity is \emph{at least} $1$, not exactly $1$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-CON04}
+\begin{enumerate}
+\item No. The rank is at most $3$, so the nullity is $5-\rank\ge2$.
+\item No. The rank is at most $3<5$, so the column space is a proper subspace of $\R^5$.
+\item Both statements are equivalent to $\rank\mx A=n$: ``solvable for every $\vc b$'' means the column space is $\R^n$, and ``unique'' means nullity $0$. This echoes Thm~7.10.
+\item With $m<n$, the measurements cannot determine the unknowns: the null space is non-trivial. With $m>n$, generic data are inconsistent (noise puts $\vc b$ outside the column space), which calls for least squares.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-PROOF01}
+\begin{enumerate}
+\item $\zv\in U\cap W$. If $\vc a,\vc b\in U\cap W$, then $\vc a+\vc b$ and $\lambda\vc a$ lie in both $U$ and $W$.
+\item In $\R^2$, the union of the $x$-axis and the $y$-axis contains $(1,0)$ and $(0,1)$ but not $(1,1)$.
+\item ``If'' is clear: the union is then $W$ or $U$. ``Only if'': suppose neither contains the other. Pick $\vc u\in U\setminus W$ and $\vc w\in W\setminus U$. If $\vc u+\vc w\in U$, then $\vc w=(\vc u+\vc w)-\vc u\in U$, a contradiction; similarly it cannot lie in $W$. So $\vc u+\vc w\notin U\cup W$, and the union is not a subspace.
+\item The common solutions of $\mx A\vc x=\zv$ and $\mx B\vc x=\zv$ form $\operatorname{null}\mx A\cap\operatorname{null}\mx B$, which is the null space of the stacked matrix $\begin{psmallmatrix}\mx A\\\mx B\end{psmallmatrix}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-PROOF02}
+\begin{enumerate}
+\item $(\mx{AB})\vc x=\mx A(\mx B\vc x)$ is in the column space of $\mx A$, so $\rank(\mx{AB})\le\rank\mx A$. Applying this to $(\mx{AB})\T=\mx B\T\mx A\T$ gives $\rank(\mx{AB})\le\rank\mx B\T=\rank\mx B$.
+\item The column space of $\mx A+\mx B$ is contained in the set of sums $\{\vc a+\vc b\}$ with $\vc a$ in the column space of $\mx A$ and $\vc b$ in that of $\mx B$. That set is spanned by the union of a basis of each, so its dimension is at most $\rank\mx A+\rank\mx B$.
+\item $\rank(\mx{PA})\le\rank\mx A=\rank(\mx P\inv\mx{PA})\le\rank(\mx{PA})$, so equality holds. Multiplication on the right by $\mx Q$ is handled the same way.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-PROOF03}
+If $\mx A=\vc u\vc v\T$, column $j$ is $v_j\vc u$. Some $v_j\ne0$, so the column space is $\spn\{\vc u\}$ and the rank is $1$.
+Conversely, if the rank is $1$, the column space is spanned by one non-zero vector $\vc u$. Each column is $v_j\vc u$ for some number $v_j$, so $\mx A=\vc u\vc v\T$ with $\vc v=(v_1,\dots,v_n)\ne\zv$.
+The column space is $\spn\{\vc u\}$, and the null space is $\{\vc x:\vc v\cdot\vc x=0\}$, the hyperplane orthogonal to $\vc v$, because $\vc u\vc v\T\vc x=(\vc v\cdot\vc x)\vc u$.
+\end{solution}
+
+\begin{solution}{CH08-PROOF04}
+\begin{enumerate}
+\item The system is solvable $\iff\vc b$ is in the column space of $\mx A$ $\iff$ adding $\vc b$ as a column does not enlarge the column space $\iff$ the ranks are equal. (If $\vc b$ is not in the column space, the rank goes up by one.)
+\item By Thm~8.7 the solution set is $\vc x_\mathrm p+\operatorname{null}\mx A$, which is a single point iff the null space is $\{\zv\}$.
+\item By the dimension theorem, $\rank=n\iff\nullity=0$. By (a) and (b) this means unique solvability for every $\vc b$, which is invertibility (Thm~6.9), which is $\det\ne0$ (Thm~7.10).
+\item Let $r=\rank\mx A$ and $r'=\rank(\mx A\mid\vc b)$.
+(A) one point: $r=r'=3$.
+(B) common line: $r=r'=2$, no two planes coincident.
+(E) two coincident planes cut by a third: $r=r'=2$, two rows of $(\mx A\mid\vc b)$ proportional.
+Planes all coincide: $r=r'=1$.
+(C) three parallel distinct planes: $r=1$, $r'=2$.
+(D) prism: $r=2$, $r'=3$, no two normals parallel.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-PY01}
+\textbf{Mathematics.} As in CH05-PY02: process the columns from left to right, choose the largest available pivot, normalise it, and eliminate in all other rows. A column whose remaining entries are all below \code{tol} times the largest entry is skipped. The number of pivots is the rank (Thm~8.5).
+\textbf{Expected output.} Ranks $2,2,2,1$ for EX02. For ILA Ex.~8.10 the pivots are \code{[0, 2, 3, 5]}.
+\textbf{Why a relative tolerance?} Multiplying $\mx A$ by $10^{6}$ must not change its rank, so ``small'' has to be measured relative to the size of the entries.
+\end{solution}
+
+\begin{solution}{CH08-PY02}
+\textbf{Mathematics.} Use the RREF $\mx R$ with pivot columns $P$ and free columns $F$. For each $f\in F$, set $x_f=1$ and the other free variables to $0$; for each pivot row $i$ with pivot column $p_i$, set $x_{p_i}=-r_{i f}$. The column basis is $\{\vc a_{,p}:p\in P\}$, the row basis is the non-zero rows of $\mx R$, and the left null space is the null space of $\mx A\T$.
+\textbf{Why are the row and null spaces orthogonal?} $\mx A\vc n=\zv$ says that every row of $\mx A$ is orthogonal to $\vc n$, so every combination of the rows is orthogonal to $\vc n$ as well.
+\end{solution}
+
+\begin{solution}{CH08-PY03}
+\textbf{Mathematics.} An exactly rank-3 matrix has $12$ singular values equal to $0$. With noise of size $\sigma$ these become about $\sigma\sqrt{m}$, while the three ``signal'' singular values stay large. The \code{rank} computed with a tolerance counts the pivots above the threshold, so it reports $3$ when the tolerance lies inside the gap and $15$ when it lies below the noise level.
+\textbf{Expected output} (reference seed): with $\sigma=0$ the rank is $3$ for every tolerance. With $\sigma=10^{-10}$: rank $3$ for $\text{tol}\ge10^{-6}$, $4$ for $\text{tol}=10^{-9}$ and $15$ for $\text{tol}=10^{-12}$. With $\sigma=10^{-6}$: $3$ for $\text{tol}\ge10^{-3}$, $5$ at $10^{-6}$, $15$ below. With $\sigma=10^{-2}$: $15$ for $\text{tol}\le10^{-3}$ and still $4$ at $\text{tol}=10^{-1}$.
+The intermediate values ($4$, $5$) show that a pivot-based rank with a threshold is a blunt instrument near the noise level.
+The SVD gives the best rank-$k$ approximation: truncating after $\sigma_3$ removes most of the noise.
+\textbf{Connection to \S8.5.} For a measured $\mx B$, look for a clear gap after the third singular value. Its size relative to the measurement noise tells you whether rank~3 is credible.
+\end{solution}
+
+\begin{solution}{CH08-APP01}
+\begin{enumerate}
+\item Columns correspond to the branches $e_1,\dots,e_5$:
+\[ \mx G=\begin{pmatrix}-1&0&0&1&-1\\1&-1&0&0&0\\0&1&-1&0&1\\0&0&1&-1&0\end{pmatrix}. \]
+Row $k$ of $\mx G\vc i$ is (current into node $k$) $-$ (current out of node $k$), so $\mx G\vc i=\zv$ is KCL at every node.
+\item Every column has one $+1$ and one $-1$, so the rows sum to $\vc 0\T$ and $\rank\le3$. Rows $1$--$3$ are independent (look at columns $1,2,3$), so $\rank\mx G=3$.
+\item The nullity is $5-3=2$. A loop current $1\to2\to3\to1$ gives $(1,1,0,0,-1)$, and $1\to3\to4\to1$ gives $(0,0,1,1,1)$. Both satisfy $\mx G\vc i=\zv$ and they are independent, so they form a basis.
+\item For a connected graph the only dependence between the rows of the incidence matrix is that they sum to zero, so $\rank=N-1$. Hence $\nullity=B-(N-1)=B-N+1$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-APP02}
+\begin{enumerate}
+\item $\phi=(0,0,90^\circ)$. Column $1$ is $(0,1)+(0,1)+(-1,0)=(-1,2)$, column $2$ is $(-1,1)$ and column $3$ is $(-1,0)$, so $\mx J=\begin{pmatrix}-1&-1&-1\\2&1&0\end{pmatrix}$.
+\item The first two columns are independent, so the rank is $2$. The null space is spanned by $(1,-2,1)$: $-1+2-1=0$ and $2-2+0=0$.
+\item Rotating joints $1$, $2$ and $3$ at rates in the ratio $1:-2:1$ moves the links while the hand momentarily stays still.
+\item The rank is at most $2$, so the nullity is at least $1$. Redundancy lets the robot avoid obstacles, joint limits or singularities while keeping the hand on its path.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-APP03}
+\begin{enumerate}
+\item $d_{ij}^2=(\vc r_i-\vc s_j)\T(\vc r_i-\vc s_j)$; expand.
+\item Substituting (a), the norms cancel in the double difference: $d_{ij}^2-d_{i1}^2-d_{1j}^2+d_{11}^2=-2\bigl(\vc r_i\T\vc s_j-\vc r_i\T\vc s_1-\vc r_1\T\vc s_j+\vc r_1\T\vc s_1\bigr)=-2(\vc r_i-\vc r_1)\T(\vc s_j-\vc s_1)$.
+\item The columns of $\mx R$ are $\vc r_i-\vc r_1$ and those of $\mx S$ are $\vc s_j-\vc s_1$. Both matrices have $3$ rows, so by Thm~8.6, $\rank\mx B\le\min(\rank\mx R,\rank\mx S)\le3$.
+\item Microphones in a plane: the $\vc r_i-\vc r_1$ span at most $2$ dimensions, so $\rank\le2$. Events on a line: $\rank\le1$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH08-CHAL01}
+\begin{enumerate}
+\item For random positions, $\mx R$ ($3\times7$) and $\mx S$ ($3\times11$) have rank $3$, and so does $\mx B$ ($7\times11$). The singular values show three values of order $1$--$10$ followed by values near $10^{-15}$.
+\item Distance noise $\sigma$ produces noise of size about $\sigma\cdot d$ in $\mx B$, because $b_{ij}$ involves the squared distances. The fourth singular value rises roughly in proportion to $\sigma$. With room-scale distances (a few metres), the gap remains clear for $\sigma$ up to a few centimetres and is lost around tens of centimetres. The exact threshold depends on the geometry.
+\item $(\mx L\T\mx R)\T(\mx L\inv\mx S)=\mx R\T\mx L\mx L\inv\mx S=\mx R\T\mx S$. From $\mx B$ alone, the positions can only be recovered up to an unknown invertible linear transformation. Extra constraints, such as the known value of the actual distances, must fix $\mx L$ (up to a rotation or reflection).
+\item With $\mx B\approx\mx U_3\mx\Sigma_3\mx V_3\T$, set $\hat{\mx R}=\mx U_3\T$ and $\hat{\mx S}=\mx\Sigma_3\mx V_3\T$. Solving $\mx R=\hat{\mx L}\T\hat{\mx R}$ by least squares gives a residual at rounding level in the noise-free case, which confirms the ambiguity of (c).
+\item $\mx B$ has $m-1$ rows and $n-1$ columns, so rank $3$ needs $m-1\ge3$ and $n-1\ge3$, i.e.\ $m,n\ge4$. In practice many more are used, because noise must be averaged out and because fixing $\mx L$ requires the non-linear constraints to be well determined.
+\end{enumerate}
+\end{solution}

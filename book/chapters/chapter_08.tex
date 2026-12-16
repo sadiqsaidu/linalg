@@ -1,2 +1,253 @@
 \chapter{Rank}\label{ch:08}
-\emph{In preparation.}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~8:
+\begin{itemize}
+  \item the motivating ``structure from sound'' problem;
+  \item \S8.1 linear subspaces and the subspace test (Thm~8.1);
+  \item \S8.2 null space, nullity and null vectors (Defs.~8.1--8.3);
+  \item \S8.3 column space, row space, row and column rank, row echelon form and pivots (Defs.~8.4--8.7); elimination preserves the row space (Thm~8.2); bases from the echelon form (Thm~8.3); row rank $=$ column rank (Thm~8.4); rank $=$ number of pivots (Thm~8.5); the rank of a product (Thm~8.6); particular plus homogeneous solutions (Thm~8.7); the dimension theorem (Thm~8.8); projection as a rank-2 matrix (Ex.~8.9);
+  \item \S8.4 rank via minors (Thm~8.9);
+  \item \S8.5 structure from sound and the rank-3 compaction matrix.
+\end{itemize}
+
+\textbf{Learning objectives.} You should be able to
+\begin{itemize}
+  \item test whether a set is a subspace;
+  \item compute rank, nullity, and bases of the null, column and row spaces;
+  \item use the dimension theorem and the rank of a product to reason about solvability;
+  \item describe the complete solution set of $\mx A\vc x=\vc b$, and when it is empty;
+  \item recognise rank deficiency in measurement, robotics and network problems, and in floating-point computations.
+\end{itemize}
+
+\textbf{Prerequisites.} Chapter~5 (elimination, homogeneous systems, independence, span), Chapter~6 (matrices) and Chapter~7 (minors).
+\end{chapteroverview}
+
+% =====================================================================
+\sectionA
+
+\begin{exfound}{CH08-EX01}{1}{Subspace or not?}
+Use Thm~8.1 to decide which of the following subsets of $\R^3$ are subspaces. For each that is not, give a concrete violation.
+\begin{enumerate}
+  \item $\{\vc x : x_1+2x_2-x_3=0\}$;
+  \item $\{\vc x : x_1+2x_2-x_3=1\}$;
+  \item $\{(t,t^2,0) : t\in\R\}$;
+  \item $\{\vc x : x_1x_2=0\}$;
+  \item $\spn\{(1,0,1),(2,1,0)\}$;
+  \item $\{\mx A\vc u : \vc u\in\R^2\}$ for a fixed $3\times2$ matrix $\mx A$ (ILA Ex.~8.3).
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH08-EX02}{1}{Echelon form and rank}
+Reduce each matrix to row echelon form, mark the pivots, and state the rank and the nullity.
+\[ \mx A_1=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix},\quad
+\mx A_2=\begin{pmatrix}1&2&1&0\\2&4&0&2\\3&6&1&2\end{pmatrix},\quad
+\mx A_3=\begin{pmatrix}1&1\\1&-1\\2&0\\0&2\end{pmatrix},\quad
+\mx A_4=\begin{pmatrix}2&4&6\\1&2&3\\-1&-2&-3\end{pmatrix}. \]
+\end{exfound}
+
+\begin{exfound}{CH08-EX03}{2}{Four bases}
+Let $\mx A=\begin{pmatrix}1&2&0&1\\2&4&1&4\\3&6&2&7\end{pmatrix}$.
+\begin{enumerate}
+  \item Find a basis of the null space and the nullity.
+  \item Find a basis of the column space consisting of columns of $\mx A$ (Thm~8.3), and a basis of the row space.
+  \item Find a non-zero $\vc y$ with $\vc y\T\mx A=\vc 0\T$, i.e.\ a dependence between the rows. Use it to write the column space as $\{\vc b : \vc y\cdot\vc b=0\}$.
+  \item Check the dimension theorem (Thm~8.8).
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH08-EX04}{2}{Rank via minors}
+\begin{enumerate}
+  \item Use Thm~8.9 to find the rank of $\begin{pmatrix}1&2&3\\2&4&6\\1&1&1\end{pmatrix}$, and compare with elimination.
+  \item Find the rank of $\mx C(k)=\begin{pmatrix}1&1&k\\1&k&1\\k&1&1\end{pmatrix}$ for every real $k$.
+  \item Verify ILA's ``left as an exercise'' claim in Ex.~8.11 that $\det\begin{psmallmatrix}1&1&1&0\\1&0&1&1\\0&2&1&-2\\1&2&2&-1\end{psmallmatrix}=0$, by finding a dependence between the rows.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH08-EX05}{2}{Solvability and general solutions}
+Let $\mx A$ be the matrix of EX03.
+\begin{enumerate}
+  \item For which $\vc b\in\R^3$ is $\mx A\vc x=\vc b$ solvable?
+  \item For $\vc b=(1,3,5)$, find a particular solution and the general solution in the form $\vc x_\mathrm p+\vc x_\mathrm h$ (Thm~8.7). Describe the solution set geometrically: what is its dimension?
+  \item Explain without computation why $\mx A\vc x=(1,0,0)$ has no solution.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH08-EX06}{2}{Rank of structured matrices}[\cumulative{Ch.~3}]
+Predict each rank before computing, then confirm.
+\begin{enumerate}
+  \item $\vc u\vc v\T$ with $\vc u=(1,2,3)$ and $\vc v=(1,-1)$.
+  \item The projection matrix $\mx P=\mx I-\frac{\vc n\vc n\T}{\vc n\T\vc n}$ with $\vc n=(1,1,1)$ (ILA Ex.~8.9). Also give its null space and column space.
+  \item The cross-product matrix $[\vc u]_\times$ of Chapter~4 for $\vc u\ne\zv$.
+  \item $\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$. Find a null vector by noticing an arithmetic pattern.
+\end{enumerate}
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH08-CON01}{1}{What survives and what collapses}
+ILA interprets $\rank\mx A$ as the number of dimensions that ``survive'' the mapping $\vc x\mapsto\mx A\vc x$, and the nullity as the number that ``collapse''. For each $3\times3$ matrix, give the rank and nullity from the geometry alone:
+(a) a rotation about the $z$-axis;
+(b) orthogonal projection onto a plane;
+(c) orthogonal projection onto a line;
+(d) the shadow matrix of ILA Ex.~9.7, which projects along the sun direction onto the ground;
+(e) the zero matrix.
+\end{exconcept}
+
+\begin{exconcept}{CH08-CON02}{2}{Row operations and the column space}
+\begin{enumerate}
+  \item Reduce $\mx A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ to echelon form $\mx R$. Show that the column spaces of $\mx A$ and $\mx R$ are \emph{different} lines, although they have the same dimension.
+  \item Explain why, nonetheless, the pivot \emph{positions} of $\mx R$ identify which columns of $\mx A$ form a basis of the column space of $\mx A$. Hint: row operations preserve all linear relations between the columns.
+  \item Why does the row space not suffer from the problem in (a) (Thm~8.2)?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH08-CON03}{2}{Spot the error}
+Each statement below contains an error or an imprecision. Identify it and correct it.
+\begin{enumerate}
+  \item ``Since $\vc x_\mathrm p$ solves $\mx A\vc x=\vc y$, the vector $\vc x_\mathrm p$ lies in the column space of $\mx A$.''
+  \item ``The non-zero rows of the echelon form $\mx R$ of $\mx A$ form a basis of the column space of $\mx A$.''
+  \item ``The pivot columns of $\mx R$ form a basis of the column space of $\mx A$.''
+  \item ``Every solution of $\mx A\vc x=\vc b$ lies in the row space of $\mx A$.''
+  \item ``A $4\times5$ matrix has nullity $5-4=1$.''
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH08-CON04}{2}{Tall, wide and square}
+Answer with the dimension theorem, without examples.
+\begin{enumerate}
+  \item Can a $3\times5$ matrix have only the trivial null vector? What is the smallest possible nullity?
+  \item Can $\mx A\vc x=\vc b$ be solvable for \emph{every} $\vc b\in\R^5$ when $\mx A$ is $5\times3$?
+  \item For a square $n\times n$ matrix, explain why ``solvable for every $\vc b$'' and ``unique whenever solvable'' are equivalent. Which theorem of Chapter~7 does this echo?
+  \item A sensor network collects $m$ measurements that depend linearly on $n$ unknowns. What do (a)--(c) say about the cases $m<n$ and $m>n$?
+\end{enumerate}
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH08-PROOF01}{1}{Intersections and unions of subspaces}
+Let $U$ and $W$ be subspaces of $\R^n$.
+\begin{enumerate}
+  \item Prove that $U\cap W$ is a subspace.
+  \item Show by example that $U\cup W$ need not be a subspace.
+  \item Prove that $U\cup W$ is a subspace if and only if $U\subseteq W$ or $W\subseteq U$.
+  \item Interpret (a) for null spaces: the solution set of two homogeneous systems taken together.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH08-PROOF02}{2}{Rank inequalities}
+\begin{enumerate}
+  \item Prove that the column space of $\mx{AB}$ is contained in the column space of $\mx A$, and deduce $\rank(\mx{AB})\le\rank\mx A$. Combine with $\rank\mx M=\rank\mx M\T$ to get $\rank(\mx{AB})\le\min(\rank\mx A,\rank\mx B)$ (Thm~8.6).
+  \item Prove that $\rank(\mx A+\mx B)\le\rank\mx A+\rank\mx B$.
+  \item Show that multiplying by an invertible matrix does not change the rank: $\rank(\mx{PAQ})=\rank\mx A$ for invertible $\mx P,\mx Q$.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH08-PROOF03}{2}{Rank one means outer product}
+Prove that an $m\times n$ matrix $\mx A$ has rank $1$ if and only if $\mx A=\vc u\vc v\T$ for some non-zero $\vc u\in\R^m$ and $\vc v\in\R^n$. Then describe the null space and column space of $\vc u\vc v\T$ in terms of $\vc u$ and $\vc v$.
+\end{exproof}
+
+\begin{exproof}{CH08-PROOF04}{3}{Solvability and the augmented matrix}
+\begin{enumerate}
+  \item Prove that $\mx A\vc x=\vc b$ is solvable if and only if $\rank\mx A=\rank\,(\mx A\mid\vc b)$.
+  \item Prove that when it is solvable, the solution is unique iff $\nullity\mx A=0$.
+  \item For a square $n\times n$ matrix, prove that the following are equivalent: $\rank\mx A=n$; $\nullity\mx A=0$; $\mx A$ is invertible; $\det\mx A\ne0$.
+  \item Use (a) to give a rank condition, in terms of $(\mx A\mid\vc b)$, for the three planes of a $3\times3$ system to be in each of the configurations of CH05-CON02.
+\end{enumerate}
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH08-PY01}{2}{Reduced row echelon form from scratch}
+\begin{pyspec}
+  \item[Mathematical objective] Compute the echelon form (Def.~8.7) and its pivots (Thm~8.5) reliably in floating point.
+  \item[Programming objective] Implement \code{rref(A, tol=1e-10)}, returning \code{(R, pivots)}, and \code{rank(A, tol=1e-10)}. Treat entries with absolute value at most \code{tol} times the largest entry of $\mx A$ as zero.
+  \item[Input] Rectangular lists of rows.
+  \item[Expected output] The ranks of EX02 are $2,2,2,1$; ILA Ex.~8.10 has rank $4$ with pivot columns $1,3,4,6$ (indices $0,2,3,5$).
+  \item[Constraints] No \code{numpy.linalg}.
+  \item[Tests] Agreement with \code{numpy.linalg.matrix\_rank} on random integer matrices of random sizes (seed 17); $\rank\mx A=\rank\mx A\T$; invariance under multiplication by an invertible matrix.
+  \item[Extension] Implement full pivoting (choose the largest remaining entry in the whole submatrix) and compare the results on nearly rank-deficient matrices.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH08-PY02}{2}{Bases of the fundamental subspaces}
+\begin{pyspec}
+  \item[Mathematical objective] Implement Thm~8.3 and the null-space construction of \S8.2.
+  \item[Programming objective] Implement \code{null\_space\_basis(A)}, \code{column\_space\_basis(A)} (columns of $\mx A$ at the pivot positions), \code{row\_space\_basis(A)} (non-zero rows of the RREF), and \code{left\_null\_space\_basis(A)} (the null space of $\mx A\T$).
+  \item[Input] Rectangular lists of rows.
+  \item[Expected output] For EX03: null space spanned by $(-2,1,0,0)$ and $(-1,0,-2,1)$; column space by $(1,2,3)$ and $(0,1,2)$; left null space by $(1,-2,1)$.
+  \item[Constraints] Build on your \code{rref}.
+  \item[Tests] $\mx A\vc n=\zv$ for every null vector; the dimensions satisfy rank $+$ nullity $=n$ and $\dim\text{col}=\dim\text{row}$; every column of $\mx A$ is a combination of the column basis (check by solving with your Chapter~5 solver or NumPy).
+  \item[Extension] Verify numerically that every row-space vector is orthogonal to every null-space vector. Why must this hold?
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH08-PY03}{3}{Numerical rank}[\enrichment]
+\begin{pyspec}
+  \item[Mathematical objective] Understand that in floating point, ``rank'' depends on a tolerance, and that measured data are almost never exactly rank-deficient.
+  \item[Programming objective] Build a $20\times15$ matrix of exact rank $3$ as $\mx L\mx M$ with random $\mx L$ ($20\times3$) and $\mx M$ ($3\times15$) (seed 18), then add noise of size $\sigma\in\{0,10^{-10},10^{-6},10^{-2}\}$. Report \code{rank(A, tol)} for several tolerances, and the singular values from \code{numpy.linalg.svd}.
+  \item[Input] Seeds and noise levels as stated.
+  \item[Expected output] A table showing the rank jumping from $3$ to $15$ as the tolerance falls below the noise level. The singular values show three large values and a gap down to about $\sigma$.
+  \item[Constraints] The SVD is used only for diagnosis; it is enrichment beyond ILA. Describe it in one sentence as ``the best rank-$k$ approximation''.
+  \item[Tests] Without noise and with $\text{tol}=10^{-9}$, the rank is $3$; with $\sigma=10^{-2}$ and $\text{tol}=10^{-9}$, it is $15$; the fourth singular value is at most $10\sigma\nrm{\mx A}$.
+  \item[Extension] Connect to ILA \S8.5: how would you estimate the rank of a measured compaction matrix $\mx B$?
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{exapp}{CH08-APP01}{2}{Loops in an electrical network}
+A circuit has nodes $1,2,3,4$ and five branches $1\!\to\!2$, $2\!\to\!3$, $3\!\to\!4$, $4\!\to\!1$ and $1\!\to\!3$. The node--branch incidence matrix $\mx G$ ($4\times5$) has $-1$ in the row of the start node and $+1$ in the row of the end node of each branch.
+\begin{enumerate}
+  \item Write $\mx G$, and explain why $\mx G\vc i=\zv$ is Kirchhoff's current law for the branch currents $\vc i$.
+  \item Show that the rows of $\mx G$ sum to zero, and that $\rank\mx G=3$.
+  \item By the dimension theorem, how many independent current patterns satisfy KCL? Identify them with the two independent \emph{loops} of the circuit, and give a basis of the null space consisting of loop currents.
+  \item For a connected circuit with $N$ nodes and $B$ branches, derive the formula ``number of independent loops $=B-N+1$''.
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH08-APP02}{2}{Self-motion of a redundant arm}
+A planar arm with three unit links and joint angles $(\theta_1,\theta_2,\theta_3)$ has a $2\times3$ Jacobian whose column $i$ is $\sum_{k\ge i}(-\sin\phi_k,\cos\phi_k)$, where $\phi_k=\theta_1+\dots+\theta_k$.
+\begin{enumerate}
+  \item Compute $\mx J$ at $(\theta_1,\theta_2,\theta_3)=(0,0,90^\circ)$.
+  \item Find $\rank\mx J$ and a basis of its null space.
+  \item Interpret the null space: which joint motions leave the hand momentarily at rest? (Robotics calls this \emph{self-motion}.)
+  \item Why can a $2\times3$ Jacobian never have a trivial null space? What is this redundancy good for (compare CH05-CON04)?
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH08-APP03}{2}{Why structure from sound has rank three}
+In ILA Ex.~8.12, $m$ microphones at unknown positions $\vc r_i$ hear $n$ sound events at unknown positions $\vc s_j$, which gives the distances $d_{ij}=\nrm{\vc r_i-\vc s_j}$.
+\begin{enumerate}
+  \item Show that $d_{ij}^2=\nrm{\vc r_i}^2+\nrm{\vc s_j}^2-2\vc r_i\T\vc s_j$.
+  \item Show that $b_{ij}=-\frac12\bigl(d_{ij}^2-d_{i1}^2-d_{1j}^2+d_{11}^2\bigr)=(\vc r_i-\vc r_1)\T(\vc s_j-\vc s_1)$ for $i,j\ge2$.
+  \item Deduce that the $(m-1)\times(n-1)$ matrix $\mx B=[b_{ij}]$ factors as $\mx R\T\mx S$, with $\mx R$ and $\mx S$ each having $3$ rows, and therefore $\rank\mx B\le3$.
+  \item What is the rank if all microphones lie in a plane? If all sound events happen on a straight line?
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{exchallenge}{CH08-CHAL01}{3}{Simulating structure from sound}
+\begin{enumerate}
+  \item \textbf{Simulate.} Place $m=8$ microphones and $n=12$ sound events at random in a $5\times4\times3$\,m room (seed 19). Compute the distances, then $\mx B$ as in CH08-APP03. Verify $\rank\mx B=3$ with your \code{rank} and with the singular values.
+  \item \textbf{Noise.} Add Gaussian noise of standard deviation $\sigma$ (in metres) to every distance. How do the singular values of $\mx B$ change with $\sigma$? Up to which $\sigma$ can you still ``see'' the rank $3$ (a clear gap after the third singular value)?
+  \item \textbf{Ambiguity.} Show that if $\mx B=\mx R\T\mx S$, then also $\mx B=(\mx L\T\mx R)\T(\mx L\inv\mx S)$ for every invertible $3\times3$ matrix $\mx L$. What does this mean for recovering the geometry from $\mx B$ alone?
+  \item \textbf{Factorise.} (Enrichment) Use the SVD $\mx B=\mx U\mx\Sigma\mx V\T$, keeping the top three singular values, to obtain some factorisation $\hat{\mx R}\T\hat{\mx S}$. Show numerically that the true $\mx R$ equals $\hat{\mx L}\T\hat{\mx R}$ for some $\hat{\mx L}$, by solving a least-squares problem. In practice, extra constraints such as the distances themselves fix $\mx L$ up to a rotation.
+  \item \textbf{Reflect.} Why are at least $4$ microphones and $4$ sound events needed for $\mx B$ to be able to have rank~$3$? Why do practical systems use many more?
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item In Chapter~9 the column space of $\mx A$ becomes the \emph{range} (image) of the mapping $\vc x\mapsto\mx A\vc x$, and the null space its \emph{kernel}. ``Injective'' means nullity $0$, ``surjective'' means rank $=m$, and the dimension theorem links the two.
+  \item In Chapter~10 the eigenvectors for $\lambda$ form the null space of $\lambda\mx I-\mx A$ (the eigenspace), and the \emph{geometric multiplicity} is a nullity.
+  \item The singular values used here as a diagnostic are the square roots of the eigenvalues of $\mx A\T\mx A$, and they are exactly the ``maximal elongations'' of ILA \S10.6. The factorisation question at the end of ILA Chapter~8 is answered by the SVD.
+\end{itemize}
+\end{lookingahead}
