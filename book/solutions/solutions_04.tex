@@ -1,2 +1,227 @@
 \chapter{Solutions: The Vector Product}
-\emph{In preparation.}
+
+\begin{solution}{CH04-EX01}
+\begin{enumerate}
+\item By Thm~4.2: $\vc u\times\vc v=(2\cdot6-3\cdot5,\ 3\cdot4-1\cdot6,\ 1\cdot5-2\cdot4)=(-3,6,-3)$.
+With Eq.~(4.20): $\bigl(+\begin{vmatrix}2&3\\5&6\end{vmatrix},\ -\begin{vmatrix}1&3\\4&6\end{vmatrix},\ +\begin{vmatrix}1&2\\4&5\end{vmatrix}\bigr)=(-3,6,-3)$.
+\item $(-3,6,-3)\cdot(1,2,3)=-3+12-9=0$ and $(-3,6,-3)\cdot(4,5,6)=-12+30-18=0$. By anticommutativity, $\vc v\times\vc u=(3,-6,3)$.
+\item $(1,0,1)\times(0,1,1)=(-1,-1,1)$; $(2,0,0)\times(0,3,0)=6\vc e_3=(0,0,6)$; $\vc e_1\times\vc e_3=-\vc e_2$ (Eq.~4.12); $\vc u\times\vc u=\zv$.
+\end{enumerate}
+\begin{pitfall}
+The middle component carries a minus sign in the $2\times2$ pattern. Writing $u_xv_z-u_zv_x$ instead of $u_zv_x-u_xv_z$ is the most common slip, and the orthogonality check catches it immediately.
+\end{pitfall}
+\end{solution}
+
+\begin{solution}{CH04-EX02}
+\begin{enumerate}
+\item $\pvec{AB}=(-1,2,0)$ and $\pvec{AC}=(-1,0,3)$, so $\pvec{AB}\times\pvec{AC}=(6,3,2)$, which has length $7$. The parallelogram has area $7$ and the triangle $\tfrac72$.
+\item With $(4,1,0)\times(1,3,0)=(0,0,4\cdot3-1\cdot1)=(0,0,11)$, the area is $\tfrac{11}{2}$.
+\item With $\vc u=\pvec{AB}$, $\vc v=\pvec{AC}$: $\vc u\cdot\vc u=5$, $\vc v\cdot\vc v=10$, $\vc u\cdot\vc v=1$, so $a=\tfrac12\sqrt{50-1}=\tfrac72$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-EX03}
+\begin{enumerate}
+\item $\vc u\times\vc v=(1,-1,1)$ and $(\vc u\times\vc v)\cdot\vc w=2>0$, so $\vc u,\vc v,\vc w$ is positively oriented.
+Swapping two vectors flips the sign (Eq.~4.26), so $\vc v,\vc u,\vc w$ is negative.
+A cyclic shift preserves the sign (Eq.~4.25), so $\vc v,\vc w,\vc u$ is positive.
+\item $s=2\cdot3-1\cdot1=5>0$: positively oriented.
+\item With $\vc u=(2,0)$ and $\vc v=(1,1)$ (edge vectors from the first vertex), $s=2\cdot1-0\cdot1=2>0$, so the vertices are listed counter-clockwise.
+The sign of the single number $s$, which is twice the signed area, decides it.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-EX04}
+\begin{enumerate}
+\item The normal is $(6,3,2)$ (from CH04-EX02), so the plane is $6(x-1)+3y+2z=0$, i.e.\ $6x+3y+2z=6$. Dividing by $6$ gives $\frac x1+\frac y2+\frac z3=1$: the intercepts are the given points.
+\item The direction is $(1,1,1)\times(1,-1,2)=(3,-1,-2)$. A point on both planes: with $z=0$, $x+y=1$ and $x-y=3$, so $(2,-1,0)$.
+The line is $(2,-1,0)+t(3,-1,-2)$.
+\item The line lies in both planes, so its direction is parallel to both planes and hence orthogonal to both normals. $\vc n_1\times\vc n_2$ has exactly this property (see CH04-PROOF03).
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-EX05}
+\begin{enumerate}
+\item $(2,0,0)\times(1,3,0)=(0,0,6)$ and $(0,0,6)\cdot(1,1,4)=24$. The parallelepiped has volume $24$ and the tetrahedron $24/6=4$.
+\item $(1,0,1)\times(0,1,1)=(-1,-1,1)$ and $(-1,-1,1)\cdot(1,1,k)=k-2$, so the vectors are coplanar iff $k=2$.
+Check: $(1,1,2)=(1,0,1)+(0,1,1)$.
+\item Reordering permutes the vectors. Cyclic permutations keep the sign and transpositions flip it (Eqs.~4.25--4.26), but the parallelepiped itself, and hence its volume, does not depend on the order.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-EX06}
+\begin{enumerate}
+\item $\nrm{(P-S)\times\vc d}=\nrm{P-S}\nrm{\vc d}\sin\theta$ is the area of the parallelogram spanned by $P-S$ and $\vc d$. Dividing by the base $\nrm{\vc d}$ gives its height, which is the distance from $P$ to the line.
+\item $(1,2,3)\times(1,1,0)=(-3,3,-1)$, of length $\sqrt{19}$. The distance is $\sqrt{19}/\sqrt2=\sqrt{9.5}\approx3.08$.
+Check: $\proj{\vc d}{P}=\tfrac32(1,1,0)$ and $P-\proj{\vc d}{P}=(-\tfrac12,\tfrac12,3)$, whose squared length is $9.5$.
+\item $\vc n=\vc d_1\times\vc d_2$ is orthogonal to both lines. Projecting any connecting vector $Q-P$ onto $\vc n$ gives the shortest connection between the parallel planes containing the two lines.
+Here $\vc n=(1,0,0)\times(0,1,1)=(0,-1,1)$, $Q-P=(0,1,2)$, and the distance is $\abs{-1+2}/\sqrt2=\tfrac{1}{\sqrt2}\approx0.707$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-CON01}
+\begin{enumerate}
+\item Two independent vectors span the whole plane, and a vector orthogonal to every vector of the plane is $\zv$.
+\item It is the set $\{(0,0,c,d)\}$, a whole \emph{plane}. ``The'' orthogonal direction is not unique, so neither conditions (1)--(3) of Def.~4.1 nor any similar conditions single out one vector. Only in 3D is the orthogonal complement of two independent vectors a line.
+\item $s=u_xv_y-u_yv_x$, the $z$-component of $(u_x,u_y,0)\times(v_x,v_y,0)$. It is anticommutative, bilinear, zero for parallel vectors, and $\abs s$ is the parallelogram area.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-CON02}
+\begin{enumerate}
+\item $\vc u\times\vc v=(10,-11,4)$, with mirror image $\mx M(\vc u\times\vc v)=(-10,-11,4)$. But $(-1,2,3)\times(2,0,5)=(10,11,-4)=-\mx M(\vc u\times\vc v)$.
+\item A mirror turns a right hand into a left hand. The component formula always follows the right-hand rule, so applied to mirrored vectors it produces the \emph{opposite} of the mirrored result.
+\item Pseudovectors are quantities that, under a reflection, transform like ordinary vectors but with an extra sign flip. Torque and angular velocity are defined through a handedness convention, so they behave this way.
+\item Every normal points inwards. Lambert shading then lights the back sides, and back-face culling removes the wrong faces.
+The fix is to flip one coordinate axis of the imported data or to reverse the winding order of every face.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-CON03}
+\begin{enumerate}
+\item $\vc a=\vc e_1$, $\vc b=\vc e_2$, $\vc c=\vc e_2+5\vc e_1$: both products equal $\vc e_3$.
+\item $\vc a\times(\vc b-\vc c)=\zv$. By Def.~4.1(2), $\nrm{\vc a}\nrm{\vc b-\vc c}\sin\theta=0$, so $\vc b-\vc c=\zv$ or $\sin\theta=0$; either way $\vc b-\vc c\parallel\vc a$.
+\item Then $\vc b-\vc c=k\vc a$ and $\vc a\cdot(\vc b-\vc c)=k\nrm{\vc a}^2=0$, so $k=0$.
+The dot product controls the component along $\vc a$ and the cross product controls the component orthogonal to $\vc a$; together they determine the vector.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-CON04}
+\begin{enumerate}
+\item $-2\,\vc e_1\times\vc e_2=-2\vc e_3$ (ILA Ex.~4.1). The parallelogram spanned by the diagonals has twice the area of the unit square.
+\item Both are $0$: $\vc u\times\vc v$ is orthogonal to $\vc u$, to $\vc v$, and therefore to every combination of them.
+\item It lies in the plane of $\vc u$ and $\vc v$, being orthogonal to $\vc u\times\vc v$, the normal of that plane. It is perpendicular to $\vc u$, and by Thm~4.4 it equals $(\vc u\cdot\vc v)\vc u-\nrm{\vc u}^2\vc v$.
+\item By Lagrange's identity, $\nrm{\vc u\times\vc v}^2=4\cdot25-36=64$, so $\nrm{\vc u\times\vc v}=8$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-PROOF01}
+\begin{enumerate}
+\item $\nrm{\vc u\times\vc v}^2+(\vc u\cdot\vc v)^2=\nrm{\vc u}^2\nrm{\vc v}^2(\sin^2\theta+\cos^2\theta)=\nrm{\vc u}^2\nrm{\vc v}^2$.
+\item The left side is $(u_yv_z-u_zv_y)^2+(u_zv_x-u_xv_z)^2+(u_xv_y-u_yv_x)^2+(u_xv_x+u_yv_y+u_zv_z)^2$.
+The squares produce every term $u_i^2v_j^2$ exactly once. The cross terms $-2u_yv_zu_zv_y$, \dots{} from the first three squares cancel the cross terms $+2u_yv_yu_zv_z$, \dots{} from the last.
+What remains is $(u_x^2+u_y^2+u_z^2)(v_x^2+v_y^2+v_z^2)$.
+The check is useful because Thm~4.2 was derived from the \emph{rules} of Thm~4.1, whose proof of distributivity is only intuitive in ILA. The identity confirms that the component formula has the length required by Def.~4.1.
+\item $(\vc u\cdot\vc v)^2=\nrm{\vc u}^2\nrm{\vc v}^2-\nrm{\vc u\times\vc v}^2\le\nrm{\vc u}^2\nrm{\vc v}^2$, with equality iff $\vc u\times\vc v=\zv$, i.e.\ iff the vectors are parallel.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-PROOF02}
+\begin{enumerate}
+\item The base triangle spanned by $\vc u,\vc v$ has area $\tfrac12\nrm{\vc u\times\vc v}$. The height is the length of the projection of $\vc w$ onto the normal, $\abs{\vc w\cdot(\vc u\times\vc v)}/\nrm{\vc u\times\vc v}$. So the volume is $\frac13\cdot\frac12\nrm{\vc u\times\vc v}\cdot\frac{\abs{(\vc u\times\vc v)\cdot\vc w}}{\nrm{\vc u\times\vc v}}=\frac16\abs{(\vc u\times\vc v)\cdot\vc w}$.
+\item For the ordering $\pi$, the edge vectors from $O$ are $\vc e_{\pi(1)}$, $\vc e_{\pi(1)}+\vc e_{\pi(2)}$ and $\vc e_1+\vc e_2+\vc e_3$. Subtracting earlier vectors from later ones does not change the triple product (Thm~4.1 and $(\vc a\times\vc b)\cdot\vc a=0$). So its absolute value equals $\abs{(\vc e_{\pi(1)}\times\vc e_{\pi(2)})\cdot\vc e_{\pi(3)}}=1$, and each tetrahedron has volume $\tfrac16$.
+The six tetrahedra are the regions $x_{\pi(1)}\ge x_{\pi(2)}\ge x_{\pi(3)}$ of the cube, which do not overlap and fill it.
+\item $6\cdot\frac16=1$, the volume of the cube, which is the parallelepiped spanned by $\vc e_1,\vc e_2,\vc e_3$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-PROOF03}
+\begin{enumerate}
+\item Let $\vc x\perp\vc u$ and $\vc x\perp\vc v$, and put $\vc n=\vc u\times\vc v\ne\zv$. By Thm~4.5, $\vc x\times\vc n=\vc x\times(\vc u\times\vc v)=(\vc x\cdot\vc v)\vc u-(\vc x\cdot\vc u)\vc v=\zv$, so $\vc x\parallel\vc n$ (CH04-CON03(b)).
+The intersection line lies in both planes, so its direction $\vc x$ is orthogonal to both normals, and therefore parallel to $\vc u\times\vc v$.
+\item $(\vc e_1\times\vc e_1)\times\vc e_2=\zv$, but $\vc e_1\times(\vc e_1\times\vc e_2)=\vc e_1\times\vc e_3=-\vc e_2$.
+\item $(\vc a\times\vc b)\times\vc c=-\vc c\times(\vc a\times\vc b)$, so $\vc a\times(\vc b\times\vc c)-(\vc a\times\vc b)\times\vc c=\vc a\times(\vc b\times\vc c)+\vc c\times(\vc a\times\vc b)=-\vc b\times(\vc c\times\vc a)$ by Thm~4.6. The difference vanishes iff $\vc b\times(\vc c\times\vc a)=\zv$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-PROOF04}
+\begin{enumerate}
+\item By the cyclic rule (4.25), $(\vc a\times\vc b)\cdot\vc c=(\vc b\times\vc c)\cdot\vc a=\vc a\cdot(\vc b\times\vc c)$.
+\item $(\vc a\times\vc b)\cdot(\vc c\times\vc d)=\vc a\cdot\bigl(\vc b\times(\vc c\times\vc d)\bigr)=\vc a\cdot\bigl((\vc b\cdot\vc d)\vc c-(\vc b\cdot\vc c)\vc d\bigr)=(\vc a\cdot\vc c)(\vc b\cdot\vc d)-(\vc a\cdot\vc d)(\vc b\cdot\vc c)$.
+\item With $\vc c=\vc a$, $\vc d=\vc b$: $\nrm{\vc a\times\vc b}^2=\nrm{\vc a}^2\nrm{\vc b}^2-(\vc a\cdot\vc b)^2$.
+\item The angle between the planes is the angle between their normals $\vc a\times\vc b$ and $\vc c\times\vc d$, taken in $[0,\pi/2]$, hence the absolute value. Apply the dot-product formula for the cosine and (b).
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-PY01}
+\textbf{Mathematics.} Each component of $\vc u\times\vc v$ is linear in $\vc v$. Reading off the coefficients gives
+\[ [\vc u]_\times=\begin{pmatrix}0&-u_z&u_y\\u_z&0&-u_x\\-u_y&u_x&0\end{pmatrix},\qquad [\vc u]_\times\vc v=\vc u\times\vc v, \]
+which is antisymmetric. By Thm~4.4, $[\vc u]_\times^2\vc v=(\vc u\cdot\vc v)\vc u-\nrm{\vc u}^2\vc v$, which is the extension identity.
+\begin{lstlisting}
+def cross(u, v):
+    return [u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]]
+def skew(u):
+    return [[0.0, -u[2], u[1]], [u[2], 0.0, -u[0]], [-u[1], u[0], 0.0]]
+def matvec(A, x):
+    return [sum(a*b for a, b in zip(row, x)) for row in A]
+\end{lstlisting}
+\end{solution}
+
+\begin{solution}{CH04-PY02}
+\textbf{Mathematics.} \code{face\_normal} is $(B-A)\times(C-A)$, and the area is half its length. The signed volume is $\sum\frac16A\cdot(B\times C)$; see CH04-CHAL01 for why this works.
+In a closed, consistently oriented mesh, every edge is shared by two faces that traverse it in opposite directions. Hence each directed edge occurs exactly once.
+\begin{lstlisting}
+def signed_volume(V, F):
+    return sum(dot(V[a], cross(V[b], V[c])) for a, b, c in F) / 6
+def is_consistently_oriented(F):
+    edges = Counter((f[k], f[(k+1) % 3]) for f in F for k in range(3))
+    return all(n == 1 and edges.get((b, a), 0) == 1 for (a, b), n in edges.items())
+\end{lstlisting}
+\textbf{Expected output.} Cube: area $6$, volume $1$, consistent.
+After flipping one triangle of the face $z=1$, its tetrahedron (volume $\tfrac16$) is counted with the opposite sign, so the volume becomes $1-\tfrac26=\tfrac23$.
+Flipping a triangle in a face through the origin leaves the volume unchanged, because that tetrahedron is flat.
+The edge test fails in every case.
+\textbf{Why tetrahedra outside the mesh do not matter:} the tetrahedra from $O$ to faces that point away from $O$ count positively, and those to faces that point towards $O$ count negatively. The parts outside the solid are covered once positively and once negatively, and cancel.
+\end{solution}
+
+\begin{solution}{CH04-PY03}
+\textbf{Mathematics.} \code{orient2d}$(a,b,c)=(b_x-a_x)(c_y-a_y)-(b_y-a_y)(c_x-a_x)$ is twice the signed area of the triangle $abc$.
+Gift wrapping: from the current hull point $p$, pick a candidate $q$. For every other point $r$, if $r$ lies to the right of $p\to q$ (orient $<0$), or is collinear but farther away, replace $q$ by $r$.
+The final $q$ has all points to its left, so $pq$ is a hull edge.
+\begin{lstlisting}
+def convex_hull(points):
+    start = min(points, key=lambda p: (p[1], p[0]))
+    hull, p = [], start
+    while True:
+        hull.append(p)
+        q = points[0] if points[0] != p else points[1]
+        for r in points:
+            o = orient2d(p, q, r)
+            if o < 0 or (o == 0 and dist2(p, r) > dist2(p, q)):
+                q = r
+        p = q
+        if p == start:
+            return hull
+\end{lstlisting}
+\textbf{Running time.} Each of the $h$ hull steps scans all $n$ points, so the cost is $O(nh)$. No angles are needed because ``more to the right'' is decided by the sign of a cross product.
+\end{solution}
+
+\begin{solution}{CH04-APP01}
+\begin{enumerate}
+\item $\vc\tau=(0.25,0,0)\times(0,80,-30)=(0,\,7.5,\,20)\,\si{N\,m}$. The $z$-component, $\SI{20}{N\,m}$, turns the bolt. The $y$-component tries to bend the bolt and wrench about the $y$-axis; the threads and the bearing surface resist it.
+\item $\nrm{\vc\tau}=\nrm{\vc r}\nrm{\vc F}\sin\theta$ is largest for $\theta=90^\circ$. For the turning component one should push perpendicular to the handle and to the bolt axis, i.e.\ along $\pm\vc e_2$, which gives $0.25\cdot100=\SI{25}{N\,m}$.
+\item Torque is linear in $\vc r$, so it doubles.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-APP02}
+\begin{enumerate}
+\item $\vc F=5\,(0.2,0,0)\times(0,0,0.5)=5(0,-0.1,0)=(0,-0.5,0)\,\si{N}$.
+\item $\vc F\cdot\vc v=q(\vc v\times\vc B)\cdot\vc v=0$: the force is always perpendicular to the motion, so it does no work and the kinetic energy, hence the speed, is constant.
+\item The force has the constant magnitude $\abs q\nrm{\vc v}\nrm{\vc B}$, is perpendicular to $\vc v$, and keeps the motion in the plane perpendicular to $\vc B$, which is exactly the situation of uniform circular motion. Setting $\abs q vB=mv^2/R$ gives $R=\dfrac{mv}{\abs qB}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-APP03}
+\begin{enumerate}
+\item $\vc v=(0,0,2)\times(0.3,0.4,0)=(-0.8,0.6,0)\,\si{m/s}$, with speed $1=2\cdot0.5$. $\vc v\perp\vc r$ by Def.~4.1(1): a point on a rigid body moves tangentially around the axis.
+\item $\vc f=\frac{(-4,0,-3)}{5}$. Then $\vc f\times\vc w=(0,0.8,0)$, so $\vc r=(0,1,0)$, and $\vc u=\vc r\times\vc f=(-0.6,0,0.8)$.
+\item All pairwise dot products are $0$ and all lengths are $1$. Moreover $(\vc r\times\vc u)\cdot(-\vc f)=1>0$, since $\vc r\times\vc u=-\vc f$; so the frame is right-handed.
+The construction fails when $\vc f\parallel\vc w$, i.e.\ when the camera looks straight up or down, because then $\vc f\times\vc w=\zv$. Detect this by testing whether $\nrm{\vc f\times\vc w}$ is close to $0$, and switch to a different up vector.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH04-CHAL01}
+\begin{enumerate}
+\item By Thm~4.3, $V_{ABC}$ is $+\frac16$ the parallelepiped volume if $O$ lies \emph{behind} the outward face and $-\frac16$ of it if $O$ lies in front.
+For any point $X$, follow a ray from $O$ through $X$. Inside the solid it crosses the boundary an odd number of times and outside an even number, with alternating face orientations.
+So each region of space is counted net once if it is inside the solid and net zero times if it is outside.
+A hole or a flipped face breaks this cancellation.
+\item Split the solid (with signs) into the tetrahedra $O,A,B,C$. The centroid of a union is the volume-weighted average of the centroids of the pieces. Each tetrahedron's centroid is $(O+A+B+C)/4=(A+B+C)/4$.
+\item Reference results: cube $(1,(\frac12,\frac12,\frac12))$; octahedron $(\frac43,(0,0,0))$; translated cube $(1,(5.5,-2.5,2.5))$.
+\item The provided torus ($R=1$, $r=0.4$, $24\times12$ quads, i.e.\ $576$ triangles) has exactly half its faces unlit: $288$.
+The mesh is symmetric under $X\mapsto-X$, which maps every face to a face with the opposite normal, so exactly one face of each pair has $\hat{\vc n}\cdot\vc l>0$; no face has $\hat{\vc n}\cdot\vc l=0$ for this light.
+(The mesh volume, $2.98$, is slightly below the exact $2\pi^2Rr^2\approx3.16$, because the flat facets cut inside the true surface.)
+\item A flipped face adds $-V_{ABC}$ instead of $+V_{ABC}$, so the volume and centroid are wrong by twice that tetrahedron's contribution. In shading, the face appears dark when it should be lit, or lit when it should be dark. The directed-edge test of CH04-PY02 reports the three edges of that face as duplicated.
+\end{enumerate}
+\end{solution}

@@ -1,2 +1,245 @@
 \chapter{The Vector Product}\label{ch:04}
-\emph{In preparation.}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~4:
+\begin{itemize}
+  \item \S4.1 motivation: Lambertian shading needs triangle normals;
+  \item \S4.2 orientation in 2D and 3D, right- and left-handed systems;
+  \item \S4.3 the definition of $\vc u\times\vc v$ by orthogonality, length $\nrm{\vc u}\nrm{\vc v}\sin\angl uv$ and positive orientation, with three geometric pictures;
+  \item \S4.4 the rules (Thm~4.1) and the component formula (Thm~4.2, Sarrus' rule);
+  \item \S4.5 the scalar triple product as signed volume (Thm~4.3);
+  \item \S4.6 the vector triple product (Thms~4.4--4.5), non-associativity, the Jacobi identity (Thm~4.6);
+  \item \S4.7--4.8 examples: 2D orientation, triangle normals and planes, tetrahedron volume, orthonormal bases from two vectors.
+\end{itemize}
+
+\textbf{Learning objectives.} You should be able to
+\begin{itemize}
+  \item compute cross products and use them for normals, areas, volumes and orientation tests;
+  \item manipulate the triple products and prove the identities that connect them to dot products;
+  \item explain why the cross product is special to three dimensions and how it behaves under reflection;
+  \item apply the cross product to torque, magnetic force, rigid-body motion and computer graphics.
+\end{itemize}
+
+\textbf{Prerequisites.} Chapter~3: dot product, projection, planes, orthonormal bases.
+\end{chapteroverview}
+
+% =====================================================================
+\sectionA
+
+\begin{exfound}{CH04-EX01}{1}{Computing cross products}
+Use a right-handed orthonormal basis.
+\begin{enumerate}
+  \item Compute $\vc u\times\vc v$ for $\vc u=(1,2,3)$ and $\vc v=(4,5,6)$ in two ways: with Thm~4.2 and with the $2\times2$ ``determinant'' pattern of ILA Eq.~(4.20).
+  \item Verify that your answer is orthogonal to both $\vc u$ and $\vc v$, and find $\vc v\times\vc u$ without further computation.
+  \item Compute $(1,0,1)\times(0,1,1)$, $(2,0,0)\times(0,3,0)$, $\vc e_1\times\vc e_3$ and $\vc u\times\vc u$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH04-EX02}{1}{Areas from coordinates}
+\begin{enumerate}
+  \item Find the area of the triangle with vertices $A=(1,0,0)$, $B=(0,2,0)$ and $C=(0,0,3)$, and of the parallelogram spanned by $\pvec{AB}$ and $\pvec{AC}$.
+  \item Find the area of the plane triangle $(0,0)$, $(4,1)$, $(1,3)$ by embedding it in 3D as in ILA Ex.~4.2.
+  \item Check (a) with the dot-product formula of ILA Ex.~3.7.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH04-EX03}{1}{Orientation tests}
+\begin{enumerate}
+  \item Is the triple $\vc u=(1,1,0)$, $\vc v=(0,1,1)$, $\vc w=(1,0,1)$ positively or negatively oriented? What about $\vc v,\vc u,\vc w$, and $\vc v,\vc w,\vc u$?
+  \item Are the plane vectors $(2,1)$ and $(1,3)$ positively oriented (ILA Ex.~4.2)?
+  \item Are the vertices $(0,0)$, $(2,0)$, $(1,1)$ listed counter-clockwise? Explain how one number answers this.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH04-EX04}{2}{Planes through three points and intersection lines}
+\begin{enumerate}
+  \item Find an equation of the plane through $A=(1,0,0)$, $B=(0,2,0)$ and $C=(0,0,3)$ (ILA Ex.~4.3). Compare it with the ``intercept form'' $\frac xa+\frac yb+\frac zc=1$.
+  \item Find a parametric form of the line of intersection of the planes $x+y+z=1$ and $x-y+2z=3$.
+  \item Explain why the direction you found in (b) must be orthogonal to both normal vectors.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH04-EX05}{2}{Volumes and coplanarity}
+\begin{enumerate}
+  \item Compute the volume of the parallelepiped spanned by $(2,0,0)$, $(1,3,0)$ and $(1,1,4)$, and of the tetrahedron with vertices $O$, $(2,0,0)$, $(1,3,0)$, $(1,1,4)$.
+  \item For which $k$ are $(1,0,1)$, $(0,1,1)$ and $(1,1,k)$ coplanar, i.e.\ parallel to a common plane?
+  \item Explain why changing the order of the three vectors in (a) can change the sign of the scalar triple product but never its absolute value.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH04-EX06}{2}{Distances in 3D}[\cumulative{Ch.~3}]
+\begin{enumerate}
+  \item Show that the distance from a point $P$ to the line $S+t\vc d$ is $\dfrac{\nrm{(P-S)\times\vc d}}{\nrm{\vc d}}$. Interpret the numerator as an area.
+  \item Use (a) to find the distance from $P=(1,2,3)$ to the line through the origin with direction $(1,1,0)$. Check your answer with a projection, as in Chapter~3.
+  \item Two lines $L_1:\ s(1,0,0)$ and $L_2:\ (0,1,2)+t(0,1,1)$ do not intersect and are not parallel (they are \emph{skew}). Show that their distance is $\dfrac{\abs{(Q-P)\cdot(\vc d_1\times\vc d_2)}}{\nrm{\vc d_1\times\vc d_2}}$ for points $P\in L_1$, $Q\in L_2$, and compute it.
+\end{enumerate}
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH04-CON01}{1}{Why not in 2D?}
+\begin{enumerate}
+  \item ILA's definition requires $\vc u\times\vc v$ to be orthogonal to both $\vc u$ and $\vc v$. Why can no such non-zero vector exist for two independent vectors in the plane?
+  \item In $\R^4$, describe the set of vectors orthogonal to both $\vc e_1$ and $\vc e_2$. Why does this make a definition ``like ILA Def.~4.1'' impossible in four dimensions?
+  \item What \emph{scalar} plays the role of the cross product in 2D (ILA Ex.~4.2)? Which properties of Thm~4.1 does it keep?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH04-CON02}{2}{Handedness in a mirror}
+Let $\mx M$ denote reflection in the $yz$-plane: $(x,y,z)\mapsto(-x,y,z)$.
+\begin{enumerate}
+  \item Take $\vc u=(1,2,3)$ and $\vc v=(-2,0,5)$. Compute the mirror image of $\vc u\times\vc v$, and compare it with the cross product of the mirror images, $(\mx M\vc u)\times(\mx M\vc v)$.
+  \item Explain the result with the right-hand rule: what happens to a right hand in a mirror?
+  \item Torque and angular velocity are defined by cross products. Why do physicists call such quantities \emph{pseudovectors}?
+  \item A programmer imports a mesh from software that uses a left-handed coordinate system and computes normals with the usual formula. What goes wrong?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH04-CON03}{2}{The failed cancellation law}
+\begin{enumerate}
+  \item Give an example with $\vc a\times\vc b=\vc a\times\vc c$, $\vc a\ne\zv$, but $\vc b\ne\vc c$.
+  \item Prove that $\vc a\times\vc b=\vc a\times\vc c$ implies $\vc b-\vc c\parallel\vc a$.
+  \item Prove that if also $\vc a\cdot\vc b=\vc a\cdot\vc c$ (and $\vc a\ne\zv$), then $\vc b=\vc c$. Compare with CH03-CON03.
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH04-CON04}{2}{Predict before you compute}
+Answer each without coordinates, then check one or two with components.
+\begin{enumerate}
+  \item $(\vc e_1+\vc e_2)\times(\vc e_1-\vc e_2)$. How does the parallelogram spanned by the diagonals compare with the unit square (ILA Ex.~4.1)?
+  \item $(\vc u\times\vc v)\cdot\vc u$ and $(\vc u\times\vc v)\cdot(\vc u+3\vc v)$.
+  \item The direction of $\vc u\times(\vc u\times\vc v)$ relative to the plane of $\vc u$ and $\vc v$, and to $\vc u$ itself.
+  \item $\nrm{\vc u\times\vc v}$ when $\nrm{\vc u}=2$, $\nrm{\vc v}=5$ and $\vc u\cdot\vc v=6$.
+\end{enumerate}
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH04-PROOF01}{1}{Lagrange's identity}
+\begin{enumerate}
+  \item Prove $\nrm{\vc u\times\vc v}^2+(\vc u\cdot\vc v)^2=\nrm{\vc u}^2\nrm{\vc v}^2$ in one line from the definitions (Defs.~3.1 and~4.1).
+  \item Prove the same identity from the component formulas (Thm~4.2 and Def.~3.4) by expanding both sides. Why is this second proof a useful consistency check on Thm~4.2?
+  \item Deduce the Cauchy--Schwarz inequality in $\R^3$, and characterise its equality case once more.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH04-PROOF02}{2}{One sixth of a parallelepiped}[\ilaref{left to reader}]
+ILA Ex.~4.4 states that the tetrahedron spanned by $\vc u,\vc v,\vc w$ has volume $\frac16\abs{(\vc u\times\vc v)\cdot\vc w}$ and invites the reader to show it.
+\begin{enumerate}
+  \item Using ``volume of a pyramid $=\frac13\cdot$ base area $\cdot$ height'', prove the formula.
+  \item Show that the unit cube $[0,1]^3$ can be cut into six tetrahedra $O,\ \vc e_{\pi(1)},\ \vc e_{\pi(1)}+\vc e_{\pi(2)},\ \vc e_1+\vc e_2+\vc e_3$, one for each ordering $\pi$ of $\{1,2,3\}$. Compute each volume with the formula.
+  \item Explain why (b) is consistent with (a).
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH04-PROOF03}{2}{Intersection lines and non-associativity}[\ilaref{left to reader}]
+\begin{enumerate}
+  \item ILA asks the reader to check that, for non-parallel $\vc u$ and $\vc v$, the vector $\vc u\times\vc v$ is parallel to the intersection line of two planes with normals $\vc u$ and $\vc v$. Prove it. Show first that every vector orthogonal to both $\vc u$ and $\vc v$ is a multiple of $\vc u\times\vc v$; one way is to apply Thm~4.5 to $\vc u\times\vc v$ and the vector in question.
+  \item Find three standard basis vectors $\vc a,\vc b,\vc c$ with $(\vc a\times\vc b)\times\vc c\ne\vc a\times(\vc b\times\vc c)$.
+  \item Show that $(\vc a\times\vc b)\times\vc c=\vc a\times(\vc b\times\vc c)$ holds if and only if $\vc b\times(\vc c\times\vc a)=\zv$. Hint: use the Jacobi identity (Thm~4.6).
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH04-PROOF04}{3}{The Binet--Cauchy identity}
+\begin{enumerate}
+  \item Show that the scalar triple product is unchanged when the dot and the cross are exchanged: $(\vc a\times\vc b)\cdot\vc c=\vc a\cdot(\vc b\times\vc c)$.
+  \item Use (a) and Thm~4.5 to prove
+  \[ (\vc a\times\vc b)\cdot(\vc c\times\vc d)=(\vc a\cdot\vc c)(\vc b\cdot\vc d)-(\vc a\cdot\vc d)(\vc b\cdot\vc c). \]
+  \item Show that Lagrange's identity (CH04-PROOF01) is the special case $\vc c=\vc a$, $\vc d=\vc b$.
+  \item Prove that the angle $\varphi$ between two planes through the origin, spanned by $\vc a,\vc b$ and by $\vc c,\vc d$, satisfies $\cos\varphi=\dfrac{\abs{(\vc a\cdot\vc c)(\vc b\cdot\vc d)-(\vc a\cdot\vc d)(\vc b\cdot\vc c)}}{\nrm{\vc a\times\vc b}\nrm{\vc c\times\vc d}}$.
+\end{enumerate}
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH04-PY01}{1}{Cross product and its matrix}[\enrichment]
+\begin{pyspec}
+  \item[Mathematical objective] Implement Thm~4.2. Observe that $\vc v\mapsto\vc u\times\vc v$ is given by multiplication with the $3\times3$ matrix $[\vc u]_\times$ (a preview of Chapters~6 and~9).
+  \item[Programming objective] Implement \code{cross(u, v)}, \code{triple(u, v, w)}, \code{skew(u)} (returning a list of three rows) and \code{matvec(A, x)}.
+  \item[Input] 3-vectors as lists.
+  \item[Expected output] \code{cross([1,2,3],[4,5,6]) == [-3, 6, -3]}; \code{skew(u)} satisfies \code{matvec(skew(u), v) == cross(u, v)}.
+  \item[Constraints] No NumPy in the implementations; the tests compare with \code{numpy.cross}.
+  \item[Tests] Agreement with NumPy (seed 8); anticommutativity; $(\vc u\times\vc v)\cdot\vc u=0$; Lagrange's identity; \code{skew(u)} is antisymmetric, i.e.\ equal to minus its transpose.
+  \item[Extension] Show that $[\vc u]_\times^2=\vc u\vc u\T-\nrm{\vc u}^2\mx I$ by comparing with Thm~4.4.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH04-PY02}{2}{Normals, areas and the volume of a mesh}
+\begin{pyspec}
+  \item[Mathematical objective] Use triangle normals (ILA \S4.8) and signed volumes (Thm~4.3) on a closed triangle mesh.
+  \item[Programming objective] For a mesh given as a list of vertices and a list of faces (index triples), implement \code{face\_normal}, \code{mesh\_area}, \code{signed\_volume}, which returns $\sum_{\text{faces}}\frac16\,A\cdot(B\times C)$, and \code{is\_consistently\_oriented}, which checks that every directed edge occurs exactly once and its reverse occurs exactly once.
+  \item[Input] The provided helper \code{unit\_cube\_mesh()} returns $8$ vertices and $12$ outward-oriented triangles.
+  \item[Expected output] For the cube: area $6$, volume $1$, orientation consistent. After reversing one face: inconsistent, and the volume is no longer $1$.
+  \item[Constraints] Use your \code{cross} from CH04-PY01.
+  \item[Tests] Cube values; translation invariance of the volume (shift all vertices by $(5,-3,2)$); a regular tetrahedron of edge $\sqrt2$ has volume $\frac13$.
+  \item[Extension] Explain why the signed volume formula works even though most of the tetrahedra $O,A,B,C$ lie partly outside the mesh.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH04-PY03}{2}{Orientation predicate and a convex hull}
+\begin{pyspec}
+  \item[Mathematical objective] Use the 2D orientation number $s=u_xv_y-u_yv_x$ (ILA Ex.~4.2) as the basic geometric predicate.
+  \item[Programming objective] Implement \code{orient2d(a, b, c)}, which is positive if $a,b,c$ turn left, and \code{convex\_hull(points)} by \emph{gift wrapping}: start at the lowest point, then repeatedly choose the next point so that all other points lie to the left of the current edge.
+  \item[Input] A list of at least three distinct 2D points, not all collinear.
+  \item[Expected output] The hull vertices in counter-clockwise order, starting from the point with the smallest $(y,x)$. Collinear boundary points are excluded.
+  \item[Constraints] Only arithmetic and comparisons; no trigonometry and no library hull routines.
+  \item[Tests] A square with interior points; random point sets (seed 9) checked against \code{scipy.spatial.ConvexHull}; every input point lies on or to the left of every hull edge.
+  \item[Extension] What is the running time in terms of $n$ points and $h$ hull vertices? Why does the algorithm need no angles at all?
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{exapp}{CH04-APP01}{1}{Torque on a wrench}
+A bolt lies along the $z$-axis. A wrench handle points from the bolt to the hand along $\vc r=(0.25,0,0)\,\si{m}$, and the hand pushes with $\vc F=(0,80,-30)\,\si{N}$.
+\begin{enumerate}
+  \item Compute the torque $\vc\tau=\vc r\times\vc F$. Which component turns the bolt, and what does the other non-zero component do?
+  \item With a force of magnitude $\SI{100}{N}$, what is the largest possible torque about the bolt, and in which direction should one push?
+  \item A longer wrench doubles $\vc r$. How does the torque change? Explain with Def.~4.1(2).
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH04-APP02}{2}{Force on a current-carrying wire}
+In an electric motor, a straight wire segment $\vc L=(0.2,0,0)\,\si{m}$ carries a current $I=\SI{5}{A}$ in a magnetic field $\vc B=(0,0,0.5)\,\si{T}$. The force is $\vc F=I\,\vc L\times\vc B$.
+\begin{enumerate}
+  \item Compute $\vc F$.
+  \item A charged particle with velocity $\vc v$ feels $\vc F=q\,\vc v\times\vc B$. Show that this force never changes the particle's speed. Hint: consider $\vc F\cdot\vc v$.
+  \item If $\vc v$ is perpendicular to $\vc B$, explain why the particle moves on a circle. Find its radius in terms of $m$, $q$, $\nrm{\vc v}$ and $\nrm{\vc B}$, using the fact that a circular motion needs a centripetal force of magnitude $m\nrm{\vc v}^2/R$.
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH04-APP03}{2}{Rigid-body velocity and a camera frame}
+\begin{enumerate}
+  \item A turntable rotates with angular velocity $\vc\omega=(0,0,2)\,\si{rad/s}$. Find the velocity $\vc v=\vc\omega\times\vc r$ of the point $\vc r=(0.3,0.4,0)\,\si{m}$ and check that its speed is $\nrm{\vc\omega}\nrm{\vc r}$. Why is $\vc v\perp\vc r$?
+  \item A virtual camera at $E=(4,0,3)$ looks at the origin with ``world up'' $\vc w=(0,0,1)$. Following ILA Ex.~4.5, build a right-handed orthonormal frame: forward $\vc f$ (towards the target), right $\vc r=\frac{\vc f\times\vc w}{\nrm{\vc f\times\vc w}}$, true up $\vc u=\vc r\times\vc f$.
+  \item Verify that $\{\vc r,\vc u,-\vc f\}$ is right-handed and orthonormal. For which camera positions does the construction fail, and how can a program detect this?
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{exchallenge}{CH04-CHAL01}{3}{Mass properties and shading of a triangle mesh}
+A CAD system must compute the volume and centre of mass of solid parts given only as closed, outward-oriented triangle meshes.
+\begin{enumerate}
+  \item \textbf{Volume.} For a face $ABC$, let $V_{ABC}=\frac16\,A\cdot(B\times C)$ be the signed volume of the tetrahedron $O,A,B,C$. Explain, using orientation, why $\sum V_{ABC}$ over all faces is the volume enclosed by the mesh. Why must the mesh be closed and consistently oriented?
+  \item \textbf{Centroid.} The centroid of a tetrahedron is the average of its four vertices (CH02-PROOF04). Show that the solid's centroid is $\dfrac{\sum V_{ABC}\,(A+B+C)/4}{\sum V_{ABC}}$.
+  \item \textbf{Validation.} Implement \code{mesh\_volume\_centroid(vertices, faces)} and test it on the unit cube (volume $1$, centroid $(\frac12,\frac12,\frac12)$) and on the octahedron $\abs x+\abs y+\abs z\le1$ (volume $\frac43$, centroid $O$). Then translate the cube by $(5,-3,2)$ and check that the volume is unchanged and the centroid moves by the same vector.
+  \item \textbf{Shading.} Use the provided \code{torus\_mesh()} to compute a normal for every face, and the Lambert intensity $\max(0,\hat{\vc n}\cdot\vc l)$ for the light direction $\vc l=\frac1{\sqrt3}(1,1,1)$. Plot the faces coloured by intensity, as in ILA's illustration~4.2. What fraction of the faces is unlit?
+  \item \textbf{Robustness.} One face of your mesh has been flipped by a modelling error. Describe the effect on (a), (b) and (d), and how \code{is\_consistently\_oriented} from CH04-PY02 detects it.
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item The scalar triple product $(\vc u\times\vc v)\cdot\vc w$ is the determinant of the $3\times3$ matrix with columns $\vc u,\vc v,\vc w$ (Chapter~7). Its sign is orientation and its absolute value is volume.
+  \item Coplanarity (zero volume) means linear dependence (Chapter~5), and the condition on $k$ in CH04-EX05 is a determinant condition.
+  \item The map $\vc v\mapsto\vc u\times\vc v$ is linear, with matrix $[\vc u]_\times$ (CH04-PY01). It has rank~$2$ (Chapter~8), and its null space is the line spanned by $\vc u$.
+  \item The camera frame of CH04-APP03 is an orthogonal matrix (Chapter~6), and the shadow and graphics pipelines of Chapter~9 build on it.
+\end{itemize}
+\end{lookingahead}
