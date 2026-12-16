@@ -1,2 +1,201 @@
 \chapter{Solutions: Eigenvalues and Eigenvectors}
-\emph{In preparation.}
+
+\begin{solution}{CH10-EX01}
+\begin{enumerate}
+\item $p(\lambda)=(\lambda-4)(\lambda-3)-2=\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2)$.
+For $\lambda=5$: $(5\mx I-\mx A)\vc v=\zv$ gives $\vc v=t(1,1)$.
+For $\lambda=2$: $\vc v=t(1,-2)$.
+Check: $\mx A(1,1)=(5,5)$.
+\item The eigenvalues are $2$ and $-1$, the diagonal entries. The eigenvectors are $(1,0)$ for $2$, and $(1,-1)$ for $-1$ (from $3x+3y=0$).
+\item $3$ (twice) and $7$; the eigenvectors are $\vc e_1$, $\vc e_2$ and $\vc e_3$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-EX02}
+$\mx B(1,1,0)=(3,3,0)$, so $\lambda=3$.
+$\mx B(1,-1,0)=(-1,1,0)$, so $\lambda=-1$.
+$\mx B(0,0,1)=(0,0,3)$, so $\lambda=3$.
+$\mx B(1,1,1)=(3,3,3)$, so $\lambda=3$.
+$\mx B(1,2,0)=(5,4,0)$ is not parallel to $(1,2,0)$, so this is not an eigenvector.
+$\zv$ is never an eigenvector, by definition.
+$(1,1,1)=(1,1,0)+(0,0,1)$ is a combination of two eigenvectors with the \emph{same} eigenvalue $3$. Such combinations stay in the eigenspace, the null space of $3\mx I-\mx B$.
+\end{solution}
+
+\begin{solution}{CH10-EX03}
+$\mx A$ is triangular, so its eigenvalues are $2,2,3$.
+For $\lambda=2$, $2\mx I-\mx A=\begin{psmallmatrix}0&-1&0\\0&0&0\\0&0&-1\end{psmallmatrix}$ has rank $2$, so the geometric multiplicity is $1$, while the algebraic multiplicity is $2$. $\mx A$ is \textbf{not} diagonalisable.
+
+$\mx B=2\mx I+\vc 1\vc 1\T$. The matrix $\vc 1\vc 1\T$ has the eigenvalue $3$ (eigenvector $\vc 1$) and the eigenvalue $0$ on the plane $\vc 1^\perp$, which is 2-dimensional.
+So $\mx B$ has the eigenvalues $5$ (with $\vc 1$) and $2$ (twice, with eigenspace $x+y+z=0$).
+For $\lambda=2$ both multiplicities equal $2$, so $\mx B$ \textbf{is} diagonalisable.
+\end{solution}
+
+\begin{solution}{CH10-EX04}
+\begin{enumerate}
+\item $p(\lambda)=\lambda^2-1.4\lambda+0.4=(\lambda-1)(\lambda-0.4)$. The eigenvectors are $(2,1)$ for $\lambda=1$ and $(1,-1)$ for $\lambda=0.4$.
+So $\mx V=\begin{psmallmatrix}2&1\\1&-1\end{psmallmatrix}$, $\mx D=\diag(1,0.4)$ and $\mx V\inv=\tfrac13\begin{psmallmatrix}1&1\\1&-2\end{psmallmatrix}$.
+\item $\mx P^n=\mx V\mx D^n\mx V\inv=\tfrac13\begin{pmatrix}2+0.4^n&2-2\cdot0.4^n\\1-0.4^n&1+2\cdot0.4^n\end{pmatrix}\to\tfrac13\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
+\item Write $\vc x_0=c_1(2,1)+c_2(1,-1)$. Then $\vc x_n=c_1(2,1)+c_20.4^n(1,-1)$. Since the entries of $\vc x_n$ always sum to $1$, $c_1=\tfrac13$, and $\vc x_n\to(\tfrac23,\tfrac13)$.
+The error shrinks by the factor $0.4$ per day. Starting sunny, $c_2=\tfrac13$, and the error in each entry is $0.4^n/3<10^{-3}$ for $n\ge7$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-EX05}
+\begin{enumerate}
+\item $p(\lambda)=\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)$. The unit eigenvectors are $\vc u_1=\tfrac1{\sqrt5}(2,1)$ for $\lambda=6$ and $\vc u_2=\tfrac1{\sqrt5}(1,-2)$ for $\lambda=1$; they satisfy $\vc u_1\cdot\vc u_2=0$.
+So $\mx U=\tfrac1{\sqrt5}\begin{psmallmatrix}2&1\\1&-2\end{psmallmatrix}$ and $\mx D=\diag(6,1)$.
+\item $\mx S$ is positive definite (both eigenvalues are positive). $\begin{psmallmatrix}1&2\\2&1\end{psmallmatrix}$ has the eigenvalues $3$ and $-1$, so it is indefinite.
+\item $5x^2+4xy+2y^2=\vc v\T\mx S\vc v=6w_1^2+w_2^2$. The level set $6w_1^2+w_2^2=6$ is an ellipse with semi-axis $1$ along $\vc u_1$ and semi-axis $\sqrt6$ along $\vc u_2$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-EX06}
+\begin{enumerate}
+\item $p(\lambda)=\lambda^2-2\cos\theta\,\lambda+1$ has discriminant $4\cos^2\theta-4=-4\sin^2\theta<0$ unless $\sin\theta=0$. Geometrically, a rotation turns every direction, so no vector stays parallel to its image.
+\item $\lambda=\cos\theta\pm\iu\sin\theta$. For $\theta=90^\circ$: $\mx R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ and $(\iu\mx I-\mx R)\vc v=\zv$ gives $\vc v=(1,-\iu)$. Check: $\mx R(1,-\iu)=(\iu,1)=\iu(1,-\iu)$.
+\item The sum of the eigenvalues is $2\cos\theta=\tr\mx R$, and their product is $\cos^2\theta+\sin^2\theta=1=\det\mx R$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-CON01}
+\begin{enumerate}
+\item[(a)] Vectors on the line have $\lambda=1$; vectors perpendicular to it have $\lambda=0$.
+\item[(b)] Vectors on the mirror line have $\lambda=1$; perpendicular vectors have $\lambda=-1$.
+\item[(c)] Only $\vc e_1$ and its multiples, with $\lambda=1$; every other vector is tilted.
+\item[(d)] There are no real eigenvectors.
+\item[(e)] The ground plane is an eigenspace with $\lambda=1$, and the sun direction has $\lambda=0$ (ILA Ex.~10.13).
+\item[(f)] Every non-zero vector, with $\lambda=2$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-CON02}
+\begin{enumerate}
+\item $\mx I_2$ (repeated eigenvalue $1$, diagonalisable) and $\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ (not diagonalisable).
+\item A repeated root requires the discriminant (or a similar polynomial condition on the entries) to be \emph{exactly} zero. A single equation on the entries defines a ``thin'' set that random entries almost never hit.
+\item Its eigenvectors are $(1,0)$ and $(1,10^{-10})$, which are nearly parallel. $\mx V$ is then nearly singular, and $\mx V\inv$ has entries of size about $10^{10}$, so $\mx V\mx D\mx V\inv$ suffers from huge cancellation, as in CH02-CON03.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-CON03}
+\begin{enumerate}
+\item $\mx A$ and $\mx B$ each have only the eigenvalue $0$ (they are nilpotent). $\mx A+\mx B=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ has the eigenvalues $\pm1$. The eigenvalues do not add.
+\item Thm~10.10(v) requires a \emph{common} eigenvector. $\mx A$'s only eigenvector direction is $\vc e_1$ and $\mx B$'s is $\vc e_2$, so they share none.
+\item $\mx{AB}=\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}$ has the eigenvalue $1$, which is not a product of eigenvalues of $\mx A$ and $\mx B$ (all of which are $0$).
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-CON04}
+\begin{enumerate}
+\item An eigenvalue measures stretching only \emph{along its eigenvector}. Other vectors can be stretched more, because the shear tilts them. The length $\nrm{\mx A\vc v}$ involves $\mx A\T\mx A$, not $\mx A$.
+\item $\mx H\T\mx H=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$ has the eigenvalues $\frac{3\pm\sqrt5}{2}$, whose square roots are $\frac{\sqrt5\pm1}{2}\approx1.618$ and $0.618$.
+\item For symmetric $\mx A$, $\mx A\T\mx A=\mx A^2$, which has the same eigenvectors and the eigenvalues $\lambda_i^2$, so the elongations are $\abs{\lambda_i}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-PROOF01}
+\begin{enumerate}
+\item $\lambda\mx I-\mx A$ is triangular with diagonal entries $\lambda-a_{ii}$, so $p(\lambda)=\prod(\lambda-a_{ii})$ (CH07-PROOF01).
+\item With the null space: $0$ is an eigenvalue $\iff\mx A\vc v=\zv$ for some $\vc v\ne\zv\iff$ the null space is non-trivial $\iff\mx A$ is not invertible.
+With determinants: $\det\mx A=\prod\lambda_i$ (Thm~10.13), which is $0$ iff some $\lambda_i=0$.
+\item By (b), $\lambda\ne0$. Multiply $\mx A\vc v=\lambda\vc v$ by $\lambda\inv\mx A\inv$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-PROOF02}
+\begin{enumerate}
+\item $\vc u\T\mx A\vc v=\mu\,\vc u\T\vc v$, and also $\vc u\T\mx A\vc v=(\mx A\T\vc u)\T\vc v=(\mx A\vc u)\T\vc v=\lambda\,\vc u\T\vc v$. So $(\lambda-\mu)\vc u\cdot\vc v=0$, and since $\lambda\ne\mu$, $\vc u\cdot\vc v=0$.
+\item $(\mx A\T\mx A)\T=\mx A\T\mx A$, and $\vc v\T\mx A\T\mx A\vc v=\nrm{\mx A\vc v}^2\ge0$. The form is positive for all $\vc v\ne\zv$ iff $\mx A\vc v\ne\zv$ for all $\vc v\ne\zv$, i.e.\ iff the null space is trivial.
+\item All eigenvalues are positive, so none is $0$, and the matrix is invertible by CH10-PROOF01. The eigenvalues of the inverse are the reciprocals $1/\lambda_i>0$, and the inverse is symmetric, so it is positive definite.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-PROOF03}
+\begin{enumerate}
+\item $\tr(\mx{AB})=\sum_i\sum_ka_{ik}b_{ki}=\sum_k\sum_ib_{ki}a_{ik}=\tr(\mx{BA})$. Hence $\tr(\mx V\mx A\mx V\inv)=\tr(\mx A\mx V\inv\mx V)=\tr\mx A$. This is consistent with Thm~10.12, since the trace is a coefficient of $p_{\mx A}$.
+\item If $\mx Q\vc v=\lambda\vc v$, then $\bar{\vc v}\T\vc v=\bar{\vc v}\T\mx Q\T\mx Q\vc v=\overline{(\mx Q\vc v)}\T(\mx Q\vc v)=\abs\lambda^2\bar{\vc v}\T\vc v$, using that $\mx Q$ is real. Since $\bar{\vc v}\T\vc v>0$, $\abs\lambda=1$.
+\item $\lambda\vc v=\mx P\vc v=\mx P^2\vc v=\lambda^2\vc v$, so $\lambda^2=\lambda$ and $\lambda\in\{0,1\}$. The shadow matrix and $\mx I-\vc n\vc n\T/\nrm{\vc n}^2$ both have the eigenvalues $1,1,0$.
+\item $\mx N\vc v=\lambda\vc v$ implies $\zv=\mx N^k\vc v=\lambda^k\vc v$, so $\lambda=0$. If $\mx N=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ were diagonalisable, then $\mx N=\mx V\mx O\mx V\inv=\mx O$, a contradiction.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-PROOF04}
+\begin{enumerate}
+\item Directly, with $\mx A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$: $\mx A^2=\begin{psmallmatrix}a^2+bc&b(a+d)\\c(a+d)&d^2+bc\end{psmallmatrix}$. Subtracting $(a+d)\mx A$ gives $\begin{psmallmatrix}bc-ad&0\\0&bc-ad\end{psmallmatrix}=-(\det\mx A)\mx I$.
+Via diagonalisation: $p(\mx A)=\mx V\,p(\mx D)\,\mx V\inv$, and $p(\mx D)=\diag(p(\lambda_1),p(\lambda_2))=\mx O$.
+\item Multiply $\mx A^2-(\tr\mx A)\mx A+(\det\mx A)\mx I=\mx O$ by $\mx A\inv$: $\mx A-(\tr\mx A)\mx I+(\det\mx A)\mx A\inv=\mx O$. The result $\frac1{ad-bc}\begin{psmallmatrix}d&-b\\-c&a\end{psmallmatrix}$ is exactly Thm~6.3.
+\item $\mx A^{n+1}=a_n\mx A^2+b_n\mx A=a_n(t\mx A-\delta\mx I)+b_n\mx A$, with $t=\tr\mx A$ and $\delta=\det\mx A$, so $a_{n+1}=ta_n+b_n$ and $b_{n+1}=-\delta a_n$.
+For $\mx A=\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$ ($t=1$, $\delta=-1$): $(a_n,b_n)=(1,0),(1,1),(2,1),(3,2),(5,3)$. So $\mx A^5=5\mx A+3\mx I=\begin{psmallmatrix}8&5\\5&3\end{psmallmatrix}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-PY01}
+\textbf{Mathematics.} $\lambda=\frac{t\pm\sqrt{t^2-4\delta}}{2}$ with $t=\tr\mx A$ and $\delta=\det\mx A$. Compute the root with the larger magnitude, $\lambda_1=\frac{t+\sgn(t)\sqrt{D}}{2}$, first, and then $\lambda_2=\delta/\lambda_1$. This avoids subtracting nearly equal numbers (compare CH01-PY03).
+For an eigenvector, take a non-zero row $(a\ b)$ of $\lambda\mx I-\mx A$; any $\vc v$ with $(a\ b)\cdot\vc v=0$ works, e.g.\ $\vc v=(b,-a)$. If both rows vanish, $\mx A=\lambda\mx I$ and every vector is an eigenvector.
+In the defective case only one eigenvector exists, and the function returns it once.
+\textbf{Expected output.} \code{eig2x2([[4,1],[2,3]])} returns the eigenvalues $(5,2)$ and eigenvectors parallel to $(1,1)$ and $(1,-2)$. For a rotation by $\theta$ it returns $\cos\theta\pm\iu\sin\theta$.
+\end{solution}
+
+\begin{solution}{CH10-PY02}
+\textbf{Mathematics.} If $\vc w_0=\sum c_i\vc v_i$, then $\mx B^k\vc w_0=\sum c_i\lambda_i^k\vc v_i$. After normalisation, the terms with $\abs{\lambda_i}<\abs{\lambda_1}$ decay like $\abs{\lambda_i/\lambda_1}^k$.
+\textbf{Expected output.} \code{pagerank(...)} returns $(0.4292,\ 0.3134,\ 0.2199,\ 0.0375)$, which rounds to ILA's $(0.43,0.31,0.22,0.04)$.
+\textbf{Extension.} The characteristic polynomial of ILA's $\mx B$ factors exactly as $\lambda(\lambda-1)\bigl(\lambda+\frac{17}{40}\bigr)^2$. The double eigenvalue $-0.425$ has a one-dimensional eigenspace: $\rank(\mx B+0.425\mx I)=3$. So $\mx B$ is \emph{not} diagonalisable, and ILA's list ``$1,0.42,-0.42,0$'' is slightly inaccurate.
+Power iteration still converges. On a $2\times2$ Jordan block the powers contain the extra factor $k$, so the error behaves like $k\cdot0.425^k$ instead of $0.425^k$. Since $0.425^{10}\approx2\times10^{-4}$, ILA's estimate of a factor $1000$ per $10$ iterations is still about right once $k$ is moderately large.
+\end{solution}
+
+\begin{solution}{CH10-PY03}
+\textbf{Mathematics.} $\mx K$ is symmetric, so $\mx K=\mx U\mx D\mx U\T$. Substituting $\vc z=\mx U\T\vc x$ decouples the system into $z_k''=q^2d_kz_k$ with $d_k<0$, so each $z_k$ oscillates with $\omega_k=q\sqrt{-d_k}$.
+For the tridiagonal $\mx K$, the known closed form is $d_k=-4\sin^2\frac{k\pi}{2(n+1)}$, with eigenvector entries $\sin\frac{jk\pi}{n+1}$. Hence $\omega_k=2q\sin\frac{k\pi}{2(n+1)}$.
+The solution is $\vc x(t)=\mx U\bigl(z_k(0)\cos\omega_kt+\tfrac{z_k'(0)}{\omega_k}\sin\omega_kt\bigr)_k$.
+\textbf{Expected output.} For $n=3$, $q=1$: $\omega\approx(0.7654,\,1.4142,\,1.8478)$.
+\textbf{Extension.} For small $k/n$, $\sin x\approx x$ gives $\omega_k\approx kq\pi/(n+1)$, which is harmonic. For larger $k$ the sine bends over, so the discrete model's high modes are too low. This is why a finite bead model only captures the low notes of a real string.
+\end{solution}
+
+\begin{solution}{CH10-PY04}
+\textbf{Mathematics.} For data $\vc x_i$ with mean $\vc m$, $\mx C=\frac1n\sum(\vc x_i-\vc m)(\vc x_i-\vc m)\T$ is symmetric and positive semi-definite. Its eigenvectors give orthogonal directions, the variance along $\vc u$ is $\vc u\T\mx C\vc u$, and it is extremal at the eigenvectors.
+In the coordinates $\vc w=\mx U\T(\vc x-\vc m)$, the covariance is $\mx D$, which is diagonal: the new coordinates are uncorrelated.
+\textbf{Expected output} (seed 24): eigenvalues $\approx(9,1)$ (sampling error of a few percent), and a principal direction within about $1^\circ$--$2^\circ$ of $30^\circ$. The first component retains about $90\%$ of the variance.
+\end{solution}
+
+\begin{solution}{CH10-APP01}
+\begin{enumerate}
+\item With $\vc x_0=\sum c_i\vc v_i$, $\vc x_k=\mx A^k\vc x_0=\sum c_i\lambda_i^k\vc v_i$. This tends to $\zv$ for every choice of the $c_i$ iff every $\abs{\lambda_i}^k\to0$, i.e.\ iff all $\abs{\lambda_i}<1$.
+\item The eigenvalues are $0.5\pm a$ (eigenvectors $(1,\pm1)$), so the system is stable iff $\abs a<0.5$.
+\item $\lambda^2-0.8\lambda-0.75=0$ gives $\lambda_1\approx1.354$ and $\lambda_2\approx-0.554$. The population grows by about $35\%$ per step.
+The stable distribution is the eigenvector for $\lambda_1$, proportional to $(1.5,1.354)$, i.e.\ about $53\%$ juveniles and $47\%$ adults.
+\item A stationary population needs $\lambda=1$: $\det\begin{psmallmatrix}-1&f\\0.5&-0.2\end{psmallmatrix}=0.2-0.5f=0$, so $f=0.4$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-APP02}
+\begin{enumerate}
+\item The first row encodes the recurrence; the second row copies $F_n$.
+\item $p(\lambda)=\lambda^2-\lambda-1$, with roots $\varphi,\psi$ and eigenvectors $(\varphi,1)$, $(\psi,1)$.
+Writing $(F_1,F_0)=(1,0)=\frac1{\sqrt5}\bigl((\varphi,1)-(\psi,1)\bigr)$ gives $(F_{n+1},F_n)=\frac1{\sqrt5}\bigl(\varphi^n(\varphi,1)-\psi^n(\psi,1)\bigr)$, so $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$.
+\item $\abs{\psi^n/\sqrt5}<\tfrac12$ for all $n\ge0$, so $F_n$ is the integer nearest to $\varphi^n/\sqrt5$. Hence $F_{30}=832\,040$.
+\item $F_{n+1}/F_n=\frac{\varphi^{n+1}-\psi^{n+1}}{\varphi^n-\psi^n}\to\varphi$, since $\abs{\psi/\varphi}<1$. This is power iteration on $\mx F$: the ratio of successive iterates converges to the dominant eigenvalue.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-APP03}
+\begin{enumerate}
+\item Each term $\nrm{\vc r}^2\mx I-\vc r\vc r\T$ is symmetric, and $\vc v\T(\nrm{\vc r}^2\mx I-\vc r\vc r\T)\vc v=\nrm{\vc r}^2\nrm{\vc v}^2-(\vc r\cdot\vc v)^2\ge0$ by Cauchy--Schwarz.
+\item For $(\pm1,0,0)$: $2\diag(0,1,1)$. For $(0,\pm2,0)$: $2\diag(4,0,4)$. In total $\mx I=\diag(8,2,10)$.
+\item Rotated positions are $\mx R\vc r$, and $\nrm{\mx R\vc r}^2\mx I-\mx R\vc r\vc r\T\mx R\T=\mx R(\nrm{\vc r}^2\mx I-\vc r\vc r\T)\mx R\T$.
+Numerically, $\mx R\mx I\mx R\T=\begin{psmallmatrix}6.5&2.598&0\\2.598&3.5&0\\0&0&10\end{psmallmatrix}$. Eigen-analysis returns the moments $8$, $2$, $10$ with axes $(\cos30^\circ,\sin30^\circ,0)$, $(-\sin30^\circ,\cos30^\circ,0)$ and $\vc e_3$.
+The easiest axis to spin about is the one with the smallest moment, $2$: the line through the two far masses at distance $2$, which then contribute nothing.
+\item Thm~10.8 guarantees three mutually orthogonal principal axes for every rigid body. Rotation about the axes of largest and smallest moment is stable, while rotation about the intermediate axis is not (the ``tennis-racket theorem''). Without real eigenvalues and orthogonal eigenvectors, this classification would not exist.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH10-CHAL01}
+\begin{enumerate}
+\item The eigenvalues are $-2+\sqrt2$, $-2$ and $-2-\sqrt2$, with orthonormal eigenvectors $\vc v_1=\tfrac12(1,\sqrt2,1)$ (all beads in phase, the middle one moving most), $\vc v_2=\tfrac1{\sqrt2}(1,0,-1)$ (the ends move oppositely and the middle stays still), and $\vc v_3=\tfrac12(1,-\sqrt2,1)$ (the middle moves against the ends).
+With $q=1$, $\omega_k=\sqrt{-\lambda_k}\approx0.765$, $1.414$ and $1.848$.
+\item $\vc x(0)=(0,1,0)=\tfrac{\sqrt2}{2}\vc v_1+0\cdot\vc v_2-\tfrac{\sqrt2}{2}\vc v_3$, so $\vc x(t)=\tfrac{\sqrt2}{2}\cos(\omega_1t)\vc v_1-\tfrac{\sqrt2}{2}\cos(\omega_3t)\vc v_3$.
+Mode~2 is absent because the initial shape is symmetric and $\vc v_2$ is antisymmetric: $\vc v_2\cdot\vc x(0)=0$.
+\item $-\omega^2\mx I-\mx A=\mx U\diag(\omega_k^2-\omega^2)\mx U\T$, so $(-\omega^2\mx I-\mx A)\inv\vc u_0=\sum_k\frac{\vc v_k\T\vc u_0}{\omega_k^2-\omega^2}\vc v_k$. The $k$th term blows up at $\omega=\omega_k$ only if $\vc v_k\cdot\vc u_0\ne0$.
+\item For $\vc u_0=\vc e_1$, all $\vc v_k\cdot\vc e_1\ne0$, so there are three peaks. For $\vc u_0=\vc e_2$, $\vc v_2\cdot\vc e_2=0$, so there is no peak at $\omega_2=\sqrt2$ and only two peaks remain.
+\item $\omega=1.4$ is very close to $\omega_2=1.414$. Driving the middle bead does not excite mode~2, so the response stays moderate. Driving an end bead excites mode~2 strongly, with amplitude factor $\frac{1}{\abs{\omega_2^2-1.96}}\approx25$.
+Damping $c\vc x'$ changes each modal factor to $\frac{1}{\omega_k^2-\omega^2+\iu c\omega}$, which caps the peaks at about $\frac{1}{c\,\omega_k}$ and widens them. Resonance becomes finite but is still large for small $c$.
+\end{enumerate}
+\end{solution}

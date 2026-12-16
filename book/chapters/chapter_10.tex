@@ -1,2 +1,257 @@
 \chapter{Eigenvalues and Eigenvectors}\label{ch:10}
-\emph{In preparation.}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~10:
+\begin{itemize}
+  \item \S10.1 motivation: eigenfaces and PageRank;
+  \item \S10.2 definition (Def.~10.1), the ``find the eigenvector'' game, and the ellipse of outputs;
+  \item \S10.3 the characteristic polynomial $p_{\mx A}(\lambda)=\det(\lambda\mx I-\mx A)$ (Def.~10.2, Thm~10.2);
+  \item \S10.4 diagonalisation (Defs.~10.3--10.5, Thms~10.3--10.6): distinct eigenvalues, algebraic and geometric multiplicity;
+  \item \S10.5 symmetric matrices: real eigenvalues (Thm~10.7), the spectral theorem (Thm~10.8), definiteness (Def.~10.7, Thm~10.9);
+  \item \S10.6 maximal elongation via $\mx A\T\mx A$;
+  \item \S10.7 miscellaneous results (Thms~10.10--10.13): shifts, powers, inverses, $\mx A\T$, similar matrices, $\det=\prod\lambda_i$, $\tr=\sum\lambda_i$;
+  \item \S10.8 applications: $\mx A^n$, PageRank by power iteration, the eigenvectors of the shadow mapping, vibrating strings and resonance, covariance matrices, eigenfaces;
+  \item \S10.9 an outlook: eigenfunctions of differentiation.
+\end{itemize}
+
+\textbf{Learning objectives.} You should be able to
+\begin{itemize}
+  \item compute eigenvalues and eigenvectors, including complex and repeated cases, and predict them geometrically;
+  \item decide diagonalisability, diagonalise, and use $\mx A=\mx V\mx D\mx V\inv$ for powers and limits;
+  \item diagonalise symmetric matrices with orthogonal matrices, and classify definiteness;
+  \item prove the core structural theorems;
+  \item apply eigen-analysis to stability, vibrations, Markov chains, data analysis and mechanics.
+\end{itemize}
+
+\textbf{Prerequisites.} The whole book, especially Chapters~6--9.
+\end{chapteroverview}
+
+% =====================================================================
+\sectionA
+
+\begin{exfound}{CH10-EX01}{1}{First eigenvalue computations}
+\begin{enumerate}
+  \item Find the eigenvalues and eigenvectors of $\begin{pmatrix}4&1\\2&3\end{pmatrix}$ via the characteristic polynomial (ILA Ex.~10.5). Check one pair by multiplication.
+  \item Find the eigenvalues and eigenvectors of the triangular matrix $\begin{pmatrix}2&3\\0&-1\end{pmatrix}$. What do you notice about the eigenvalues?
+  \item Give all eigenvalues and an eigenvector basis of $\diag(3,3,7)$ without calculation.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH10-EX02}{1}{Checking eigenvectors}
+Let $\mx B=\begin{pmatrix}1&2&0\\2&1&0\\0&0&3\end{pmatrix}$. For each vector, decide whether it is an eigenvector of $\mx B$ and, if so, give its eigenvalue:
+$(1,1,0)$, $(1,-1,0)$, $(0,0,1)$, $(1,1,1)$, $(1,2,0)$, $(0,0,0)$.
+Why is $(1,1,1)$ an eigenvector although it is a combination of two of the others? Which property of their eigenvalues makes this work?
+\end{exfound}
+
+\begin{exfound}{CH10-EX03}{2}{Repeated eigenvalues and multiplicities}
+For each matrix, find the eigenvalues with their algebraic and geometric multiplicities (Def.~10.5), and decide whether it is diagonalisable (Thm~10.6).
+\[ \mx A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix},\qquad \mx B=\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix}. \]
+For $\mx B$, use that $\mx B=2\mx I+\vc 1\vc 1\T$ with $\vc 1=(1,1,1)$, together with Thm~10.10(ii).
+\end{exfound}
+
+\begin{exfound}{CH10-EX04}{2}{Diagonalise and take powers}[\cumulative{Ch.~6}]
+Recall the weather Markov chain $\mx P=\begin{pmatrix}0.8&0.4\\0.2&0.6\end{pmatrix}$ of CH06-APP02.
+\begin{enumerate}
+  \item Find the eigenvalues and eigenvectors of $\mx P$, and write $\mx P=\mx V\mx D\mx V\inv$.
+  \item Compute $\mx P^n$ in closed form (ILA Ex.~10.10) and its limit as $n\to\infty$.
+  \item Explain why every initial distribution $\vc x_0$ converges to the stationary distribution, and how fast. After how many days is the error below $10^{-3}$, starting from a sunny day?
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH10-EX05}{2}{A symmetric matrix and its definiteness}
+Let $\mx S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
+\begin{enumerate}
+  \item Find an orthogonal $\mx U$ and a diagonal $\mx D$ with $\mx S=\mx U\mx D\mx U\T$ (Thm~10.8). Check that the eigenvectors are orthogonal.
+  \item Decide the definiteness of $\mx S$ (Thm~10.9), and of $\begin{pmatrix}1&2\\2&1\end{pmatrix}$.
+  \item With $\vc w=\mx U\T\vc v$, rewrite the quadratic form $5x^2+4xy+2y^2$ as $d_1w_1^2+d_2w_2^2$. Sketch the curve $5x^2+4xy+2y^2=6$ and its principal axes.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH10-EX06}{2}{Complex eigenvalues of a rotation}
+\begin{enumerate}
+  \item Show that $\mx R(\theta)$ has no real eigenvectors unless $\theta$ is a multiple of $\pi$. Explain this with the eigenvector game.
+  \item Show that its eigenvalues are $\cos\theta\pm\iu\sin\theta$ (Def.~10.6). For $\theta=90^\circ$, find a complex eigenvector for $\lambda=\iu$.
+  \item Check Thm~10.13: the sum of the eigenvalues is $\tr\mx R$ and their product is $\det\mx R$.
+\end{enumerate}
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH10-CON01}{1}{The eigenvector game, played in your head}[\cumulative{Ch.~9}]
+Without computing, find all real eigenvectors and their eigenvalues of these mappings of the plane or of space:
+(a) projection onto a line through the origin;
+(b) reflection in a line;
+(c) the shear $\mx H_{xy}(1)$;
+(d) rotation by $90^\circ$;
+(e) the shadow mapping of ILA Ex.~9.7, which ILA Ex.~10.13 analyses;
+(f) scaling by $2$ in every direction.
+\end{exconcept}
+
+\begin{exconcept}{CH10-CON02}{2}{Sufficient but not necessary}
+\begin{enumerate}
+  \item Thm~10.4 says that $n$ distinct eigenvalues guarantee diagonalisability. Give a diagonalisable matrix with a repeated eigenvalue, and a non-diagonalisable one.
+  \item ILA remarks that a random matrix is diagonalisable with probability one. Explain intuitively why a repeated root of the characteristic polynomial is ``unlikely''.
+  \item In practice, why might a nearly defective matrix such as $\begin{psmallmatrix}1&1\\0&1+10^{-10}\end{psmallmatrix}$ be numerically troublesome to diagonalise? Look at its eigenvectors.
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH10-CON03}{2}{Eigenvalues do not add}
+\begin{enumerate}
+  \item Let $\mx A=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ and $\mx B=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$. Find the eigenvalues of $\mx A$, $\mx B$ and $\mx A+\mx B$. Do the eigenvalues add?
+  \item Explain why Thm~10.10(v) does not contradict (a).
+  \item Similarly, show that the eigenvalues of $\mx{AB}$ are in general not products of eigenvalues of $\mx A$ and $\mx B$.
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH10-CON04}{2}{Why $\mx A\T\mx A$?}
+\begin{enumerate}
+  \item The shear $\mx H=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ has the single eigenvalue $1$, yet CH09-PY01 found that it stretches some unit vectors to length $1.618$. Explain why eigenvalues of $\mx A$ do not measure stretching in general.
+  \item Following ILA \S10.6, compute the eigenvalues of $\mx H\T\mx H$ and confirm that their square roots are the maximal and minimal elongations.
+  \item Why, for a symmetric matrix, are the elongations simply the absolute values of the eigenvalues (ILA Ex.~10.9)?
+\end{enumerate}
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH10-PROOF01}{1}{Triangular matrices and invertibility}
+\begin{enumerate}
+  \item Prove that the eigenvalues of a triangular matrix are its diagonal entries.
+  \item Prove that $\mx A$ is invertible if and only if $0$ is not an eigenvalue. Use two different arguments: one with the null space, and one with $\det\mx A=\prod\lambda_i$.
+  \item Prove Thm~10.10(iv): if $\mx A\vc v=\lambda\vc v$ and $\mx A$ is invertible, then $\mx A\inv\vc v=\lambda\inv\vc v$.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH10-PROOF02}{2}{Symmetric matrices}
+\begin{enumerate}
+  \item Let $\mx A$ be symmetric, with $\mx A\vc u=\lambda\vc u$, $\mx A\vc v=\mu\vc v$ and $\lambda\ne\mu$. Prove $\vc u\perp\vc v$ by computing $\vc u\T\mx A\vc v$ in two ways.
+  \item Prove that $\mx A\T\mx A$ is symmetric and positive semi-definite for every $\mx A$, and positive definite iff the null space of $\mx A$ is $\{\zv\}$.
+  \item Prove that a positive definite matrix is invertible, and that its inverse is positive definite.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH10-PROOF03}{2}{Trace, orthogonal matrices and projections}
+\begin{enumerate}
+  \item Prove $\tr(\mx{AB})=\tr(\mx{BA})$ (the conjecture of CH06-EX01), and deduce that similar matrices have the same trace. Compare with Thm~10.12.
+  \item Prove that every (real or complex) eigenvalue of an orthogonal matrix satisfies $\abs\lambda=1$. Hint: compare $\nrm{\mx Q\vc v}$ with $\nrm{\vc v}$, extending the norm to complex vectors by $\bar{\vc v}\T\vc v$.
+  \item Prove that if $\mx P^2=\mx P$, then every eigenvalue of $\mx P$ is $0$ or $1$. Apply this to the shadow matrix and to the projection of ILA Ex.~8.9.
+  \item Prove that a nilpotent matrix ($\mx N^k=\mx O$) has only the eigenvalue $0$, and deduce that $\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ is not diagonalisable.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH10-PROOF04}{3}{Cayley--Hamilton in two dimensions}[\enrichment]
+\begin{enumerate}
+  \item Show that every $2\times2$ matrix satisfies $\mx A^2-(\tr\mx A)\mx A+(\det\mx A)\mx I=\mx O$, i.e.\ $p_{\mx A}(\mx A)=\mx O$. First prove it directly; then, for diagonalisable $\mx A$, via $\mx A=\mx V\mx D\mx V\inv$.
+  \item Deduce $\mx A\inv=\dfrac{(\tr\mx A)\mx I-\mx A}{\det\mx A}$ when $\det\mx A\ne0$, and compare with Thm~6.3.
+  \item Show that $\mx A^n=a_n\mx A+b_n\mx I$, where $(a_n,b_n)$ satisfy a linear recurrence, and compute $\mx A^5$ for $\mx A=\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$ without multiplying five matrices.
+\end{enumerate}
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH10-PY01}{2}{A $2\times2$ eigen-solver from scratch}
+\begin{pyspec}
+  \item[Mathematical objective] Implement Thm~10.2 for $2\times2$ matrices: $p(\lambda)=\lambda^2-(\tr\mx A)\lambda+\det\mx A$.
+  \item[Programming objective] Implement \code{eig2x2(A)}, which returns the eigenvalues (as Python \code{complex} numbers if needed) and a list of eigenvectors. It must handle distinct real, repeated (both the diagonalisable and the defective case) and complex eigenvalues.
+  \item[Input] A $2\times2$ list of rows.
+  \item[Expected output] For CH10-EX01(a): eigenvalues $5,2$ with eigenvectors $\parallel(1,1)$, $(1,-2)$. For the Jordan block: eigenvalue $1$ with a single eigenvector. For a rotation: eigenvalues $\cos\theta\pm\iu\sin\theta$.
+  \item[Constraints] No \code{numpy.linalg}. For the eigenvectors, use a non-zero row $(a\ b)$ of $\lambda\mx I-\mx A$ and take $(b,-a)$, or $(-b,a)$ (justify). Choose the root formula carefully to avoid cancellation.
+  \item[Tests] $\mx A\vc v=\lambda\vc v$ for random matrices (seed 23), including complex cases; agreement with \code{numpy.linalg.eigvals} as sets; the defective and scalar-multiple-of-$\mx I$ cases.
+  \item[Extension] Explain the numerically stable quadratic formula: compute the larger-magnitude root first, then the other from the product of the roots.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH10-PY02}{2}{Power iteration and PageRank}
+\begin{pyspec}
+  \item[Mathematical objective] Implement ILA Ex.~10.12. Understand why $\mx B^k\vc w_0$ aligns with the dominant eigenvector, at a rate governed by $\abs{\lambda_2/\lambda_1}$.
+  \item[Programming objective] Implement \code{power\_iteration(A, x0, iters)}, which normalises every iterate and returns the final vector, an estimate of $\lambda_1$ (Rayleigh quotient) and the list of errors; and \code{pagerank(links, d=0.85)}, which builds ILA's matrix $\mx B$ from the link matrix and iterates.
+  \item[Input] ILA's four-page link matrix (provided).
+  \item[Expected output] $\vc p\approx(0.43,0.31,0.22,0.04)$, as in ILA Eq.~(10.4).
+  \item[Constraints] Matrix--vector products only; no eigenvalue routine.
+  \item[Tests] The PageRank vector to $10^{-6}$; the result sums to $1$; on $\mx A=\diag(2,1)+\text{(a small perturbation)}$ the error ratio per step tends to $\abs{\lambda_2/\lambda_1}$.
+  \item[Extension] Use \code{numpy.linalg.eig} only as a check: show that ILA's $\mx B$ has the eigenvalues $1$, $0$ and $-\frac{17}{40}$ (the last one twice, with a one-dimensional eigenspace), so $\mx B$ is \emph{not} diagonalisable. ILA lists $1,0.42,-0.42,0$ and argues via diagonalisation. Explain why power iteration still converges (the error now behaves like $k\abs{\lambda_2}^k$), and why ILA's convergence estimate remains roughly right.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH10-PY03}{3}{Normal modes of a beaded string}
+\begin{pyspec}
+  \item[Mathematical objective] Generalise ILA Ex.~10.15 to $n$ beads: $\vc x''=q^2\mx K\vc x$, with $\mx K$ the tridiagonal matrix with $-2$ on the diagonal and $1$ next to it.
+  \item[Programming objective] Implement \code{string\_matrix(n)}, \code{normal\_modes(n, q)}, which returns the angular frequencies $\omega_k=\sqrt{-\lambda_k}$ and the mode shapes, and \code{simulate\_modes(x0, v0, q, t)}, which evaluates $\vc x(t)$ by decoupling as in ILA Eqs.~(10.119)--(10.125).
+  \item[Input] $n$, the parameter $q$ (with $q^2=4T/(ml)$ for the three-bead string), initial positions and velocities.
+  \item[Expected output] $\omega_k=2q\sin\frac{k\pi}{2(n+1)}$, with mode $k$ having entries $\sin\frac{jk\pi}{n+1}$. Plots of the first three modes.
+  \item[Constraints] Use \code{numpy.linalg.eigh}, which is allowed here (symmetric matrix), and compare with the analytic formula. The simulation must not use a numerical ODE solver.
+  \item[Tests] Frequencies and modes match the formula for $n=3$ and $n=10$; a solution started in a single mode stays in that mode (its shape is preserved); the energy $\tfrac12\nrm{\vc x'}^2-\tfrac12q^2\vc x\T\mx K\vc x$ is conserved.
+  \item[Extension] Compare $\omega_k$ for large $n$ with the harmonic series $k\cdot\omega_1$ of an ideal string. Why do only the low modes match?
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH10-PY04}{2}{Principal component analysis in 2D}
+\begin{pyspec}
+  \item[Mathematical objective] ILA Ex.~10.17: the eigenvectors of the covariance matrix are the principal directions, and $\sqrt{\lambda}$ is the standard deviation along each.
+  \item[Programming objective] Implement \code{covariance(points)} (ILA Eq.~10.135, dividing by $n$) and \code{pca2d(points)}, which returns the mean, the eigenvalues (in decreasing order) and the unit eigenvectors, using your \code{eig2x2}.
+  \item[Input] $500$ points drawn from a Gaussian with standard deviations $3$ and $1$ along axes rotated by $30^\circ$ (seed 24, generator provided).
+  \item[Expected output] The first principal direction is within a few degrees of $30^\circ$; the eigenvalues are approximately $9$ and $1$.
+  \item[Constraints] Your own covariance and \code{eig2x2}; compare with \code{numpy.cov(..., bias=True)}.
+  \item[Tests] Orthonormal eigenvectors; eigenvalues $\ge0$; projecting the data onto the principal axes gives uncorrelated coordinates (off-diagonal covariance $<10^{-10}$).
+  \item[Extension] Reconstruct the data from the first principal component only, and compute the fraction of variance retained, $\lambda_1/(\lambda_1+\lambda_2)$.
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{exapp}{CH10-APP01}{2}{Stability of a discrete-time system}
+A discrete-time linear system evolves as $\vc x_{k+1}=\mx A\vc x_k$.
+\begin{enumerate}
+  \item For diagonalisable $\mx A$, show that $\vc x_k=\sum_ic_i\lambda_i^k\vc v_i$, and deduce that $\vc x_k\to\zv$ for every $\vc x_0$ iff all $\abs{\lambda_i}<1$.
+  \item For which $a$ is $\mx A(a)=\begin{pmatrix}0.5&a\\a&0.5\end{pmatrix}$ stable?
+  \item A two-stage population model (juveniles, adults) has the matrix $\mx L=\begin{pmatrix}0&1.5\\0.5&0.8\end{pmatrix}$: each adult produces $1.5$ juveniles, $50\%$ of juveniles become adults, and $80\%$ of adults survive. Find the long-term growth rate and the stable age distribution.
+  \item What reduction of the adult fecundity $1.5$ makes the population exactly stationary?
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH10-APP02}{2}{Fibonacci by diagonalisation}
+The Fibonacci numbers satisfy $F_{n+1}=F_n+F_{n-1}$, with $F_0=0$ and $F_1=1$.
+\begin{enumerate}
+  \item Write the recurrence as $\binom{F_{n+1}}{F_n}=\mx F\binom{F_n}{F_{n-1}}$ with $\mx F=\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$.
+  \item Diagonalise $\mx F$ and derive Binet's formula $F_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}$, where $\varphi=\frac{1+\sqrt5}{2}$ and $\psi=\frac{1-\sqrt5}{2}$.
+  \item Explain why $F_n$ is the integer nearest to $\varphi^n/\sqrt5$, and compute $F_{30}$.
+  \item Why does $F_{n+1}/F_n\to\varphi$? Relate this to power iteration.
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH10-APP03}{2}{Principal axes of inertia}
+The inertia tensor of point masses $m_k$ at positions $\vc r_k$ is $\mx I=\sum_km_k\bigl(\nrm{\vc r_k}^2\mx I_3-\vc r_k\vc r_k\T\bigr)$.
+\begin{enumerate}
+  \item Show that $\mx I$ is symmetric and positive semi-definite.
+  \item Unit masses sit at $(\pm1,0,0)$ and $(0,\pm2,0)$. Compute $\mx I$.
+  \item The same body is rotated by $30^\circ$ about the $z$-axis. Show that the new tensor is $\mx R\mx I\mx R\T$. Compute it and find its principal axes and principal moments by eigen-analysis. Which axis is the easiest to spin about?
+  \item Why can every rigid body be spun stably about two of its principal axes, and why does this rely on Thm~10.8?
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{exchallenge}{CH10-CHAL01}{3}{Modal analysis and resonance}
+Use ILA's three-bead string, $\vc x''=\mx A\vc x$ with $\mx A=q^2\mx K$, $\mx K=\begin{psmallmatrix}-2&1&0\\1&-2&1\\0&1&-2\end{psmallmatrix}$, and $q=1$.
+\begin{enumerate}
+  \item \textbf{Modes.} Find the eigenvalues and orthonormal eigenvectors of $\mx K$ exactly. Interpret the three mode shapes: which beads move together, which oppositely, which stays still?
+  \item \textbf{Free vibration.} The middle bead is plucked: $\vc x(0)=(0,1,0)$ and $\vc x'(0)=\zv$. Write $\vc x(t)$ as a sum of modes. Which mode is absent, and why?
+  \item \textbf{Forced vibration.} With the forcing $\vc u(t)=\cos(\omega t)\vc u_0$, ILA Eq.~(10.133) gives the amplitude $\vc x_0=(-\omega^2\mx I-\mx A)\inv\vc u_0$. Show that, in the eigenbasis, $\vc x_0=\sum_k\frac{\vc v_k\cdot\vc u_0}{\omega_k^2-\omega^2}\vc v_k$. Hence resonance at $\omega_k$ occurs only if $\vc v_k\cdot\vc u_0\ne0$.
+  \item \textbf{Response curves.} Plot $\nrm{\vc x_0}$ against $\omega\in[0,2.5]$ for $\vc u_0=(1,0,0)$ and for $\vc u_0=(0,1,0)$. Explain why the second curve has only two peaks.
+  \item \textbf{Engineering.} A designer must keep a machine running at $\omega=1.4$ away from resonance. Is it safer to drive the end bead or the middle bead? What would adding a little damping, $\vc x''=\mx A\vc x-c\vc x'+\vc u$, change in the response curves? (Enrichment: derive the damped amplitude.)
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item \textbf{Singular value decomposition.} The maximal elongations of \S10.6 are the \emph{singular values}. Every matrix factors as $\mx A=\mx U\mx\Sigma\mx V\T$, which solves the factorisation problem of ILA \S8.5 and underlies data compression, PCA, recommender systems and numerical rank (CH08-PY03).
+  \item \textbf{Linear differential equations.} $\vc x'=\mx A\vc x$ has the solution $\vc x(t)=\sum c_i\e^{\lambda_it}\vc v_i$, and its stability is decided by the signs of $\operatorname{Re}\lambda_i$: the ``poles'' of ILA Ex.~10.16. This is the foundation of control theory.
+  \item \textbf{Numerical eigenvalue algorithms.} As ILA notes, practical eigen-solvers do not find polynomial roots. The QR algorithm, built from orthogonal matrices (Chapter~6) and refining power iteration (CH10-PY02), is what \code{numpy.linalg.eig} runs.
+  \item \textbf{Function spaces.} ILA's outlook shows that $\e^{\lambda x}$ is an eigenfunction of differentiation. Fourier series, quantum mechanics and vibration analysis of continuous structures all extend the ideas of this chapter to infinite dimensions.
+\end{itemize}
+\end{lookingahead}
