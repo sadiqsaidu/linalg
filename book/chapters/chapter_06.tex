@@ -1,2 +1,263 @@
 \chapter{The Matrix}\label{ch:06}
-\emph{In preparation.}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~6:
+\begin{itemize}
+  \item \S6.1 motivation: colour matrices applied to every pixel;
+  \item \S6.2 definition, rows and columns, identity, zero matrix, transpose, symmetric matrices;
+  \item \S6.3 scalar multiplication, addition, and the matrix product with its row, column and dot-product views, motivated by composing substitutions;
+  \item \S6.4 rotation, scaling and shear matrices in 2D and 3D;
+  \item \S6.5 the rules of matrix arithmetic (Thm~6.1), zero divisors, non-commutativity;
+  \item \S6.6 the inverse (Thms~6.2--6.4), with the $2\times2$ formula and Gauss--Jordan;
+  \item \S6.7 inverses, independence and span (Thms~6.5--6.9);
+  \item \S6.8 change of basis (Thm~6.10);
+  \item \S6.9 orthogonal matrices (Thms~6.11--6.14).
+\end{itemize}
+
+\textbf{Learning objectives.} You should be able to
+\begin{itemize}
+  \item multiply matrices fluently and explain the row, column and dot-product views;
+  \item read the geometric action of a $2\times2$ matrix from its columns;
+  \item compute inverses and reason with $(\mx{AB})\inv=\mx B\inv\mx A\inv$ and $(\mx{AB})\T=\mx B\T\mx A\T$;
+  \item change basis with matrices, and characterise orthogonal matrices;
+  \item implement matrix products and inversion from scratch, and apply matrices to colour, robotics and economics.
+\end{itemize}
+
+\textbf{Prerequisites.} Chapters~3 and~5 (dot product, Gaussian elimination, independence, span, change of basis).
+\end{chapteroverview}
+
+% =====================================================================
+\sectionA
+
+\begin{exfound}{CH06-EX01}{1}{Sizes and products}
+Let
+\[ \mx A=\begin{pmatrix}1&2&0\\-1&3&4\end{pmatrix},\quad
+\mx B=\begin{pmatrix}2&1\\0&-1\\3&2\end{pmatrix},\quad
+\mx C=\begin{pmatrix}1&-1\\2&0\end{pmatrix},\quad
+\vc v=\begin{pmatrix}1\\1\\1\end{pmatrix}. \]
+\begin{enumerate}
+  \item Which of $\mx{AB}$, $\mx{BA}$, $\mx{AC}$, $\mx{CA}$, $\mx A+\mx C$, $\mx A\vc v$, $\vc v\T\mx A$, $\mx A\T\mx C$ are defined? Give the size of each defined product using the rule $(r\times\bcancel{s})(\bcancel{s}\times t)\to(r\times t)$ of ILA Eq.~(6.20).
+  \item Compute $\mx{AB}$, $\mx{BA}$, $\mx{CA}$ and $\mx A\vc v$.
+  \item Compute the sum of the diagonal entries of $\mx{AB}$ and of $\mx{BA}$. Make a conjecture.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH06-EX02}{1}{Three views of a product}
+Let $\mx A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $\vc x=(5,-1)$ and $\mx B=\begin{pmatrix}1&0\\2&-1\end{pmatrix}$.
+\begin{enumerate}
+  \item Compute $\mx A\vc x$ as two dot products of rows with $\vc x$, and again as a linear combination of the columns of $\mx A$.
+  \item Compute $\mx{AB}$ column by column, as $(\mx A\vc b_{,1}\ \ \mx A\vc b_{,2})$ (ILA Eq.~6.30), and row by row, as $\vc a_{i,}\T\mx B$.
+  \item Explain why the column view shows at once that every column of $\mx{AB}$ lies in the span of the columns of $\mx A$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH06-EX03}{1}{Transposes and symmetry}
+\begin{enumerate}
+  \item With $\mx A$ from EX01, compute $\mx A\T\mx A$ and $\mx A\mx A\T$. Both are symmetric; prove that $\mx M\T\mx M$ is symmetric for every matrix $\mx M$, using Thm~6.1.
+  \item Show that for a square $\mx S$, the matrix $\mx S+\mx S\T$ is symmetric and $\mx S-\mx S\T$ is \emph{antisymmetric} ($\mx K\T=-\mx K$). Write $\mx S=\begin{pmatrix}1&4\\2&3\end{pmatrix}$ as a symmetric plus an antisymmetric matrix.
+  \item What can you say about the diagonal of an antisymmetric matrix? Which antisymmetric matrix appeared in Chapter~4?
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH06-EX04}{2}{Computing inverses}
+\begin{enumerate}
+  \item Use Thm~6.3 to invert $\begin{pmatrix}3&5\\1&2\end{pmatrix}$. Check your answer by multiplication.
+  \item Use Gauss--Jordan elimination on $(\mx A\mid\mx I)$ to invert $\mx A=\begin{pmatrix}1&2&3\\0&1&4\\5&6&0\end{pmatrix}$.
+  \item Show by multiplication that $\mx H_{xy}(s)\inv=\mx H_{xy}(-s)$ and $\mx S(f_x,f_y)\inv=\mx S(1/f_x,1/f_y)$ (left as exercises in ILA Ex.~6.10). When does the scaling matrix have no inverse?
+  \item Use the inverse from (b) to solve $\mx A\vc x=(1,0,0)$ with no further elimination. Which column of $\mx A\inv$ did you get, and why?
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH06-EX05}{2}{What does this matrix do?}
+For each matrix, draw the image of the unit square (the images of $\vc e_1$ and $\vc e_2$ are the columns) and name the transformation:
+\[ \begin{pmatrix}2&0\\0&\frac12\end{pmatrix},\ \ \begin{pmatrix}0&1\\1&0\end{pmatrix},\ \ \begin{pmatrix}1&1\\0&1\end{pmatrix},\ \ \begin{pmatrix}0&-1\\1&0\end{pmatrix},\ \ \begin{pmatrix}1&0\\0&0\end{pmatrix},\ \ \begin{pmatrix}-1&0\\0&1\end{pmatrix}. \]
+Which of them preserve area? Which preserve lengths? Which are invertible? Write down the inverse of each invertible one without calculation.
+\end{exfound}
+
+\begin{exfound}{CH06-EX06}{2}{Change of basis with matrices}
+Let $\hat{\vc e}_1=(2,1)$ and $\hat{\vc e}_2=(1,1)$ (standard coordinates), and $\mx B=(\hat{\vc e}_1\ \hat{\vc e}_2)$.
+\begin{enumerate}
+  \item A vector has coordinates $\hat{\vc v}=(3,-1)$ in the new basis. Find its standard coordinates with Thm~6.10.
+  \item A vector has standard coordinates $(4,3)$. Find its new coordinates using $\mx B\inv$.
+  \item For the orthonormal basis $\hat{\vc e}_1=\tfrac1{\sqrt2}(1,1)$, $\hat{\vc e}_2=\tfrac1{\sqrt2}(-1,1)$, show that the new coordinates of any $\vc v$ are $\mx B\T\vc v$. Compute them for $\vc v=(4,3)$, and check that the length is preserved.
+\end{enumerate}
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH06-CON01}{1}{Columns tell the story}
+\begin{enumerate}
+  \item Without computing anything, sketch the image of the unit square under $\begin{pmatrix}3&1\\1&2\end{pmatrix}$. Does it preserve orientation, i.e.\ is the image of $\vc e_1,\vc e_2$ still a positively oriented pair (Chapter~4)?
+  \item A linear transformation maps the unit square to the parallelogram with vertices $(0,0)$, $(2,1)$, $(1,3)$, $(3,4)$, with $\vc e_1\mapsto(2,1)$. Write down its matrix.
+  \item ILA's interactive illustration~6.2 lets you drag the columns of a matrix. What do you see when the two columns become parallel, and what will this mean for the inverse?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH06-CON02}{2}{Order matters}
+\begin{enumerate}
+  \item Compute $\mx R\mx H$ and $\mx H\mx R$ for $\mx R=\mx R(90^\circ)$ and $\mx H=\mx H_{xy}(1)$. Describe in words what each product does to the unit square, reading the product \emph{from right to left}.
+  \item Show that two 2D rotations always commute, using the angle-sum formulas.
+  \item Find all $2\times2$ matrices that commute with $\mx R(90^\circ)$. Interpret the answer geometrically.
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH06-CON03}{2}{Zero divisors and cancellation}
+\begin{enumerate}
+  \item Verify that $\mx A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ and $\mx B=\begin{pmatrix}2&-4\\-1&2\end{pmatrix}$ satisfy $\mx{AB}=\mx O$. Explain this with the column view: what do the columns of $\mx B$ have to do with $\mx A$?
+  \item Using (a), find $\mx C\ne\mx D$ with $\mx{AC}=\mx{AD}$.
+  \item Prove that if $\mx A$ is invertible, then $\mx{AC}=\mx{AD}$ implies $\mx C=\mx D$. Which property of numbers does invertibility recover?
+  \item Find a non-zero $\mx N$ with $\mx N^2=\mx O$. Can $\mx N$ be invertible?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH06-CON04}{2}{Socks and shoes}
+\begin{enumerate}
+  \item You put on socks ($\mx S$) and then shoes ($\mx H$), giving the combined operation $\mx{HS}$. Explain why undoing it is $\mx S\inv\mx H\inv$ and not $\mx H\inv\mx S\inv$.
+  \item In ILA Ex.~6.12 (``au faux''), compute $\mx M=\mx R\mx H\mx R\inv\mx H\inv$ for $\mx R=\mx R(90^\circ)$ and $\mx H=\mx H_{xy}(1)$. Is $\mx M=\mx I$? What does $\mx M$ do to the unit square?
+  \item Explain why $\mx M=\mx I$ exactly when $\mx R$ and $\mx H$ commute.
+\end{enumerate}
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH06-PROOF01}{1}{The transpose of a product}
+Prove $(\mx{AB})\T=\mx B\T\mx A\T$ by computing the $(i,j)$ entry of each side with sums, without the dot-product notation. Deduce $(\mx{ABC})\T=\mx C\T\mx B\T\mx A\T$, and show that $\vc x\T\mx A\T\mx A\vc x=\nrm{\mx A\vc x}^2\ge0$.
+\end{exproof}
+
+\begin{exproof}{CH06-PROOF02}{2}{Associativity}[\ilaref{left to reader}]
+ILA leaves the details of $(\mx{AB})\mx C=\mx A(\mx{BC})$ as an exercise.
+\begin{enumerate}
+  \item Write the $(i,j)$ entry of each side as a double sum and show that they are equal.
+  \item Give a one-line proof for the case where $\mx C=\vc x$ is a column vector, using the interpretation ``$\mx{AB}$ is the composite of the substitutions $\vc y=\mx B\vc x$ and $\vc z=\mx A\vc y$'' (ILA Eq.~6.29). Why does the general case follow from this column case?
+  \item Explain why associativity lets us write $\mx A^n$ without brackets, and why $\mx A^m\mx A^n=\mx A^{m+n}$.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH06-PROOF03}{2}{Orthogonal matrices: rows and lengths}
+Let $\mx B$ be square.
+\begin{enumerate}
+  \item Prove ILA's ``left to the reader'' direction of Thm~6.11: if $\mx B\inv=\mx B\T$, then the columns of $\mx B$ are orthonormal.
+  \item Prove the converse of Thm~6.12: if $\nrm{\mx B\vc v}=\nrm{\vc v}$ for every $\vc v$, then $\mx B$ is orthogonal. Hint: show $(\mx B\vc u)\cdot(\mx B\vc v)=\vc u\cdot\vc v$ first, then evaluate with $\vc u=\vc e_i$, $\vc v=\vc e_j$.
+  \item Show that every $2\times2$ orthogonal matrix is either $\mx R(\phi)$ or $\begin{pmatrix}\cos\phi&\sin\phi\\\sin\phi&-\cos\phi\end{pmatrix}$, and identify the second type geometrically.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH06-PROOF04}{3}{Inverses of square and nilpotent matrices}
+\begin{enumerate}
+  \item Let $\mx A$ be square with $\mx{LA}=\mx I$. Using Thms~6.5--6.9, prove that also $\mx{AL}=\mx I$. (For non-square matrices this fails. Give an example of a $2\times3$ matrix with a right inverse but no left inverse.)
+  \item Suppose $\mx N^k=\mx O$. Prove that $\mx I-\mx N$ is invertible with inverse $\mx I+\mx N+\mx N^2+\dots+\mx N^{k-1}$. Compare with the geometric series $\frac{1}{1-x}=1+x+x^2+\cdots$.
+  \item Use (b) to invert $\begin{pmatrix}1&a&b\\0&1&c\\0&0&1\end{pmatrix}$ without elimination.
+\end{enumerate}
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH06-PY01}{1}{Three matrix products from scratch}
+\begin{pyspec}
+  \item[Mathematical objective] Implement Def.~6.9 in its three equivalent views: entry sums, dot products of rows and columns, and combinations of columns.
+  \item[Programming objective] Implement \code{matmul\_triple(A, B)} (three nested loops), \code{matmul\_dots(A, B)} (row--column dot products) and \code{matmul\_columns(A, B)} (column $j$ of the product is $\sum_kb_{kj}\vc a_{,k}$), plus \code{transpose(A)}.
+  \item[Input] Lists of rows; raise \code{ValueError} on incompatible sizes.
+  \item[Expected output] Identical results from all three (to rounding), matching \code{numpy}.
+  \item[Constraints] No NumPy in the implementations.
+  \item[Tests] EX01's products; random matrices of sizes $(3\times5)(5\times2)$ (seed 13); $(\mx{AB})\T=\mx B\T\mx A\T$; associativity on random triples.
+  \item[Extension] Time your functions and \code{numpy}'s \code{@} for $n=50,100,200$. Plot the time against $n$ on log--log axes and explain the slope of about $3$.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH06-PY02}{2}{Gauss--Jordan inversion}[\cumulative{Ch.~5}]
+\begin{pyspec}
+  \item[Mathematical objective] Compute $\mx A\inv$ by reducing $(\mx A\mid\mx I)$ to $(\mx I\mid\mx A\inv)$ (ILA Ex.~6.11).
+  \item[Programming objective] Implement \code{inverse(A)} with partial pivoting; raise \code{ValueError("singular")} if no usable pivot exists.
+  \item[Input] A square list of rows.
+  \item[Expected output] For EX04(b), $\begin{pmatrix}-24&18&5\\20&-15&-4\\-5&4&1\end{pmatrix}$; for ILA Ex.~6.11, the matrix printed there.
+  \item[Constraints] No \code{numpy.linalg}.
+  \item[Tests] $\mx A\mx A\inv\approx\mx I$ and $\mx A\inv\mx A\approx\mx I$ for random $6\times6$ matrices (seed 14); $(\mx{AB})\inv=\mx B\inv\mx A\inv$; $(\mx A\T)\inv=(\mx A\inv)\T$; a rank-deficient matrix raises.
+  \item[Extension] Explain why solving $\mx A\vc x=\vc b$ via \code{inverse(A)} is slower and usually less accurate than elimination directly on $(\mx A\mid\vc b)$.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH06-PY03}{2}{Seeing 2D transformations}
+\begin{pyspec}
+  \item[Mathematical objective] Visualise matrices as transformations, and composition as matrix multiplication with the correct order.
+  \item[Programming objective] Implement \code{rotation(phi)}, \code{scaling(fx, fy)}, \code{shear\_xy(s)}, \code{apply(M, points)} and \code{compose(*Ms)}, which returns the matrix of ``apply \code{Ms[0]} first, then \code{Ms[1]}, \dots''. Use the provided \code{house()} polygon and \code{plot\_shapes} helper to draw the original and transformed shapes.
+  \item[Input] Angles in radians, $2\times2$ lists of rows, lists of points.
+  \item[Expected output] \code{compose(R, H)} equals $\mx{HR}$. Plots showing that rotate-then-shear and shear-then-rotate differ.
+  \item[Constraints] Use your \code{matmul} from PY01.
+  \item[Tests] \code{compose(rotation(a), rotation(b)) == rotation(a+b)}; \code{compose(shear\_xy(s), shear\_xy(-s))} is the identity; \code{apply} keeps the origin fixed.
+  \item[Extension] Animate $\mx M(t)=(1-t)\mx I+t\mx A$ for $t\in[0,1]$. Why does the house flatten for some $t$ when $\mx A$ is a rotation by $180^\circ$?
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH06-PY04}{2}{Colour matrices}
+\begin{pyspec}
+  \item[Mathematical objective] Apply ILA's introductory example: a $3\times3$ matrix acts on the RGB vector of every pixel.
+  \item[Programming objective] Implement \code{apply\_colour\_matrix(img, M)} for an image stored as a NumPy array of shape $(H,W,3)$, together with \code{greyscale\_matrix()}, \code{sepia\_matrix()} (rows $(0.393,0.769,0.189)$, $(0.349,0.686,0.168)$, $(0.272,0.534,0.131)$) and \code{channel\_swap\_matrix()} (R$\to$G$\to$B$\to$R). Use the provided synthetic test image.
+  \item[Input] Float images with values in $[0,1]$.
+  \item[Expected output] Greyscale gives equal channels; the channel swap applied three times is the identity; results are clipped to $[0,1]$.
+  \item[Constraints] NumPy array operations are allowed here (\code{img @ M.T} or a loop over pixels), but use your own \code{inverse} from PY02 where an inverse is needed.
+  \item[Tests] Shapes and value ranges; greyscale is not invertible (\code{inverse} raises); the sepia matrix \emph{is} invertible but its inverse has entries of size $>10^3$.
+  \item[Extension] Explain, using the sepia rows, why ``undo sepia'' is numerically hopeless even though the inverse exists. (Chapter~7: its determinant is about $1.2\times10^{-7}$.)
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{exapp}{CH06-APP01}{2}{Forward kinematics with rotation matrices}[\cumulative{Ch.~1}]
+For the two-link arm of \cref{fig:ch01-arm}, the elbow is at $\mx R(\theta_1)(l_1,0)\T$, and the end-effector is at
+\[ \vc p=\mx R(\theta_1)\begin{pmatrix}l_1\\0\end{pmatrix}+\mx R(\theta_1)\mx R(\theta_2)\begin{pmatrix}l_2\\0\end{pmatrix}. \]
+\begin{enumerate}
+  \item Explain why the second link's direction is $\mx R(\theta_1)\mx R(\theta_2)\vc e_1$: the elbow angle is measured relative to the first link.
+  \item Prove $\mx R(\theta_1)\mx R(\theta_2)=\mx R(\theta_1+\theta_2)$, and recover the formula of CH01-APP01(d).
+  \item Evaluate $\vc p$ for $l_1=0.5$, $l_2=0.3$, $\theta_1=-9.26^\circ$, $\theta_2=78.46^\circ$, and compare with CH01-APP01.
+  \item A third link of length $l_3$ with relative angle $\theta_3$ is added. Write $\vc p$ for the three-link arm.
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH06-APP02}{2}{A weather Markov chain}
+A simple weather model has two states, sunny and rainy. Tomorrow is sunny with probability $0.8$ if today is sunny, and with probability $0.4$ if today is rainy. In the column convention of ILA Ex.~10.2,
+\[ \mx P=\begin{pmatrix}0.8&0.4\\0.2&0.6\end{pmatrix},\qquad \vc x_{k+1}=\mx P\vc x_k, \]
+where $\vc x_k$ holds the probabilities of (sunny, rainy) on day $k$.
+\begin{enumerate}
+  \item Today is sunny: $\vc x_0=(1,0)$. Compute $\vc x_1$ and $\vc x_2$, and $\mx P^2$. Interpret the entries of $\mx P^2$.
+  \item Show that if the entries of $\vc x$ sum to $1$, so do those of $\mx P\vc x$. Which property of the columns of $\mx P$ is responsible?
+  \item Find the \emph{stationary} distribution $\vc p$ with $\mx P\vc p=\vc p$ by elimination. Chapter~10 will explain why $\vc x_k\to\vc p$.
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH06-APP03}{2}{Leontief input--output economics}
+Two sectors, energy (E) and manufacturing (M), produce outputs $\vc x=(x_E,x_M)$. Producing one unit of energy consumes $0.2$ units of energy and $0.4$ units of manufacturing. Producing one unit of manufacturing consumes $0.3$ units of energy and $0.1$ units of manufacturing.
+\begin{enumerate}
+  \item Write the consumption matrix $\mx C$ so that the internal consumption is $\mx C\vc x$. Explain why the output must satisfy $\vc x=\mx C\vc x+\vc d$ for an external demand $\vc d$.
+  \item Solve $(\mx I-\mx C)\vc x=\vc d$ for $\vc d=(100,50)$, using the $2\times2$ inverse formula.
+  \item Interpret the columns of $(\mx I-\mx C)\inv$ economically: what extra output is needed when the demand for energy rises by one unit?
+  \item Use CH06-PROOF04(b), adapted to an infinite series, to argue that $(\mx I-\mx C)\inv=\mx I+\mx C+\mx C^2+\cdots$ here, and interpret the terms as rounds of indirect demand.
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{exchallenge}{CH06-CHAL01}{3}{3D orientation and numerical drift}
+A drone's orientation is stored as a $3\times3$ rotation matrix, updated at every time step by a small rotation.
+\begin{enumerate}
+  \item \textbf{Order.} Using ILA Def.~6.13, compute $\mx R_z(90^\circ)\mx R_y(90^\circ)\vc e_1$ and $\mx R_y(90^\circ)\mx R_z(90^\circ)\vc e_1$. Explain the difference physically: ``yaw then pitch'' versus ``pitch then yaw''.
+  \item \textbf{Orthogonality.} Prove that $\mx R_x$, $\mx R_y$ and $\mx R_z$ are orthogonal, and that any product of them is orthogonal (Thm~6.14) with inverse equal to its transpose.
+  \item \textbf{Drift.} In Python, multiply the identity by $\mx R_z(\delta)\mx R_x(\delta)$ a total of $10^5$ times with $\delta=10^{-3}$, using single precision (\code{numpy.float32}). Track $\nrm{\mx R\T\mx R-\mx I}$ (the largest absolute entry is enough). What happens, and why does exact arithmetic predict no drift?
+  \item \textbf{Repair.} Re-orthonormalise every $100$ steps using the construction of ILA Ex.~4.5: keep the first column direction, form the third column from a cross product, then recompute the second. Show that the drift stays at rounding level. Why does the repaired matrix still have determinant $+1$, i.e.\ remain a rotation rather than a reflection?
+  \item \textbf{Inverse.} The drone must undo its accumulated rotation. Why is \code{R.T} preferable to \code{inverse(R)} here, both in cost and in accuracy?
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item The denominator $a_{11}a_{22}-a_{12}a_{21}$ of the $2\times2$ inverse is the determinant (Chapter~7). It measures how a matrix scales areas, which explains the area answers of CH06-EX05.
+  \item The column view of $\mx A\vc x$ says that $\mx A\vc x=\vc b$ is solvable exactly when $\vc b$ is in the span of the columns: the \emph{column space} of Chapter~8. Zero divisors (CH06-CON03) correspond to a non-trivial null space.
+  \item Every matrix defines a linear mapping $\vc x\mapsto\mx A\vc x$, and every linear mapping has a matrix (Chapter~9). Composition of maps is the matrix product, in the order you practised here.
+  \item The Markov chain of CH06-APP02 converges because of the eigenvalues of $\mx P$ (Chapter~10), and $\mx P^n$ is computed most easily by diagonalisation.
+\end{itemize}
+\end{lookingahead}

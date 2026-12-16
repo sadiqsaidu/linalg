@@ -1,2 +1,221 @@
 \chapter{Solutions: The Matrix}
-\emph{In preparation.}
+
+\begin{solution}{CH06-EX01}
+\begin{enumerate}
+\item The following are defined: $\mx{AB}$ ($2\times2$), $\mx{BA}$ ($3\times3$), $\mx{CA}$ ($2\times3$), $\mx A\vc v$ ($2\times1$) and $\mx A\T\mx C$ ($(3\times2)(2\times2)\to3\times2$).
+The following are not: $\mx{AC}$ ($2\times3$ times $2\times2$), $\mx A+\mx C$ (different sizes), and $\vc v\T\mx A$ ($1\times3$ times $2\times3$).
+\item
+\[ \mx{AB}=\begin{pmatrix}2&-1\\10&4\end{pmatrix},\quad
+\mx{BA}=\begin{pmatrix}1&7&4\\1&-3&-4\\1&12&8\end{pmatrix},\quad
+\mx{CA}=\begin{pmatrix}2&-1&-4\\2&4&0\end{pmatrix},\quad \mx A\vc v=\begin{pmatrix}3\\6\end{pmatrix}. \]
+\item Both diagonal sums are $6$. Conjecture: $\tr(\mx{AB})=\tr(\mx{BA})$ whenever both products are defined. It is proved in CH10-PROOF03.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-EX02}
+\begin{enumerate}
+\item By rows: $(1\cdot5+2\cdot(-1),\ 3\cdot5+4\cdot(-1))=(3,11)$. By columns: $5(1,3)-1(2,4)=(3,11)$.
+\item $\mx A(1,2)\T=(5,11)$ and $\mx A(0,-1)\T=(-2,-4)$, so $\mx{AB}=\begin{pmatrix}5&-2\\11&-4\end{pmatrix}$.
+By rows: $(1\ 2)\mx B=(5\ -2)$ and $(3\ 4)\mx B=(11\ -4)$.
+\item Column $j$ of $\mx{AB}$ is $\mx A\vc b_{,j}=\sum_kb_{kj}\vc a_{,k}$, a combination of the columns of $\mx A$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-EX03}
+\begin{enumerate}
+\item $\mx A\T\mx A=\begin{pmatrix}2&-1&-4\\-1&13&12\\-4&12&16\end{pmatrix}$ and $\mx A\mx A\T=\begin{pmatrix}5&5\\5&26\end{pmatrix}$.
+In general $(\mx M\T\mx M)\T=\mx M\T(\mx M\T)\T=\mx M\T\mx M$, by rules (xiv) and (xiii).
+\item $(\mx S+\mx S\T)\T=\mx S\T+\mx S$ and $(\mx S-\mx S\T)\T=\mx S\T-\mx S=-(\mx S-\mx S\T)$. Hence
+\[ \mx S=\underbrace{\begin{pmatrix}1&3\\3&3\end{pmatrix}}_{\frac12(\mx S+\mx S\T)}+\underbrace{\begin{pmatrix}0&1\\-1&0\end{pmatrix}}_{\frac12(\mx S-\mx S\T)}. \]
+\item $k_{ii}=-k_{ii}$, so the diagonal is zero. The cross-product matrix $[\vc u]_\times$ (CH04-PY01) is antisymmetric.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-EX04}
+\begin{enumerate}
+\item The determinant is $3\cdot2-5\cdot1=1$, so the inverse is $\begin{pmatrix}2&-5\\-1&3\end{pmatrix}$. Check: $\begin{pmatrix}3&5\\1&2\end{pmatrix}\begin{pmatrix}2&-5\\-1&3\end{pmatrix}=\mx I$.
+\item Gauss--Jordan gives $\mx A\inv=\begin{pmatrix}-24&18&5\\20&-15&-4\\-5&4&1\end{pmatrix}$. The verification $\mx A\mx A\inv=\mx I$ is a good habit.
+\item $\begin{pmatrix}1&s\\0&1\end{pmatrix}\begin{pmatrix}1&-s\\0&1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}$, and the product in the other order is also $\mx I$.
+$\diag(f_x,f_y)\diag(1/f_x,1/f_y)=\mx I$. The scaling matrix is not invertible if $f_x=0$ or $f_y=0$, which flattens the plane onto a line.
+\item $\vc x=\mx A\inv\vc e_1=(-24,20,-5)$, the first column of $\mx A\inv$. Indeed $\mx A\mx A\inv=\mx I$ says that column $j$ of $\mx A\inv$ solves $\mx A\vc x=\vc e_j$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-EX05}
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}\toprule
+matrix & action & area & lengths & inverse\\\midrule
+$\diag(2,\frac12)$ & stretch $x$, squash $y$ & kept & no & $\diag(\frac12,2)$\\
+$\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ & reflect in $y=x$ & kept & yes & itself\\
+$\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$ & shear $\mx H_{xy}(1)$ & kept & no & $\mx H_{xy}(-1)$\\
+$\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ & rotate $90^\circ$ & kept & yes & $\mx R(-90^\circ)$\\
+$\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}$ & project onto $x$-axis & $\to0$ & no & none\\
+$\begin{psmallmatrix}-1&0\\0&1\end{psmallmatrix}$ & reflect in $y$-axis & kept & yes & itself\\\bottomrule
+\end{tabular}
+\end{center}
+``Area kept'' means area up to orientation: the reflections reverse orientation.
+\end{solution}
+
+\begin{solution}{CH06-EX06}
+\begin{enumerate}
+\item $\vc v=\mx B\hat{\vc v}=3(2,1)-(1,1)=(5,2)$.
+\item $\mx B\inv=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$ (the determinant is $1$), so $\hat{\vc v}=\mx B\inv(4,3)=(1,2)$. Check: $(2,1)+2(1,1)=(4,3)$.
+\item The columns are orthonormal, so $\mx B\inv=\mx B\T$ (Thm~6.11) and $\hat{\vc v}=\mx B\T\vc v=\bigl(\tfrac{7}{\sqrt2},-\tfrac{1}{\sqrt2}\bigr)$. Its length is $\sqrt{49/2+1/2}=5=\nrm{(4,3)}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-CON01}
+\begin{enumerate}
+\item The image is the parallelogram spanned by $(3,1)$ and $(1,2)$. Since $3\cdot2-1\cdot1=5>0$, the pair is positively oriented, so the orientation is preserved.
+\item The columns are the images of $\vc e_1$ and $\vc e_2$: $\begin{pmatrix}2&1\\1&3\end{pmatrix}$. The fourth vertex $(3,4)$ is the image of $\vc e_1+\vc e_2$.
+\item The parallelogram collapses to a segment and the matrix maps the plane onto a line. Information is lost, so the matrix is not invertible.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-CON02}
+\begin{enumerate}
+\item $\mx R\mx H=\begin{pmatrix}0&-1\\1&1\end{pmatrix}$: shear first, then rotate. $\mx H\mx R=\begin{pmatrix}1&-1\\1&0\end{pmatrix}$: rotate first, then shear. They differ: for example, $\vc e_1\mapsto(0,1)$ versus $(1,1)$.
+\item $\mx R(\alpha)\mx R(\beta)$ has entries $\cos\alpha\cos\beta-\sin\alpha\sin\beta=\cos(\alpha+\beta)$, and so on, so it equals $\mx R(\alpha+\beta)$. This is symmetric in $\alpha$ and $\beta$.
+\item With $\mx J=\mx R(90^\circ)$ and $\mx X=\begin{pmatrix}a&b\\c&d\end{pmatrix}$: $\mx X\mx J=\begin{pmatrix}b&-a\\d&-c\end{pmatrix}$ and $\mx J\mx X=\begin{pmatrix}-c&-d\\a&b\end{pmatrix}$.
+Equality forces $d=a$ and $c=-b$, so $\mx X=\begin{pmatrix}a&b\\-b&a\end{pmatrix}$: these are rotation--scalings, $r\mx R(\phi)$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-CON03}
+\begin{enumerate}
+\item $\mx{AB}=\begin{pmatrix}2-2&-4+4\\4-4&-8+8\end{pmatrix}=\mx O$. Each column of $\mx B$, namely $(2,-1)$ and $(-4,2)$, is a solution of $\mx A\vc x=\zv$: it is ``killed'' by $\mx A$.
+\item Take $\mx C=\mx I$ and $\mx D=\mx I+\mx B$. Then $\mx{AD}=\mx A+\mx{AB}=\mx A=\mx{AC}$.
+\item Multiply by $\mx A\inv$ on the left: $\mx C=\mx A\inv\mx{AC}=\mx A\inv\mx{AD}=\mx D$. Invertibility recovers cancellation, the property that $ab=ac$ with $a\ne0$ implies $b=c$.
+\item $\mx N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. It cannot be invertible: $\mx N^2=\mx O$ would give $\mx N=\mx N\inv\mx N^2=\mx O$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-CON04}
+\begin{enumerate}
+\item The last operation performed must be undone first: shoes come off before socks, so $(\mx{HS})\inv=\mx S\inv\mx H\inv$ (Thm~6.4(ii)).
+\item $\mx M=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\ne\mx I$. It maps the unit square to the parallelogram spanned by $(1,-1)$ and $(-1,2)$, which still has area $1$: a skewed ``almost identity''.
+\item $\mx R\mx H\mx R\inv\mx H\inv=\mx I\iff\mx R\mx H=\mx H\mx R$, by multiplying on the right by $\mx H\mx R$ (or by its inverse).
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-PROOF01}
+$\bigl((\mx{AB})\T\bigr)_{ij}=(\mx{AB})_{ji}=\sum_ka_{jk}b_{ki}=\sum_k(\mx B\T)_{ik}(\mx A\T)_{kj}=(\mx B\T\mx A\T)_{ij}$.
+Then $(\mx{ABC})\T=\bigl((\mx{AB})\mx C\bigr)\T=\mx C\T(\mx{AB})\T=\mx C\T\mx B\T\mx A\T$.
+Finally $\vc x\T\mx A\T\mx A\vc x=(\mx A\vc x)\T(\mx A\vc x)=\nrm{\mx A\vc x}^2\ge0$.
+\end{solution}
+
+\begin{solution}{CH06-PROOF02}
+\begin{enumerate}
+\item $\bigl((\mx{AB})\mx C\bigr)_{ij}=\sum_l\bigl(\sum_ka_{ik}b_{kl}\bigr)c_{lj}=\sum_k\sum_la_{ik}b_{kl}c_{lj}=\sum_ka_{ik}\bigl(\sum_lb_{kl}c_{lj}\bigr)=\bigl(\mx A(\mx{BC})\bigr)_{ij}$. The exchange of finite sums is legitimate.
+\item $(\mx{AB})\vc x$ applies the composite substitution in one step, and $\mx A(\mx B\vc x)$ applies $\mx B$ and then $\mx A$. By ILA's derivation (6.28), these give the same $\vc z$.
+The general case follows column by column: column $j$ of $(\mx{AB})\mx C$ is $(\mx{AB})\vc c_{,j}=\mx A(\mx B\vc c_{,j})$, which is column $j$ of $\mx A(\mx{BC})$.
+\item All bracketings of $\mx A\mx A\cdots\mx A$ are equal, so $\mx A^n$ is well defined, and $\mx A^m\mx A^n$ is a product of $m+n$ factors.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-PROOF03}
+\begin{enumerate}
+\item $\mx B\T\mx B=\mx B\inv\mx B=\mx I$. The $(i,j)$ entry of $\mx B\T\mx B$ is $\vc b_i\cdot\vc b_j$, so $\vc b_i\cdot\vc b_j=\delta_{ij}$: the columns are orthonormal.
+\item By the polarisation identity (ILA Ex.~3.6) and linearity, $(\mx B\vc u)\cdot(\mx B\vc v)=\tfrac14(\nrm{\mx B(\vc u+\vc v)}^2-\nrm{\mx B(\vc u-\vc v)}^2)=\vc u\cdot\vc v$.
+With $\vc u=\vc e_i$ and $\vc v=\vc e_j$: $\vc b_i\cdot\vc b_j=\delta_{ij}$, so $\mx B$ is orthogonal.
+\item The first column is a unit vector $(\cos\phi,\sin\phi)$. The second is a unit vector orthogonal to it, so it is $\pm(-\sin\phi,\cos\phi)$. The plus sign gives $\mx R(\phi)$.
+The minus sign gives the reflection in the line through the origin at angle $\phi/2$: it fixes $(\cos\frac\phi2,\sin\frac\phi2)$ and negates the perpendicular direction.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-PROOF04}
+\begin{enumerate}
+\item By Thm~6.6, $\mx{LA}=\mx I$ implies that the columns of $\mx A$ are independent. For a square matrix this gives invertibility (Thm~6.9), so $\mx A\inv$ exists. Then $\mx L=\mx L\mx A\mx A\inv=\mx A\inv$, hence $\mx{AL}=\mx I$.
+Non-square example: $\mx A=\begin{pmatrix}1&0&0\\0&1&0\end{pmatrix}$ has the right inverse $\mx A\T$ ($\mx{AA}\T=\mx I_2$). It has no left inverse, because $\mx A\vc e_3=\zv$ and $\mx{LA}\vc e_3=\zv\ne\vc e_3$.
+\item $(\mx I-\mx N)(\mx I+\mx N+\dots+\mx N^{k-1})=\mx I-\mx N^k=\mx I$ (the sum telescopes); the same holds in the other order.
+\item With $\mx N=\begin{psmallmatrix}0&a&b\\0&0&c\\0&0&0\end{psmallmatrix}$ we have $\mx N^2=\begin{psmallmatrix}0&0&ac\\0&0&0\\0&0&0\end{psmallmatrix}$ and $\mx N^3=\mx O$. The matrix is $\mx I+\mx N=\mx I-(-\mx N)$, so its inverse is $\mx I-\mx N+\mx N^2=\begin{psmallmatrix}1&-a&ac-b\\0&1&-c\\0&0&1\end{psmallmatrix}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-PY01}
+\textbf{Mathematics.} The three views compute the same sums in different orders, so they agree up to rounding.
+\begin{lstlisting}
+def matmul_triple(A, B):
+    n, m, p = len(A), len(B), len(B[0])
+    if len(A[0]) != m: raise ValueError("inner sizes differ")
+    C = [[0.0]*p for _ in range(n)]
+    for i in range(n):
+        for j in range(p):
+            for k in range(m):
+                C[i][j] += A[i][k] * B[k][j]
+    return C
+
+def matmul_columns(A, B):           # column j = sum_k b_kj * (column k of A)
+    cols = []
+    for j in range(len(B[0])):
+        col = [0.0]*len(A)
+        for k in range(len(B)):
+            col = [c + B[k][j]*A[i][k] for i, c in enumerate(col)]
+        cols.append(col)
+    return transpose(cols)
+\end{lstlisting}
+\textbf{Timing.} All three do $n^3$ multiply--adds, so their time grows like $n^3$ (slope $3$ on log--log axes). NumPy's \code{@} has the same growth but is $10^2$--$10^3$ times faster, because it calls optimised compiled code (BLAS) that uses the CPU cache and vector instructions.
+\end{solution}
+
+\begin{solution}{CH06-PY02}
+\textbf{Mathematics.} Gauss--Jordan reduces $(\mx A\mid\mx I)$ to $(\mx I\mid\mx X)$. Every row operation is left-multiplication by an invertible matrix $\mx E$, so the product of these $\mx E$'s turns $\mx A$ into $\mx I$ and is therefore $\mx A\inv$; applied to $\mx I$, it produces $\mx X=\mx A\inv$.
+\textbf{Why not invert to solve?} Computing $\mx A\inv$ costs about $2n^3$ operations, compared with $\tfrac23n^3$ for one elimination. The extra multiplication $\mx A\inv\vc b$ also adds rounding error, and the result can have larger residuals for ill-conditioned $\mx A$.
+\end{solution}
+
+\begin{solution}{CH06-PY03}
+\textbf{Mathematics.} Applying $\mx M_1$ first and then $\mx M_2$ sends $\vc x$ to $\mx M_2(\mx M_1\vc x)=(\mx M_2\mx M_1)\vc x$. Hence \code{compose(M1, ..., Mk)} $=\mx M_k\cdots\mx M_1$.
+\begin{lstlisting}
+def compose(*Ms):
+    result = [[1.0, 0.0], [0.0, 1.0]]
+    for M in Ms:
+        result = matmul(M, result)     # later matrices multiply from the left
+    return result
+\end{lstlisting}
+\textbf{Extension.} $(1-t)\mx I+t\mx R(180^\circ)=(1-2t)\mx I$, which is the zero matrix at $t=\tfrac12$: the straight-line blend between two rotations is not a rotation and passes through a singular matrix. Animation systems interpolate angles instead.
+\end{solution}
+
+\begin{solution}{CH06-PY04}
+\textbf{Mathematics.} \code{img @ M.T} applies $\mx M$ to every pixel's column vector at once, because row-vector pixels transform as $\vc p\T\mx M\T$.
+The greyscale matrix has three equal rows, so it has rank~1 and is singular.
+The sepia rows are nearly proportional: $(0.393,0.769,0.189)\approx1.13\times(0.349,0.686,0.168)$. Its determinant is about $1.2\times10^{-7}$, and its inverse has entries of size about $10^4$.
+\textbf{Expected output.} Undoing sepia multiplies the colour quantisation errors (about $1/255$) by about $10^4$, which gives garbage. The inverse exists mathematically but is useless numerically, a first encounter with \emph{ill-conditioning}.
+\end{solution}
+
+\begin{solution}{CH06-APP01}
+\begin{enumerate}
+\item The second link points along the first link's direction, rotated by the relative angle $\theta_2$. A vector expressed in the first link's frame is $\mx R(\theta_2)\vc e_1$, and $\mx R(\theta_1)$ converts it to world coordinates.
+\item This is CH06-CON02(b). Then $\vc p=l_1(\cos\theta_1,\sin\theta_1)+l_2(\cos(\theta_1+\theta_2),\sin(\theta_1+\theta_2))$, as in Chapter~1.
+\item $\vc p\approx(0.600,0.200)$, the target of CH01-APP01.
+\item $\vc p=\mx R(\theta_1)\Bigl[\binom{l_1}{0}+\mx R(\theta_2)\Bigl[\binom{l_2}{0}+\mx R(\theta_3)\binom{l_3}{0}\Bigr]\Bigr]$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-APP02}
+\begin{enumerate}
+\item $\vc x_1=(0.8,0.2)$, $\vc x_2=(0.72,0.28)$ and $\mx P^2=\begin{pmatrix}0.72&0.56\\0.28&0.44\end{pmatrix}$. The entry $(\mx P^2)_{ij}$ is the probability of being in state $i$ two days after being in state $j$.
+\item $\sum_i(\mx P\vc x)_i=\sum_j\bigl(\sum_ip_{ij}\bigr)x_j=\sum_jx_j$, because every column of $\mx P$ sums to $1$.
+\item $(\mx P-\mx I)\vc p=\zv$ gives $-0.2p_1+0.4p_2=0$, so $p_1=2p_2$. Normalising, $\vc p=(\tfrac23,\tfrac13)$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-APP03}
+\begin{enumerate}
+\item Column $j$ of $\mx C$ lists the inputs per unit of output of sector $j$: $\mx C=\begin{pmatrix}0.2&0.3\\0.4&0.1\end{pmatrix}$. Total output equals internal use plus external demand.
+\item $\mx I-\mx C=\begin{pmatrix}0.8&-0.3\\-0.4&0.9\end{pmatrix}$ has determinant $0.6$, so $\vc x=\frac1{0.6}\begin{pmatrix}0.9&0.3\\0.4&0.8\end{pmatrix}\binom{100}{50}=\binom{175}{133.3}$.
+\item $(\mx I-\mx C)\inv=\begin{pmatrix}1.5&0.5\\0.667&1.333\end{pmatrix}$. Its first column says that one extra unit of energy demand requires $1.5$ units of energy output and $0.667$ units of manufacturing output in total.
+\item The entries of $\mx C^k$ shrink geometrically (every column sum of $\mx C$ is at most $0.6$), so the series converges, and multiplying by $\mx I-\mx C$ telescopes to $\mx I$, as in CH06-PROOF04.
+$\mx C\vc d$ is the input needed for the demand, $\mx C^2\vc d$ the input needed to produce that input, and so on.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH06-CHAL01}
+\begin{enumerate}
+\item $\mx R_y(90^\circ)\vc e_1=(0,0,-1)$, and then $\mx R_z(90^\circ)(0,0,-1)=(0,0,-1)$. In the other order, $\mx R_z\vc e_1=(0,1,0)$ and $\mx R_y(0,1,0)=(0,1,0)$.
+The nose ends up pointing down in one case and sideways in the other: rotations about different axes do not commute.
+\item Each $\mx R_i$ has orthonormal columns (two columns form a 2D rotation, and the third is a standard basis vector orthogonal to them). Products of orthogonal matrices are orthogonal (Thm~6.14), and $\mx R\inv=\mx R\T$.
+\item In \code{float32}, $\nrm{\mx R\T\mx R-\mx I}_{\max}$ grows from about $10^{-7}$ to around $10^{-3}$--$10^{-2}$ after $10^5$ steps; the exact value depends on rounding. Each product introduces an error of about $\varepsilon\approx6\times10^{-8}$, and these errors accumulate like a random walk.
+In exact arithmetic every product of rotations is a rotation, so there is no drift.
+\item After re-orthonormalisation, $\vc c_1$ is a unit vector, $\vc c_3=\vc c_1\times\vc c_2/\nrm{\cdot}$ and $\vc c_2=\vc c_3\times\vc c_1$. The columns are then exactly orthonormal up to rounding, and $(\vc c_1\times\vc c_2)\cdot\vc c_3=+1$, so the frame is right-handed and the determinant is $+1$ (Chapter~7).
+\item The transpose costs nothing and is exact, whereas a general inversion costs $O(n^3)$ and adds rounding error. Note that \code{R.T} is the true inverse only as long as $\mx R$ really is orthogonal, which is why the repair step matters.
+\end{enumerate}
+\end{solution}
