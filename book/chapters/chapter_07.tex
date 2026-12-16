@@ -1,2 +1,249 @@
 \chapter{Determinants}\label{ch:07}
-\emph{In preparation.}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~7:
+\begin{itemize}
+  \item \S7.1 motivation (the fundamental matrix of two-view geometry), and $1\times1$, $2\times2$ and $3\times3$ determinants as signed length, area and volume;
+  \item \S7.2 the axiomatic definition (Def.~7.1) and the derived properties (Thm~7.1);
+  \item \S7.3 permutations, inversions, signatures and the Leibniz formula (Thms~7.2--7.3);
+  \item \S7.4 $\det\mx A\T=\det\mx A$, $\det(\mx{AB})=\det\mx A\det\mx B$, $\det\mx A\inv=1/\det\mx A$;
+  \item \S7.5 minors and expansion along a row or column; triangular matrices;
+  \item \S7.6 the adjoint (adjugate) matrix and $\mx A\inv=\adj\mx A/\det\mx A$;
+  \item \S7.7 Cramer's rule;
+  \item \S7.8 determinants and invertibility (Thm~7.10), collinearity, the fundamental matrix.
+\end{itemize}
+
+\textbf{Learning objectives.} You should be able to
+\begin{itemize}
+  \item compute determinants by the most efficient method available, and interpret them as signed area or volume;
+  \item derive properties from the three axioms, and work with permutations and signatures;
+  \item use the adjugate and Cramer's rule, and know when \emph{not} to use them;
+  \item connect $\det\mx A\ne0$ with invertibility, independence and unique solvability;
+  \item apply determinants to geometric tests and to robot singularities.
+\end{itemize}
+
+\textbf{Prerequisites.} Chapter~4 (scalar triple product, orientation), Chapter~5 (elimination) and Chapter~6 (matrices, inverses).
+\end{chapteroverview}
+
+% =====================================================================
+\sectionA
+
+\begin{exfound}{CH07-EX01}{1}{Signed areas and volumes}
+\begin{enumerate}
+  \item Compute $\det\begin{pmatrix}3&1\\2&4\end{pmatrix}$ and $\det\begin{pmatrix}1&2\\3&4\end{pmatrix}$. Sketch the parallelograms spanned by the columns and explain the signs (ILA interactive illustration~7.2).
+  \item Compute the volume of the parallelepiped spanned by $(2,0,1)$, $(1,3,0)$ and $(0,1,2)$ with Sarrus' rule (ILA Eq.~7.35), and again as the scalar triple product of Chapter~4.
+  \item Show that the area of the triangle with vertices $(x_i,y_i)$, $i=1,2,3$, is $\frac12\abs{\det\begin{psmallmatrix}x_1&y_1&1\\x_2&y_2&1\\x_3&y_3&1\end{psmallmatrix}}$, and evaluate it for $(1,1)$, $(4,2)$, $(2,5)$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH07-EX02}{1}{Determinants by row and column operations}
+Use the properties of Thm~7.1 together with ``$\det$ of a triangular matrix $=$ product of the diagonal'' (ILA Ex.~7.9). Avoid full expansion.
+\[ \text{(a)}\ \begin{vmatrix}1&1&1&1\\1&2&3&4\\1&3&6&10\\1&4&10&20\end{vmatrix}\qquad
+\text{(b)}\ \begin{vmatrix}2&1&0&0\\1&2&1&0\\0&1&2&1\\0&0&1&2\end{vmatrix}\qquad
+\text{(c)}\ \begin{vmatrix}1&23&2\\5&12&10\\4&72&8\end{vmatrix} \]
+For (b), guess a formula for the $n\times n$ version and check it for $n=2,3$. For (c), compare with ILA Ex.~7.2.
+\end{exfound}
+
+\begin{exfound}{CH07-EX03}{2}{Permutations and the Leibniz formula}
+\begin{enumerate}
+  \item Count the inversions of $p=[3\,1\,4\,2]$ and of $q=[2\,3\,4\,1]$, and give their signatures.
+  \item Find $q\inv$ (compare ILA Ex.~7.5) and check that $\sigma(q\inv)=\sigma(q)$.
+  \item With $p=[2\,1\,3]$ and $q=[1\,3\,2]$, compute $p\circ q$ and verify $\sigma(p\circ q)=\sigma(p)\sigma(q)$.
+  \item List all six permutations of $\{1,2,3\}$ with their signatures, and show that the Leibniz formula (Thm~7.3) gives exactly the six terms of Sarrus' rule.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH07-EX04}{2}{Cofactors and the adjugate}
+Let $\mx A=\begin{pmatrix}2&0&1\\1&3&2\\1&1&2\end{pmatrix}$.
+\begin{enumerate}
+  \item Compute $\det\mx A$ by expansion along the row or column you think is cheapest, and justify your choice.
+  \item Compute all nine minors $D_{ij}$, then $\adj\mx A$ (ILA Def.~7.9; note the transposed indices).
+  \item Verify $\mx A\,\adj\mx A=\det(\mx A)\,\mx I$, and write down $\mx A\inv$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH07-EX05}{2}{Cramer's rule}
+\begin{enumerate}
+  \item Solve $3x+2y=7$, $x-y=-1$ with Cramer's rule.
+  \item Solve $x+y+z=6$, $x-y+2z=5$, $2x+y-z=1$ with Cramer's rule.
+  \item Interpret (a) geometrically, as in ILA's interactive illustration~7.6: why is $x$ a ratio of two parallelogram areas?
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH07-EX06}{2}{When is it singular?}[\cumulative{Ch.~5}]
+Let $\mx A(t)=\begin{pmatrix}t&1&1\\1&t&1\\1&1&t\end{pmatrix}$.
+\begin{enumerate}
+  \item Show that $\det\mx A(t)=(t-1)^2(t+2)$. Hint: add all columns to the first, then factor.
+  \item For each $t$ with $\det\mx A(t)=0$, solve $\mx A(t)\vc x=\zv$ by elimination and describe the solution set geometrically.
+  \item For which $t$ does $\mx A(t)\vc x=(1,1,1)$ have a unique solution? Find it as a function of $t$, and explain what happens for the exceptional values.
+\end{enumerate}
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH07-CON01}{1}{Shears preserve area}
+\begin{enumerate}
+  \item Explain with a picture why adding $\lambda$ times one column to another does not change the area spanned by the columns (ILA interactive illustration~7.4).
+  \item What is $\det\mx H_{xy}(s)$? Relate this to the fact that a deck of cards pushed sideways keeps its volume.
+  \item A student claims ``a longer column means a larger determinant''. Give a counterexample.
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH07-CON02}{2}{What determinants do not do}
+\begin{enumerate}
+  \item Find $2\times2$ matrices with $\det(\mx A+\mx B)\ne\det\mx A+\det\mx B$.
+  \item Show that $\det(k\mx A)=k^n\det\mx A$ for an $n\times n$ matrix, and explain this with volumes. What is $\det(-\mx A)$?
+  \item True or false, with reasons: (i) $\det(\mx{AB})=\det(\mx{BA})$ for square matrices; (ii) if $\det\mx A=0$, then $\mx A$ has a zero row; (iii) $\det(\mx A\T\mx A)\ge0$.
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH07-CON03}{2}{The cost of a determinant}
+\begin{enumerate}
+  \item How many terms does the Leibniz formula have for $n=4$, $10$ and $20$? If a computer evaluates $10^9$ terms per second, how long does $n=20$ take?
+  \item Elimination needs about $\tfrac23n^3$ operations. Explain why elimination also computes the determinant, and how row swaps must be accounted for.
+  \item A student applies a ``Sarrus-like'' diagonal rule to a $4\times4$ matrix. How many products appear, and why must the answer be wrong in general?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH07-CON04}{2}{Orientation and reflection}
+\begin{enumerate}
+  \item Compute the determinants of a rotation $\mx R(\phi)$, a reflection $\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$, and a product of two reflections. Interpret the signs.
+  \item Explain why the sign of $\det$ tells whether a matrix turns the unit square ``inside out'', and why no continuous path of invertible matrices can connect $\mx I$ to a reflection.
+  \item ILA Thm~4.3 states that the scalar triple product is a signed volume. Show that it equals $\det(\vc u\ \vc v\ \vc w)$, and explain the link between ``positively oriented'' and $\det>0$.
+\end{enumerate}
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH07-PROOF01}{1}{Triangular matrices}
+\begin{enumerate}
+  \item Use the Leibniz formula to show that the determinant of an upper triangular matrix is the product of its diagonal entries. Which permutations contribute?
+  \item Give a second proof by expansion along the first column, using induction on $n$.
+  \item Deduce that a triangular matrix is invertible iff all its diagonal entries are non-zero.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH07-PROOF02}{2}{Determinants of special matrices}
+Prove, using Thm~7.1 and \S7.4:
+\begin{enumerate}
+  \item if $\mx Q$ is orthogonal, then $\det\mx Q=\pm1$;
+  \item if $\mx N^k=\mx O$ for some $k$, then $\det\mx N=0$;
+  \item $\det(\mx{AB})=\det(\mx{BA})$ for square $\mx A,\mx B$, even though $\mx{AB}\ne\mx{BA}$ in general;
+  \item $\det(\mx V\mx A\mx V\inv)=\det\mx A$ for invertible $\mx V$.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH07-PROOF03}{2}{Skew-symmetric and Vandermonde}
+\begin{enumerate}
+  \item Prove that an $n\times n$ antisymmetric matrix ($\mx K\T=-\mx K$) with $n$ odd has $\det\mx K=0$. Check with $[\vc u]_\times$ from Chapter~4, and explain why that matrix must be singular.
+  \item Prove the Vandermonde formula
+  \[ \begin{vmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{vmatrix}=(b-a)(c-a)(c-b) \]
+  by row operations followed by factoring.
+  \item Deduce that through three points $(x_i,y_i)$ with distinct $x_i$ there passes exactly one parabola $y=c_0+c_1x+c_2x^2$.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH07-PROOF04}{3}{Why the adjugate works}
+\begin{enumerate}
+  \item For a $3\times3$ matrix, show that $\sum_i(-1)^{i+1}a_{i2}D_{i1}=0$. Hint: this is the expansion along column~1 of a matrix whose first column has been replaced by its second column. (This is the ``alien cofactor'' step in ILA's proof of Thm~7.8.)
+  \item Use (a) and the column expansion of Thm~7.7 to prove $\adj(\mx A)\,\mx A=\det(\mx A)\,\mx I$ for $n=3$.
+  \item Prove that a transposition of the positions $i<j$ has exactly $2(j-i)-1$ inversions, and hence signature $-1$ (ILA Thm~7.2(iii), stated without proof).
+  \item Deduce from (c) and Def.~7.1 that swapping two columns flips the sign of the determinant, giving a second proof of Thm~7.1(v) via Leibniz.
+\end{enumerate}
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH07-PY01}{2}{Leibniz and Laplace from scratch}
+\begin{pyspec}
+  \item[Mathematical objective] Implement Thm~7.3 (Leibniz) and Thm~7.7 (cofactor expansion).
+  \item[Programming objective] Implement \code{inversions(p)}, \code{signature(p)}, \code{det\_leibniz(A)} using \code{itertools.permutations}, and \code{det\_cofactor(A)}, which expands recursively along the row containing the most zeros.
+  \item[Input] Square lists of rows. Permutations as tuples of $0$-based indices.
+  \item[Expected output] Matching values for both methods; EX02's determinants are $1$, $5$ and $0$.
+  \item[Constraints] No NumPy in the implementations.
+  \item[Tests] Agreement with \code{numpy.linalg.det} on random $5\times5$ matrices (seed 15); \code{signature} is multiplicative on random permutation pairs; ILA Ex.~7.8 evaluates to $48$.
+  \item[Extension] How many multiplications does \code{det\_cofactor} perform for a dense $n\times n$ matrix? Prove that the count grows like $n!$.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH07-PY02}{2}{Determinants by elimination, and timing}
+\begin{pyspec}
+  \item[Mathematical objective] Use row operations: rule~3 leaves the determinant unchanged, a swap flips its sign, and the result is the product of the pivots times $(-1)^{\#\text{swaps}}$.
+  \item[Programming objective] Implement \code{det\_elimination(A)} with partial pivoting. Then write \code{timing\_table(ns)}, which returns the run times of \code{det\_leibniz} and \code{det\_elimination} for $n$ in \code{ns}.
+  \item[Input] \code{ns = range(2, 9)} for Leibniz; up to $n=200$ for elimination.
+  \item[Expected output] Leibniz's time explodes (about $\times n$ per step); elimination stays well under a second.
+  \item[Constraints] Return exactly \code{0.0} when a column has no usable pivot.
+  \item[Tests] Agreement with \code{det\_leibniz} for $n\le6$ and with NumPy for $n=50$ (relative tolerance $10^{-8}$); the sign is correct for a pure permutation matrix.
+  \item[Extension] Explain why, for large $n$, it is better to report $\log\abs{\det\mx A}$ than $\det\mx A$ itself (overflow and underflow).
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH07-PY03}{2}{Area scaling, empirically}
+\begin{pyspec}
+  \item[Mathematical objective] Verify that a linear map with matrix $\mx A$ multiplies every area by $\abs{\det\mx A}$, and reverses orientation iff $\det\mx A<0$.
+  \item[Programming objective] Implement \code{polygon\_area(points)} (signed shoelace formula) and \code{area\_ratio(A, points)}. Also implement \code{monte\_carlo\_ellipse\_area(A, n, seed)}, which estimates the area of the image of the unit disc by sampling.
+  \item[Input] A $2\times2$ matrix and a polygon.
+  \item[Expected output] \code{area\_ratio} equals $\det\mx A$ to rounding, including its sign. The Monte Carlo estimate approaches $\pi\abs{\det\mx A}$.
+  \item[Constraints] Use your \code{det} from PY01 or PY02; no NumPy determinant.
+  \item[Tests] Random matrices and random convex polygons (seed 16); the Monte Carlo estimate with $n=200\,000$ is within $2\%$ of $\pi\abs{\det\mx A}$.
+  \item[Extension] Repeat in 3D with volumes of tetrahedra.
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{exapp}{CH07-APP01}{2}{Collinear points and circles}
+\begin{enumerate}
+  \item Use ILA Ex.~7.14 to decide whether $(1,2)$, $(3,5)$, $(7,11)$ are collinear, and whether $(1,2)$, $(3,5)$, $(6,10)$ are.
+  \item Show that the circle through three non-collinear points $(x_i,y_i)$ is given by
+  \[ \begin{vmatrix}x^2+y^2&x&y&1\\x_1^2+y_1^2&x_1&y_1&1\\x_2^2+y_2^2&x_2&y_2&1\\x_3^2+y_3^2&x_3&y_3&1\end{vmatrix}=0. \]
+  Hint: the circle $a(x^2+y^2)+bx+cy+d=0$ passes through the four points $(x,y),(x_1,y_1),(x_2,y_2),(x_3,y_3)$ iff a homogeneous system has a non-trivial solution.
+  \item Use (b) for ILA's points $(-2,3)$, $(-1,1)$, $(-1,2)$, and compare with ILA Ex.~5.3.
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH07-APP02}{2}{Singularities of a two-link arm}
+For the arm of \cref{fig:ch01-arm}, small joint motions $(\dot\theta_1,\dot\theta_2)$ produce the end-effector velocity $\dot{\vc p}=\mx J\dot{\boldsymbol\theta}$, where
+\[ \mx J=\begin{pmatrix}-l_1\sin\theta_1-l_2\sin(\theta_1+\theta_2) & -l_2\sin(\theta_1+\theta_2)\\ l_1\cos\theta_1+l_2\cos(\theta_1+\theta_2) & l_2\cos(\theta_1+\theta_2)\end{pmatrix}. \]
+\begin{enumerate}
+  \item Show that $\det\mx J=l_1l_2\sin\theta_2$. Hint: subtract the second column from the first.
+  \item For which configurations is $\mx J$ singular? Relate them to the boundary circles of CH01-CHAL01.
+  \item At a singular configuration, find a direction in which the hand \emph{cannot} move, whatever the joint speeds, using the column space of $\mx J$.
+  \item With $l_1=0.5$ and $l_2=0.3$, which configurations maximise $\abs{\det\mx J}$, and what is the maximum?
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH07-APP03}{2}{The volume of a mesh revisited}[\cumulative{Ch.~4}]
+\begin{enumerate}
+  \item Show that the signed volume of the tetrahedron $O,A,B,C$ used in CH04-CHAL01 is $\frac16\det(A\ B\ C)$, with the points as columns.
+  \item Show that the signed volume of a general tetrahedron $P_0P_1P_2P_3$ is $\frac16\det\begin{psmallmatrix}1&1&1&1\\P_0&P_1&P_2&P_3\end{psmallmatrix}$, where each column is $(1,x_i,y_i,z_i)$.
+  \item A CAD model is scaled by the matrix $\diag(2,3,1)$ (millimetres to a stretched prototype). By what factor does every volume change, and why does the formula of (a) show this immediately?
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{exchallenge}{CH07-CHAL01}{3}{Manipulability maps}
+Continue CH07-APP02 with $l_1=0.5$ and $l_2=0.3$.
+\begin{enumerate}
+  \item \textbf{Manipulability.} The quantity $w=\abs{\det\mx J}$ is the area of the parallelogram of hand velocities reachable with unit joint speeds. Express $w$ as a function of the distance $r$ from the shoulder to the hand only. Hint: use $\cos\theta_2$ from CH01-APP01.
+  \item \textbf{Best posture.} At which $r$ is $w$ largest? Explain physically why neither the folded nor the stretched arm is dexterous.
+  \item \textbf{Joint speeds.} Use Cramer's rule to solve $\mx J\dot{\boldsymbol\theta}=\dot{\vc p}$ for the joint speeds that move the hand radially outward at $\SI{0.1}{m/s}$. Evaluate them for $\theta_2=90^\circ,30^\circ,5^\circ,1^\circ$ (with $\theta_1=0$). What happens as $\theta_2\to0$?
+  \item \textbf{Map.} Write \code{manipulability\_map(l1, l2, n)}, which samples the workspace, and plot $w$ as a colour map over the annulus. Mark the circle of maximal $w$.
+  \item \textbf{Design.} For a fixed total length $l_1+l_2=0.8$, which ratio $l_1/l_2$ maximises the largest attainable $w$? Is this the best design for a robot that must also reach points close to its base?
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item Chapter~8 characterises rank by minors: the rank of $\mx A$ is the size of its largest non-zero minor (ILA Thm~8.9). A singular Jacobian has rank $<2$.
+  \item In Chapter~9, $\abs{\det\mx A}$ is the volume-scaling factor of the linear mapping $\vc x\mapsto\mx A\vc x$, and $\det\mx A\ne0$ is equivalent to the map being bijective.
+  \item In Chapter~10, eigenvalues are the roots of the characteristic polynomial $\det(\lambda\mx I-\mx A)$. The identity $\det\mx A=\prod\lambda_i$ explains, for example, why a singular matrix has $0$ as an eigenvalue.
+\end{itemize}
+\end{lookingahead}
