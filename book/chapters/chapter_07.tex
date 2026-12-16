@@ -82,6 +82,21 @@ Let $\mx A(t)=\begin{pmatrix}t&1&1\\1&t&1\\1&1&t\end{pmatrix}$.
 % =====================================================================
 \sectionB
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \fill[laBlue!25] (0,0) -- (3,0.5) -- (4,2.5) -- (1,2) -- cycle;
+  \fill[laRed!25,opacity=0.7] (0,0) -- (3,0.5) -- (7,3) -- (4,2.5) -- cycle;
+  \draw[->,very thick,laBlue] (0,0) -- (3,0.5) node[below right] {$\vc a_{,1}$};
+  \draw[->,very thick,laGreen] (0,0) -- (1,2) node[left] {$\vc a_{,2}$};
+  \draw[->,very thick,laRed] (0,0) -- (4,2.5) node[above left] {$\vc a_{,2}+\lambda\vc a_{,1}$};
+  \draw[dashed,laGrey] (-0.5,1.75) -- (8,{2+7/6});
+  \node[laGrey,anchor=west] at (8.1,{2+7/6}) {\small same height};
+\end{tikzpicture}
+\caption{Adding a multiple of one column to another shears the parallelogram along that column: base and height, and hence the determinant, are unchanged (ILA interactive illustration~7.4).}
+\label{fig:ch07-shear}
+\end{figure}
+
 \begin{exconcept}{CH07-CON01}{1}{Shears preserve area}
 \begin{enumerate}
   \item Explain with a picture why adding $\lambda$ times one column to another does not change the area spanned by the columns (ILA interactive illustration~7.4).

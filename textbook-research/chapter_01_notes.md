@@ -63,3 +63,7 @@ High-school algebra and trigonometry.
 ## Enrichment
 
 Exercises on atan2, radians vs degrees and floating-point clipping go beyond this chapter. They are labelled as enrichment.
+
+## Observed imprecision in the source
+
+ILA §1.2 lists "all the solutions to $\sin\theta = a$ as $\theta = \arcsin(a) \pm 2k\pi$". This misses the second family $\theta = \pi - \arcsin(a) + 2k\pi$. For example, $\theta = 5\pi/6$ solves $\sin\theta = 1/2$ but is not $\pi/6 + 2k\pi$. The workbook turns this into CH01-EX04(e), phrased neutrally ("a classmate writes …").

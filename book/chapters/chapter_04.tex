@@ -26,6 +26,21 @@
 % =====================================================================
 \sectionA
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0.45cm,0.35cm)},z={(0cm,1cm)},>=Stealth,scale=1.1]
+  \fill[laGold!25] (0,0,0) -- (3,0,0) -- (4,2,0) -- (1,2,0) -- cycle;
+  \draw[->,very thick,laRed] (0,0,0) -- (3,0,0) node[below] {$\vc u$};
+  \draw[->,very thick,laGreen] (0,0,0) -- (1,2,0) node[above left] {$\vc v$};
+  \draw[dashed,laGrey] (3,0,0) -- (4,2,0) -- (1,2,0);
+  \draw[->,very thick,laBlue] (0,0,0) -- (0,0,2.4) node[above] {$\vc u\times\vc v$};
+  \node[laGold!60!black] at (2.1,1.0,0) {\small area $=\nrm{\vc u\times\vc v}$};
+  \draw (0,0,0.3) -- (0.3,0,0.3) -- (0.3,0,0);
+\end{tikzpicture}
+\caption{The vector product: orthogonal to $\vc u$ and $\vc v$, right-handed, with length equal to the area of the parallelogram (ILA Def.~4.1).}
+\label{fig:ch04-cross}
+\end{figure}
+
 \begin{exfound}{CH04-EX01}{1}{Computing cross products}
 Use a right-handed orthonormal basis.
 \begin{enumerate}

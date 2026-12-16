@@ -68,6 +68,30 @@ Let $\mx A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $\vc x=(5,-1)$ and $\mx B=\beg
 \end{enumerate}
 \end{exfound}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.75,>=Stealth]
+  \foreach \M/\lab [count=\k] in {{1,0,0,1}/identity,{1,1,0,1}/{shear $\mx H_{xy}(1)$},{0,-1,1,0}/{rotation $90^\circ$},{2,0,0,0.5}/{scaling}} {
+    \begin{scope}[xshift=(\k-1)*4.2cm]
+      \pgfmathsetmacro{\a}{{\M}[0]}
+      \draw[laGrey!40] (-1.4,-1.2) grid (2.4,1.6);
+      \draw[->,laGrey] (-1.4,0) -- (2.5,0); \draw[->,laGrey] (0,-1.2) -- (0,1.7);
+      \node at (0.5,-1.55) {\small\lab};
+    \end{scope}}
+  % images of the unit square (columns of the matrices)
+  \begin{scope}[xshift=0cm]\fill[laBlue!30] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+    \draw[->,thick,laRed] (0,0)--(1,0); \draw[->,thick,laGreen] (0,0)--(0,1);\end{scope}
+  \begin{scope}[xshift=4.2cm]\fill[laBlue!30] (0,0)--(1,0)--(2,1)--(1,1)--cycle;
+    \draw[->,thick,laRed] (0,0)--(1,0); \draw[->,thick,laGreen] (0,0)--(1,1);\end{scope}
+  \begin{scope}[xshift=8.4cm]\fill[laBlue!30] (0,0)--(0,1)--(-1,1)--(-1,0)--cycle;
+    \draw[->,thick,laRed] (0,0)--(0,1); \draw[->,thick,laGreen] (0,0)--(-1,0);\end{scope}
+  \begin{scope}[xshift=12.6cm]\fill[laBlue!30] (0,0)--(2,0)--(2,0.5)--(0,0.5)--cycle;
+    \draw[->,thick,laRed] (0,0)--(2,0); \draw[->,thick,laGreen] (0,0)--(0,0.5);\end{scope}
+\end{tikzpicture}
+\caption{Images of the unit square: the red and green arrows are the columns $\mx A\vc e_1$ and $\mx A\vc e_2$ (ILA interactive illustration~6.2).}
+\label{fig:ch06-square}
+\end{figure}
+
 \begin{exfound}{CH06-EX05}{2}{What does this matrix do?}
 For each matrix, draw the image of the unit square (the images of $\vc e_1$ and $\vc e_2$ are the columns) and name the transformation:
 \[ \begin{pmatrix}2&0\\0&\frac12\end{pmatrix},\ \ \begin{pmatrix}0&1\\1&0\end{pmatrix},\ \ \begin{pmatrix}1&1\\0&1\end{pmatrix},\ \ \begin{pmatrix}0&-1\\1&0\end{pmatrix},\ \ \begin{pmatrix}1&0\\0&0\end{pmatrix},\ \ \begin{pmatrix}-1&0\\0&1\end{pmatrix}. \]

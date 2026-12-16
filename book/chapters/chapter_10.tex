@@ -67,6 +67,22 @@ Let $\mx S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
 \end{enumerate}
 \end{exfound}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[axis equal image,width=7.2cm,xmin=-3,xmax=3,ymin=-3,ymax=3,axis lines=middle,
+             xlabel=$x$,ylabel=$y$,ticks=none]
+  % 5x^2+4xy+2y^2=6 : semi-axis 1 along (2,1)/sqrt5, sqrt6 along (1,-2)/sqrt5
+  \addplot[very thick,laBlue,domain=0:360,samples=200]
+    ({cos(x)*2/sqrt(5) + sqrt(6)*sin(x)*1/sqrt(5)}, {cos(x)*1/sqrt(5) - sqrt(6)*sin(x)*2/sqrt(5)});
+  \draw[->,very thick,laRed] (axis cs:0,0) -- (axis cs:{2/sqrt(5)},{1/sqrt(5)}) node[above right] {\small$\lambda=6$};
+  \draw[->,very thick,laGreen] (axis cs:0,0) -- (axis cs:{sqrt(6)/sqrt(5)},{-2*sqrt(6)/sqrt(5)}) node[right] {\small$\lambda=1$};
+\end{axis}
+\end{tikzpicture}
+\caption{The level curve $5x^2+4xy+2y^2=6$ of CH10-EX05 and its principal axes, which are the orthogonal eigenvectors of $\mx S$. The semi-axes have lengths $1/\sqrt{\lambda_i}$ times $\sqrt6$.}
+\label{fig:ch10-ellipse}
+\end{figure}
+
 \begin{exfound}{CH10-EX06}{2}{Complex eigenvalues of a rotation}
 \begin{enumerate}
   \item Show that $\mx R(\theta)$ has no real eigenvectors unless $\theta$ is a multiple of $\pi$. Explain this with the eigenvector game.

@@ -46,16 +46,16 @@ Levels:
 | Ch | Topic | EX | CON | PROOF | PY | APP | CHAL | Total | L1/L2/L3 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Introduction | 5 | 3 | 3 | 3 | 2 | 1 | 17 | 6/9/2 |
-| 2 | Vectors | 6 | 4 | 4 | 3 | 3 | 1 | 21 | 7/11/3 |
+| 2 | Vectors | 6 | 4 | 4 | 3 | 3 | 1 | 21 | 7/12/2 |
 | 3 | Dot product | 6 | 4 | 4 | 4 | 3 | 1 | 22 | 7/12/3 |
 | 4 | Vector product | 6 | 4 | 4 | 3 | 3 | 1 | 21 | 7/12/2 |
 | 5 | Gaussian elimination | 6 | 4 | 4 | 4 | 3 | 1 | 22 | 5/14/3 |
 | 6 | Matrices | 6 | 4 | 4 | 4 | 3 | 1 | 22 | 6/14/2 |
 | 7 | Determinants | 6 | 4 | 4 | 3 | 3 | 1 | 21 | 4/15/2 |
-| 8 | Rank | 6 | 4 | 4 | 3 | 3 | 1 | 21 | 5/13/3 |
+| 8 | Rank | 6 | 4 | 4 | 3 | 3 | 1 | 21 | 4/14/3 |
 | 9 | Linear mappings | 6 | 4 | 4 | 3 | 3 | 1 | 21 | 5/13/3 |
 | 10 | Eigenvalues | 6 | 4 | 4 | 4 | 3 | 1 | 22 | 4/15/3 |
-| | **Total** | **59** | **39** | **39** | **34** | **29** | **10** | **210** | |
+| | **Total** | **59** | **39** | **39** | **34** | **29** | **10** | **210** | **55/130/25** |
 
 The L1/L2/L3 column records the levels assigned in Section 4. Chapter 1 is deliberately lighter, because the textbook chapter is a short refresher.
 

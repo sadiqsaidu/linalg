@@ -84,6 +84,7 @@ These are for instructor awareness and possible "spot the error" exercises.
 - The proof of Thm 10.9 writes A = UᵀDU, whereas Thm 10.8 writes A = UDUᵀ. Both are fine with the corresponding change of coordinates, but the notation is inconsistent.
 - In 10.6, "maximum elongation d₁" should be √d₁ for s, or d₁ for s².
 - In Ex 10.17, "symmetric (and positive definite)" should be positive *semi*-definite in general.
+- Ex 10.12 lists the eigenvalues of the PageRank matrix B as 1, 0.42, −0.42, 0. An exact computation with sympy, in `scripts/verify/verify_ch10.py`, gives the characteristic polynomial $\lambda(\lambda-1)(\lambda+17/40)^2$. The eigenvalue −0.425 is *double* with a one-dimensional eigenspace, so B is not diagonalisable, while ILA's argument assumes diagonalisation. Power iteration still converges; the error then behaves like $k\,0.425^k$, so ILA's "factor 1000 per 10 iterations" remains roughly right. This is used in the extension of CH10-PY02.
 
 ## Notation
 

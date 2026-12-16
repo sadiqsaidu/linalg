@@ -72,6 +72,23 @@ Classify each mapping (Defs.~9.4--9.6) and justify.
 For the linear ones, relate your answer to the rank and nullity of the matrix.
 \end{exfound}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0.5cm,0.3cm)},z={(0cm,1cm)},>=Stealth,scale=0.9]
+  \fill[laGrey!15] (-2,-1,0) -- (5,-1,0) -- (5,3,0) -- (-2,3,0) -- cycle;
+  \node[laGrey] at (4.5,2.6,0) {\small $z=0$};
+  \coordinate (P) at (2,1,2.5); \coordinate (Ps) at ({2-2.5/4},{1-2.5/2},0);
+  \draw[dashed,laGold!80!black] (P) -- (Ps);
+  \draw[->,thick,laGold!80!black] (3.2,1.6,3.4) -- ++(-0.5,-1,-2) node[right] {\small sunlight $-\vc r$};
+  \fill (P) circle (2pt) node[above] {$P$}; \fill[laBlue] (Ps) circle (2pt) node[below] {$\mx AP$};
+  \draw[->,thick] (0,0,0) -- (1.5,0,0) node[below] {\small $\vc e_1$};
+  \draw[->,thick] (0,0,0) -- (0,1.5,0) node[right] {\small $\vc e_2$};
+  \draw[->,thick] (0,0,0) -- (0,0,1.5) node[left] {\small $\vc e_3$};
+\end{tikzpicture}
+\caption{An oblique projection: every point slides along the sunbeam direction until it reaches the ground (ILA Ex.~9.7).}
+\label{fig:ch09-shadow}
+\end{figure}
+
 \begin{exfound}{CH09-EX06}{2}{Shadows under a different sun}[\cumulative{Ch.~7}]
 The ground is the plane $z=0$, and sunlight travels in the direction $-\vc r$ with $\vc r=(1,2,4)$ (the sun is far away in the direction $\vc r$).
 \begin{enumerate}
