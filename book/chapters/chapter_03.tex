@@ -1,2 +1,288 @@
 \chapter{The Dot Product}\label{ch:03}
-\emph{In preparation.}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~3:
+\begin{itemize}
+  \item \S3.1 motivation with a ray tracer;
+  \item \S3.2 the definition $\vc u\cdot\vc v=\nrm{\vc u}\nrm{\vc v}\cos\angl uv$, unit vectors, orthogonal projection, and the rules of Thm~3.1;
+  \item \S3.3 orthonormal bases, the formula $\sum u_iv_i$, angles in $\R^n$, lengths;
+  \item \S3.4 the Cauchy--Schwarz and triangle inequalities;
+  \item \S3.5 the parallelogram law, the polarisation identity, triangle area;
+  \item \S3.6 explicit and implicit lines and planes, edge functions and signed distance;
+  \item \S3.7 ray--sphere intersection and the law of reflection.
+\end{itemize}
+
+\textbf{Learning objectives.} You should be able to
+\begin{itemize}
+  \item compute dot products, lengths, angles and projections, and interpret their signs;
+  \item derive identities from the rules of Thm~3.1 and prove the inequalities, including their equality cases;
+  \item convert between explicit and implicit forms of lines and planes, and compute signed distances;
+  \item implement rasterisation and ray-tracing primitives with nothing but dot products.
+\end{itemize}
+
+\textbf{Prerequisites.} Chapter~1 (law of cosines, $\arccos$) and Chapter~2 (vectors, bases, points versus vectors).
+\end{chapteroverview}
+
+% =====================================================================
+\sectionA
+
+\begin{exfound}{CH03-EX01}{1}{Lengths, dot products and angles}
+Work in an orthonormal basis throughout.
+\begin{enumerate}
+  \item For $\vc u=(2,-1,2)$ and $\vc v=(1,2,-2)$, compute $\nrm{\vc u}$, $\nrm{\vc v}$, $\vc u\cdot\vc v$ and $\angl uv$ (in degrees, to two decimals). Is the angle acute or obtuse, and could you have told from one number?
+  \item In $\R^4$, find the angle between $\vc w=(1,1,0,1)$ and $\vc z=(1,-1,1,1)$, using ILA Def.~3.5.
+  \item Verify that $(1,2,3)\perp(3,0,-1)$, and find one more non-zero vector orthogonal to $(1,2,3)$ that is not parallel to $(3,0,-1)$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH03-EX02}{1}{Working from lengths and an angle}
+Suppose $\nrm{\vc u}=3$, $\nrm{\vc v}=4$ and $\angl uv=\tfrac{2\pi}{3}$. Without coordinates, using only the rules of ILA Thm~3.1, compute
+\begin{enumerate}
+  \item $\vc u\cdot\vc v$;
+  \item $\nrm{\vc u+\vc v}$;
+  \item $\nrm{2\vc u-3\vc v}$;
+  \item the value of $t$ for which $\vc u+t\vc v$ is orthogonal to $\vc v$.
+\end{enumerate}
+State which rule you use at each step, as ILA does in \S3.5.
+\end{exfound}
+
+\begin{exfound}{CH03-EX03}{1}{Normalisation and projection}
+Let $\vc u=(2,3,1)$ and $\vc v=(1,1,1)$.
+\begin{enumerate}
+  \item Find unit vectors in the directions of $\vc u$ and $\vc v$.
+  \item Compute $\vc p=\proj{\vc v}{\vc u}$ and $\vc q=\vc u-\vc p$, and verify that $\vc q\perp\vc v$.
+  \item Compute $\proj{\vc u}{\vc v}$. Is it equal to $\vc p$?
+  \item Sketch $\vc u$, $\vc v$, $\vc p$ and $\vc q$ in the plane spanned by $\vc u$ and $\vc v$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH03-EX04}{2}{Finding orthogonal vectors}
+\begin{enumerate}
+  \item Find all unit vectors in $\R^2$ orthogonal to $(1,2)$.
+  \item Find all vectors in $\R^3$ orthogonal to both $\vc a=(1,1,0)$ and $\vc b=(0,1,1)$. Write the answer as a parametrised line through the origin, and give the two unit vectors on it.
+  \item In $\R^3$, describe geometrically the set of all vectors orthogonal to a single non-zero vector $\vc a$.
+\end{enumerate}
+\hint{In (b), write $\vc x=(x,y,z)$ and turn the two orthogonality conditions into two equations.}
+\end{exfound}
+
+\begin{exfound}{CH03-EX05}{2}{Lines, planes and distances}
+\begin{enumerate}
+  \item Write the line $P(t)=(1,2)+t(3,-1)$ in implicit form $\vc n\cdot(P-S)=0$ and as $ax+by+c=0$.
+  \item Find the distance from $P=(4,5)$ to this line, and decide on which side of the line (positive or negative half-space for your $\vc n$) $P$ lies.
+  \item The plane $\Pi$ passes through $S=(1,0,2)$ and has normal $\vc n=(2,-1,2)$. Write its equation, compute the signed distance from $P=(3,1,5)$ to $\Pi$, and find the orthogonal projection $Q$ of $P$ onto $\Pi$ (ILA Ex.~3.10).
+  \item Explain why the line $x=4$ has an implicit form but no form $y=kx+m$.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH03-EX06}{2}{Dot products in a non-orthonormal basis}
+The formula $\vc u\cdot\vc v=\sum u_iv_i$ requires an orthonormal basis (ILA \S3.3).
+Let $\{\vc e_1,\vc e_2\}$ be a basis of the plane with $\nrm{\vc e_1}=1$, $\nrm{\vc e_2}=2$ and $\angl{e_1}{e_2}=60^\circ$.
+Let $\vc u=\vc e_1+\vc e_2$ and $\vc v=2\vc e_1-\vc e_2$.
+\begin{enumerate}
+  \item Compute $\vc e_1\cdot\vc e_1$, $\vc e_1\cdot\vc e_2$ and $\vc e_2\cdot\vc e_2$.
+  \item Expand $\vc u\cdot\vc v$ as in ILA Eq.~(3.22) and evaluate it. Compare with the ``naive'' value $u_1v_1+u_2v_2$.
+  \item Compute $\nrm{\vc u}$ correctly.
+  \item Show that in general $\vc u\cdot\vc v=\sum_{i,j}u_iv_j\,g_{ij}$ with $g_{ij}=\vc e_i\cdot\vc e_j$. What must the numbers $g_{ij}$ be for the simple formula to hold?
+\end{enumerate}
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH03-CON01}{1}{Reading signs}
+\begin{enumerate}
+  \item Three unit vectors $\vc v_1,\vc v_2,\vc v_3$ make angles $30^\circ$, $90^\circ$ and $150^\circ$ with a unit vector $\vc u$. Without a calculator, order $\vc u\cdot\vc v_1$, $\vc u\cdot\vc v_2$ and $\vc u\cdot\vc v_3$, and give their exact values.
+  \item A shader computes $\vc n\cdot\vc l$ for a surface normal $\vc n$ and a light direction $\vc l$, and gets $-0.3$. What does the sign tell you physically?
+  \item ILA Def.~3.1 sets $\vc u\cdot\zv=0$ separately. Why is a separate case needed, and why is $0$ the only sensible value?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH03-CON02}{2}{Projection is not symmetric}
+\begin{enumerate}
+  \item Using CH03-EX03, explain geometrically why $\proj{\vc v}{\vc u}\ne\proj{\vc u}{\vc v}$ in general. For which pairs are they equal?
+  \item Show without computing that $\proj{2\vc v}{\vc u}=\proj{\vc v}{\vc u}$. What does this say about which property of $\vc v$ the projection depends on?
+  \item What is $\proj{\vc v}{(\proj{\vc v}{\vc u})}$? Explain in one sentence, then verify algebraically.
+  \item The number $\vc u\cdot\vc v/\nrm{\vc v}$ is sometimes called the \emph{scalar projection}. Interpret its sign.
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH03-CON03}{2}{You cannot cancel a dot product}
+\begin{enumerate}
+  \item Give an example with $\vc u\cdot\vc v=\vc u\cdot\vc w$ but $\vc v\ne\vc w$, where $\vc u\ne\zv$.
+  \item What \emph{can} you conclude from $\vc u\cdot\vc v=\vc u\cdot\vc w$? Describe all possible $\vc w$ for fixed $\vc u$ and $\vc v$ geometrically.
+  \item Show that if $\vc u\cdot\vc v=\vc u\cdot\vc w$ for \emph{every} $\vc u$, then $\vc v=\vc w$.
+  \item Why can you not ``divide by $\vc u$''? What kind of object would $\vc u\inv$ have to be?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH03-CON04}{2}{Why angles in $\R^n$ are well defined}
+In $\R^n$, ILA \emph{defines} the angle by $\angl uv=\arccos\dfrac{\vc u\cdot\vc v}{\nrm{\vc u}\nrm{\vc v}}$ (Def.~3.5).
+\begin{enumerate}
+  \item Which theorem guarantees that the argument of $\arccos$ lies in $[-1,1]$? What would go wrong without it?
+  \item In $\R^2$ and $\R^3$ the angle already has a geometric meaning. Explain why Def.~3.5 agrees with it.
+  \item What is the angle between $(1,0,0,\dots,0)$ and $(1,1,\dots,1)$ in $\R^n$? What happens as $n\to\infty$, and what does this suggest about ``random directions'' in high dimensions?
+\end{enumerate}
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH03-PROOF01}{1}{Pythagoras $\Leftrightarrow$ orthogonality}
+Prove that $\nrm{\vc u+\vc v}^2=\nrm{\vc u}^2+\nrm{\vc v}^2$ if and only if $\vc u\perp\vc v$, using only the rules of ILA Thm~3.1. Deduce the Pythagorean theorem for a right triangle, and its converse.
+\end{exproof}
+
+\begin{exproof}{CH03-PROOF02}{2}{The law of reflection for arbitrary lengths}[\ilaref{left to reader}]
+ILA Ex.~3.13 derives $\vc r=\vc i-2\dfrac{\vc i\cdot\vc n}{\nrm{\vc n}^2}\vc n$ and proves that the angle of incidence equals the angle of reflection for \emph{unit} vectors, leaving general lengths to the reader.
+\begin{enumerate}
+  \item Prove that $\nrm{\vc r}=\nrm{\vc i}$ for any $\vc i$ and any $\vc n\ne\zv$.
+  \item Prove that $\angg{-\vc i}{\vc n}=\angg{\vc r}{\vc n}$.
+  \item Prove that reflecting $\vc r$ again gives back $\vc i$, and explain this geometrically.
+  \item Show that $\vc r-\vc i$ is parallel to $\vc n$ and that $\vc r+\vc i$ is orthogonal to $\vc n$.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH03-PROOF03}{2}{Equality cases and the reverse triangle inequality}
+\begin{enumerate}
+  \item Show that equality holds in the Cauchy--Schwarz inequality $\abs{\vc u\cdot\vc v}\le\nrm{\vc u}\nrm{\vc v}$ if and only if $\vc u$ and $\vc v$ are parallel. Use the polynomial $p(z)$ of ILA's proof: when does it have a real root?
+  \item Show that $\nrm{\vc u+\vc v}=\nrm{\vc u}+\nrm{\vc v}$ if and only if one vector is a non-negative multiple of the other.
+  \item Prove the reverse triangle inequality $\bigl|\nrm{\vc u}-\nrm{\vc v}\bigr|\le\nrm{\vc u-\vc v}$ (compare CH01-PROOF03).
+  \item Use (a) to prove that the average of $n$ numbers satisfies $\bigl(\frac1n\sum x_i\bigr)^2\le\frac1n\sum x_i^2$, with equality iff all $x_i$ are equal.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH03-PROOF04}{3}{Orthogonal decomposition and best approximation}
+Let $\vc v\ne\zv$.
+\begin{enumerate}
+  \item Prove that every $\vc u$ can be written \emph{uniquely} as $\vc u=\vc a+\vc b$ with $\vc a\parallel\vc v$ and $\vc b\perp\vc v$, and that $\vc a=\proj{\vc v}{\vc u}$.
+  \item Prove that for every real $t$,
+  \[ \nrm{\vc u-t\vc v}^2=\nrm{\vc u-\proj{\vc v}{\vc u}}^2+\bigl(t-t^\ast\bigr)^2\nrm{\vc v}^2,\qquad t^\ast=\frac{\vc u\cdot\vc v}{\nrm{\vc v}^2}. \]
+  Deduce that $\proj{\vc v}{\vc u}$ is the point of the line $\{t\vc v\}$ closest to $\vc u$.
+  \item Use (b) to give a second proof of the Cauchy--Schwarz inequality.
+  \item Interpret (b) as a ``least-squares'' statement: given measurements $u_i$ and a model $u_i\approx tv_i$, which $t$ minimises $\sum(u_i-tv_i)^2$?
+\end{enumerate}
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH03-PY01}{1}{Dot-product toolkit from scratch}
+\begin{pyspec}
+  \item[Mathematical objective] Implement ILA Def.~3.4, Eq.~(3.33), Def.~3.5 and Def.~3.2.
+  \item[Programming objective] Implement \code{dot}, \code{norm}, \code{normalize}, \code{angle}, \code{proj} and \code{perp} for vectors given as lists of floats.
+  \item[Input] Lists of equal length; \code{normalize} and \code{proj} raise \code{ValueError} for the zero vector.
+  \item[Expected output] For example, \code{angle([2,-1,2],[1,2,-2])} is $\approx2.0314$ rad ($116.39^\circ$).
+  \item[Constraints] No NumPy. In \code{angle}, clip the cosine to $[-1,1]$; explain why with an example such as \code{angle(v, v)} for a vector of large norm.
+  \item[Tests] Agreement with NumPy on random vectors (seed 4); \code{perp(u,v)} is orthogonal to \code{v}; \code{angle(v, 3.7*v)} is exactly \code{0.0}; Cauchy--Schwarz holds on 1000 random pairs.
+  \item[Extension] Implement \code{gram\_dot(u, v, G)} for a non-orthonormal basis with Gram matrix $G$ (CH03-EX06).
+\end{pyspec}
+\end{expython}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.42]
+  \foreach \i in {0,...,9} \foreach \j in {0,...,9} {
+    \pgfmathtruncatemacro{\s}{\i+\j}
+    \ifnum\s<9 \fill[laOrange!45] (\i,\j) rectangle ++(1,1); \fi
+    \ifnum\s=9 \fill[laOrange!20] (\i,\j) rectangle ++(1,1); \fi
+  }
+  \draw[laGrey!50] (0,0) grid (10,10);
+  \draw[very thick,laBlue] (0,0) -- (10,0) -- (0,10) -- cycle;
+  \foreach \i in {0,...,9} \foreach \j in {0,...,9} \fill (\i+0.5,\j+0.5) circle (1.2pt);
+  \node[below] at (5,0) {$e_1\ge0$}; \node[left] at (0,5) {$e_3\ge0$}; \node[above right] at (5,5) {$e_2\ge0$};
+\end{tikzpicture}
+\caption{Rasterising the triangle $(0,0),(10,0),(0,10)$: a pixel is covered if its centre (dot) satisfies all three edge functions $e_k(P)\ge0$. The lighter pixels have their centre exactly on the hypotenuse.}
+\label{fig:ch03-raster}
+\end{figure}
+
+\begin{expython}{CH03-PY02}{2}{A triangle rasteriser with edge functions}
+\begin{pyspec}
+  \item[Mathematical objective] Use edge functions $e(P)=\vc n\cdot(P-S)$ to test whether a point lies inside a triangle (ILA Ex.~3.9 and \cref{fig:ch03-raster}).
+  \item[Programming objective] Implement \code{edge\_function(A, B, P)}, which is positive when $P$ lies to the left of the directed edge $A\to B$, and \code{rasterize(A, B, C, width, height)}, which returns a \code{height}$\times$\code{width} list of booleans sampled at the pixel centres $(i+\tfrac12,j+\tfrac12)$.
+  \item[Input] Vertices as pairs; either orientation must work.
+  \item[Expected output] The triangle $(0,0),(10,0),(0,10)$ on a $10\times10$ grid covers $55$ pixels.
+  \item[Constraints] Use only dot products, i.e.\ the normal $(d_y,-d_x)$ of ILA \S3.6.1 or its negative. Handle clockwise triangles by checking the sign of the signed area.
+  \item[Tests] The count above; orientation independence; the two halves of a square share exactly the $10$ pixels whose centres lie on the diagonal.
+  \item[Extension] Implement a ``top-left rule'' so that pixels on a shared edge are counted exactly once.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH03-PY03}{3}{A minimal ray tracer}
+\begin{pyspec}
+  \item[Mathematical objective] Ray--sphere intersection (ILA Ex.~3.12), surface normals, and Lambertian shading $\max(0,\vc n\cdot\vc l)$.
+  \item[Programming objective] Implement \code{ray\_sphere(S, d, C, r)}, which returns the smallest $t>10^{-9}$ with $\nrm{S+t\vc d-C}=r$ or \code{None}, and \code{render(width, height, spheres, light)}, which returns a 2D list of intensities in $[0,1]$. The camera is at the origin looking along $-z$; pixel $(i,j)$ maps to the direction $(x,y,-1)$ with $x,y\in[-1,1]$.
+  \item[Input] \code{spheres} is a list of (centre, radius) pairs; \code{light} is a point.
+  \item[Expected output] An image of shaded discs; points facing away from the light are black. Optionally add shadow rays toward the light.
+  \item[Constraints] Use your \code{dot} from CH03-PY01 (or NumPy's for speed, once your own version passes its tests). Solve the quadratic with ILA's form $t=(-b\pm\sqrt{b^2-ac})/a$.
+  \item[Tests] A ray from the origin along $-z$ hits the sphere centred at $(0,0,-5)$ with radius $1$ at $t=4$; a ray along $+x$ misses it; a ray starting \emph{inside} returns the exit point; the centre pixel of a scene lit from the camera has intensity $1$.
+  \item[Extension] Add reflections with $\vc r=\vc i-2(\vc i\cdot\vc n)\vc n$ and one bounce. Compare with ILA's interactive figure~3.1.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH03-PY04}{2}{Cosine similarity of documents}
+\begin{pyspec}
+  \item[Mathematical objective] Use the angle between vectors in $\R^n$ (Def.~3.5) as a similarity measure that ignores length.
+  \item[Programming objective] Implement \code{term\_vector(text, vocabulary)}, which counts how often each vocabulary word occurs, \code{cosine\_similarity(u, v)} and \code{most\_similar(query, documents, vocabulary)}.
+  \item[Input] Short lowercase strings; a fixed vocabulary list.
+  \item[Expected output] A document repeated twice has cosine similarity $1$ with the original. Documents with no common words have similarity $0$.
+  \item[Constraints] Use your own \code{dot} and \code{norm}. Return \code{0.0} if either vector is zero.
+  \item[Tests] The supplied mini-corpus (in the test file) ranks the correct document first for three queries.
+  \item[Extension] Explain why Euclidean distance would rank a long document poorly even when its topic matches.
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{exapp}{CH03-APP01}{1}{Work on an inclined ramp}
+A crate of mass $\SI{20}{kg}$ moves $\SI{5}{m}$ along a ramp inclined at $30^\circ$. Use the coordinates (horizontal, vertical) and $g=\SI{9.81}{m/s^2}$. The work done by a constant force $\vc F$ along a displacement $\vc d$ is $W=\vc F\cdot\vc d$.
+\begin{enumerate}
+  \item The crate slides \emph{down} the ramp. Find the work done by gravity in two ways: as $\vc F\cdot\vc d$, and as $mgh$.
+  \item The crate is pushed \emph{up} the ramp by a horizontal force of $\SI{150}{N}$. Find the work done by this force.
+  \item Explain without computation why the normal force of the ramp does no work.
+  \item Decompose the horizontal push into components parallel and perpendicular to the ramp with a projection. Which component causes the motion?
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH03-APP02}{2}{Lambertian shading of a facet}
+A small horizontal patch at the origin has the upward unit normal $\vc n=(0,0,1)$. A point light is at $L=(4,0,3)$.
+\begin{enumerate}
+  \item Compute the unit vector $\vc l$ from the patch to the light and the Lambert factor $\max(0,\vc n\cdot\vc l)$.
+  \item The light moves along the line $L(s)=(4-s,0,3)$. For which $s$ is the patch brightest, and what is the factor there?
+  \item A triangle mesh has the vertices listed in the opposite order, so its computed normal is $-\vc n$. What does the renderer show, and how does the clamp $\max(0,\cdot)$ hide or reveal the bug?
+  \item Real point lights also fall off as $1/\text{distance}^2$. Write the full intensity as a function of $L$ and find the brightest light position on the line $z=3$ (in the plane $y=0$).
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH03-APP03}{2}{A robot approaching a wall}[\cumulative{Ch.~2}]
+In a floor plan, a straight wall lies on the line $3x+4y=60$ (metres). A small circular robot of radius $\SI{0.3}{m}$ has its centre at $P=(2,3)$ and moves with constant velocity $\vc v=(1,1)\,\si{m/s}$.
+\begin{enumerate}
+  \item Write the wall in the form $\vc n\cdot(X-S)=0$ with a unit normal $\hat{\vc n}$, and compute the signed distance from $P$ to the wall.
+  \item Compute the rate at which the distance changes, $\hat{\vc n}\cdot\vc v$, and the time until the \emph{centre} would reach the wall. Where does it hit?
+  \item When does the robot's \emph{body} first touch the wall? When must it stop if it keeps a safety margin of $\SI{0.5}{m}$ between its centre and the wall?
+  \item A second robot moves with $\vc v=(4,-3)$. Explain without computing why it never approaches the wall.
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{exchallenge}{CH03-CHAL01}{3}{Shadows and mirrors with dot products}
+\begin{enumerate}
+  \item \textbf{Planar shadows.} A point light at $L$ illuminates a vertex $V$ above the plane $\vc n\cdot(P-S)=0$. Following ILA Ex.~3.11, derive the shadow point $V'=L+t(V-L)$ with $t=\dfrac{\vc n\cdot(S-L)}{\vc n\cdot(V-L)}$. Compute $V'$ for $L=(0,10,0)$, $V=(2,5,1)$ and the ground plane $y=0$.
+  \item \textbf{Anti-shadows.} For which positions of $V$ relative to $L$ and the plane is $t<0$, $0<t<1$ or $t>1$? Which case gives a physically meaningful shadow? Explain ILA's remark about ``anti-shadows''.
+  \item \textbf{Mirror images.} Show that the reflection of a point $P$ in the plane is $P'=P-2\dfrac{\vc n\cdot(P-S)}{\nrm{\vc n}^2}\vc n$. Prove that the midpoint of $PP'$ lies in the plane and that $\pvec{PP'}\parallel\vc n$. Reflect $P=(1,2,3)$ in the plane $x+y+z=3$.
+  \item \textbf{Mirror law, revisited.} A light ray from $L$ reflects off the mirror plane at $X$ and reaches the eye at $E$. Show that $X$ lies on the segment from $L'$ (the mirror image of $L$) to $E$, and that the reflected direction satisfies the law of CH03-PROOF02. Explain why this gives a way to render mirrors by ``looking through'' the plane.
+  \item \textbf{Implementation.} Implement \code{shadow\_point(L, V, S, n)} and \code{reflect\_point(P, S, n)}, and add a ground-plane shadow and a mirror to your ray tracer from CH03-PY03. Produce an image.
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item The normal of a plane through three points was obtained here by solving orthogonality equations (CH03-EX04). Chapter~4 produces it directly as a cross product, and the triangle-area formula of ILA Ex.~3.7 becomes $\tfrac12\nrm{\vc u\times\vc v}$.
+  \item Eliminating parameters to go from explicit to implicit form is a special case of Gaussian elimination (Chapter~5).
+  \item In Chapter~6, $\vc u\cdot\vc v=\vc u\T\vc v$ and the Gram numbers $g_{ij}$ of CH03-EX06 form a matrix. Matrices whose columns are orthonormal (orthogonal matrices) preserve dot products.
+  \item The projection $\vc u\mapsto\proj{\vc v}{\vc u}$ is a \emph{linear mapping} (Chapter~9). Its matrix has rank~1 (Chapter~8), and its eigenvalues are $0$ and $1$ (Chapter~10).
+  \item The best-approximation property of CH03-PROOF04 is the seed of least squares, which underlies data fitting, regression and much of machine learning.
+\end{itemize}
+\end{lookingahead}

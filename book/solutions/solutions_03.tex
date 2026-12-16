@@ -1,2 +1,290 @@
 \chapter{Solutions: The Dot Product}
-\emph{In preparation.}
+
+\begin{solution}{CH03-EX01}
+\begin{enumerate}
+\item $\nrm{\vc u}=\sqrt{4+1+4}=3$, $\nrm{\vc v}=\sqrt{1+4+4}=3$ and $\vc u\cdot\vc v=2-2-4=-4$.
+So $\cos\angl uv=-\tfrac49$ and $\angl uv\approx116.39^\circ$.
+The angle is obtuse; the sign of $\vc u\cdot\vc v$ alone tells you this (ILA Eq.~3.2).
+\item $\vc w\cdot\vc z=1-1+0+1=1$, $\nrm{\vc w}=\sqrt3$ and $\nrm{\vc z}=2$, so $\cos=\tfrac{1}{2\sqrt3}\approx0.2887$ and the angle is $\approx73.22^\circ$.
+\item $(1,2,3)\cdot(3,0,-1)=3+0-3=0$. Another example is $(2,-1,0)$: its dot product with $(1,2,3)$ is $2-2+0=0$, and it is not parallel to $(3,0,-1)$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-EX02}
+\begin{enumerate}
+\item By Def.~3.1, $\vc u\cdot\vc v=3\cdot4\cdot\cos\tfrac{2\pi}{3}=-6$.
+\item By rules (iv), (iii) and (i), $\nrm{\vc u+\vc v}^2=\nrm{\vc u}^2+2\vc u\cdot\vc v+\nrm{\vc v}^2=9-12+16=13$, so $\nrm{\vc u+\vc v}=\sqrt{13}$.
+\item By (iv), (iii), (ii) and (i), $\nrm{2\vc u-3\vc v}^2=4\nrm{\vc u}^2-12\,\vc u\cdot\vc v+9\nrm{\vc v}^2=36+72+144=252$, so the length is $\sqrt{252}=6\sqrt7\approx15.87$.
+\item $(\vc u+t\vc v)\cdot\vc v=\vc u\cdot\vc v+t\nrm{\vc v}^2=-6+16t=0$ gives $t=\tfrac38$.
+Then $t\vc v=\proj{\vc v}{(-\vc u)}$; compare CH03-PROOF04.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-EX03}
+\begin{enumerate}
+\item $\vc u/\nrm{\vc u}=\tfrac1{\sqrt{14}}(2,3,1)$ and $\vc v/\nrm{\vc v}=\tfrac1{\sqrt3}(1,1,1)$.
+\item $\vc u\cdot\vc v=6$ and $\nrm{\vc v}^2=3$, so $\vc p=2(1,1,1)=(2,2,2)$ and $\vc q=(0,1,-1)$. Check: $\vc q\cdot\vc v=0+1-1=0$.
+\item $\proj{\vc u}{\vc v}=\tfrac{6}{14}(2,3,1)=\tfrac37(2,3,1)$. This is not $\vc p$: it is parallel to $\vc u$, not to $\vc v$.
+\item The sketch is a right triangle with hypotenuse $\vc u$, the leg $\vc p$ along $\vc v$, and the leg $\vc q$ perpendicular to $\vc v$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-EX04}
+\begin{enumerate}
+\item $(x,y)\cdot(1,2)=0$ means $x=-2y$, so the orthogonal vectors are the multiples of $(2,-1)$. The unit vectors are $\pm\tfrac1{\sqrt5}(2,-1)$.
+\item $x+y=0$ and $y+z=0$ give $\vc x=t(1,-1,1)$, a line through the origin. The unit vectors are $\pm\tfrac1{\sqrt3}(1,-1,1)$.
+\item A plane through the origin with normal $\vc a$.
+\end{enumerate}
+\begin{remarkbox}
+Part (b) is a small linear system; Chapter~5 solves such systems systematically.
+Chapter~4 obtains the answer in one step as $\vc a\times\vc b=(1,-1,1)$.
+\end{remarkbox}
+\end{solution}
+
+\begin{solution}{CH03-EX05}
+\begin{enumerate}
+\item The direction is $\vc d=(3,-1)$, so a normal is $\vc n=(d_y,-d_x)=(-1,-3)$.
+The implicit form is $(-1,-3)\cdot(P-(1,2))=0$, i.e.\ $-x-3y+7=0$, or equivalently $x+3y-7=0$.
+\item With $\vc n=(1,3)$: $e(P)=\vc n\cdot(P-S)=(1,3)\cdot(3,3)=12$. The distance is $12/\nrm{\vc n}=12/\sqrt{10}\approx3.79$.
+$P$ lies in the positive half-space of $\vc n=(1,3)$ (the negative half-space if you chose $\vc n=(-1,-3)$).
+\item The plane is $2(x-1)-(y-0)+2(z-2)=0$, i.e.\ $2x-y+2z=6$.
+$e(P)=\vc n\cdot(P-S)=(2,-1,2)\cdot(2,1,3)=9$, and $\nrm{\vc n}=3$, so the signed distance is $3$.
+$Q=P-\dfrac{9}{9}\vc n=(1,2,3)$. Check: $2-2+6=6$.
+\item $x=4$ is $1\cdot x+0\cdot y-4=0$, so $b=0$ and we cannot divide by $b$ to solve for $y$. A vertical line would need an infinite slope $k$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-EX06}
+\begin{enumerate}
+\item $\vc e_1\cdot\vc e_1=1$, $\vc e_2\cdot\vc e_2=4$ and $\vc e_1\cdot\vc e_2=1\cdot2\cdot\tfrac12=1$.
+\item $\vc u\cdot\vc v=(\vc e_1+\vc e_2)\cdot(2\vc e_1-\vc e_2)=2\,\vc e_1\cdot\vc e_1-\vc e_1\cdot\vc e_2+2\,\vc e_2\cdot\vc e_1-\vc e_2\cdot\vc e_2=2-1+2-4=-1$.
+The naive value is $1\cdot2+1\cdot(-1)=1$; it even has the wrong sign.
+\item $\nrm{\vc u}^2=1+2\cdot1+4=7$, so $\nrm{\vc u}=\sqrt7$, not $\sqrt2$.
+\item Expanding $\bigl(\sum_iu_i\vc e_i\bigr)\cdot\bigl(\sum_jv_j\vc e_j\bigr)$ with rules (ii) and (iii) gives $\sum_{i,j}u_iv_j\,(\vc e_i\cdot\vc e_j)$.
+The simple formula holds for all $\vc u,\vc v$ iff $g_{ij}=1$ for $i=j$ and $0$ otherwise, i.e.\ iff the basis is orthonormal (ILA Def.~3.3).
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-CON01}
+\begin{enumerate}
+\item The dot products are $\cos30^\circ=\tfrac{\sqrt3}{2}$, $\cos90^\circ=0$ and $\cos150^\circ=-\tfrac{\sqrt3}{2}$, so $\vc u\cdot\vc v_1>\vc u\cdot\vc v_2>\vc u\cdot\vc v_3$.
+\item The angle between the normal and the direction to the light exceeds $90^\circ$: the surface faces away from the light and receives no direct light. A renderer clamps the value to $0$.
+\item For $\zv$ the angle $\angl{u}{0}$ is undefined, so the formula with $\cos$ cannot be used.
+The value $0$ is forced if rule (ii) is to hold: $\vc u\cdot\zv=\vc u\cdot(0\,\zv)=0\,(\vc u\cdot\zv)=0$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-CON02}
+\begin{enumerate}
+\item $\proj{\vc v}{\vc u}$ lies on the line of $\vc v$, and $\proj{\vc u}{\vc v}$ on the line of $\vc u$.
+They can be equal only if both are $\zv$ (i.e.\ $\vc u\perp\vc v$) or if $\vc u\parallel\vc v$.
+In the parallel case $\vc u=k\vc v$ gives $\proj{\vc v}{\vc u}=\vc u$ and $\proj{\vc u}{\vc v}=\vc v$, which are equal iff $k=1$.
+So they are equal iff $\vc u\perp\vc v$ or $\vc u=\vc v$.
+\item $\proj{2\vc v}{\vc u}=\dfrac{\vc u\cdot2\vc v}{4\nrm{\vc v}^2}\,2\vc v=\proj{\vc v}{\vc u}$. The projection depends only on the \emph{line} spanned by $\vc v$, not on its length or orientation.
+\item $\proj{\vc v}{\vc u}$ already lies on the line of $\vc v$, so projecting it again changes nothing. Algebraically, $\proj{\vc v}{(k\vc v)}=\frac{k\vc v\cdot\vc v}{\nrm{\vc v}^2}\vc v=k\vc v$. (Projection is \emph{idempotent}.)
+\item It is $\nrm{\vc u}\cos\angl uv$, the signed length of the shadow of $\vc u$ on the line of $\vc v$. It is positive if the shadow points in the direction of $\vc v$ and negative if it points against it.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-CON03}
+\begin{enumerate}
+\item $\vc u=(1,0)$, $\vc v=(1,0)$, $\vc w=(1,5)$: both dot products equal $1$.
+\item $\vc u\cdot(\vc v-\vc w)=0$, i.e.\ $\vc w=\vc v+\vc z$ with $\vc z\perp\vc u$.
+The possible $\vc w$ fill the line (in 2D) or plane (in 3D) through the tip of $\vc v$ perpendicular to $\vc u$.
+\item Take $\vc u=\vc v-\vc w$: then $\nrm{\vc v-\vc w}^2=0$, so $\vc v=\vc w$.
+\item $\vc u\cdot\vc v$ is a single number, so it records only one component of $\vc v$; the rest of the information is lost. An ``inverse'' would have to recover a whole vector from one number, which is impossible.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-CON04}
+\begin{enumerate}
+\item The Cauchy--Schwarz inequality (Thm~3.2). Without it the quotient could exceed $1$ in absolute value, and $\arccos$ would be undefined.
+\item In an orthonormal basis of $\R^2$ or $\R^3$, Def.~3.4 gives the same number as Def.~3.1 (ILA \S3.3). Solving Def.~3.1 for the angle gives exactly Def.~3.5.
+\item $\cos=\dfrac{1}{1\cdot\sqrt n}=\dfrac1{\sqrt n}$, so the angle tends to $90^\circ$ as $n\to\infty$. In high dimensions a fixed axis is nearly orthogonal to the ``diagonal'', and, more generally, two random directions are almost always nearly orthogonal.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-PROOF01}
+By (iv), (iii) and (i), $\nrm{\vc u+\vc v}^2=\nrm{\vc u}^2+2\,\vc u\cdot\vc v+\nrm{\vc v}^2$.
+This equals $\nrm{\vc u}^2+\nrm{\vc v}^2$ iff $\vc u\cdot\vc v=0$, iff $\vc u\perp\vc v$ (with the convention that $\zv$ is orthogonal to everything).
+For a triangle with legs $\vc u,\vc v$ and hypotenuse $\vc u+\vc v$ this is Pythagoras.
+Conversely, if the side lengths satisfy $c^2=a^2+b^2$, the angle between the legs is a right angle.
+\end{solution}
+
+\begin{solution}{CH03-PROOF02}
+Write $k=\dfrac{\vc i\cdot\vc n}{\nrm{\vc n}^2}$, so $\vc r=\vc i-2k\vc n$.
+\begin{enumerate}
+\item $\vc r\cdot\vc r=\vc i\cdot\vc i-4k\,\vc i\cdot\vc n+4k^2\nrm{\vc n}^2=\vc i\cdot\vc i-4k^2\nrm{\vc n}^2+4k^2\nrm{\vc n}^2=\nrm{\vc i}^2$.
+\item $\vc r\cdot\vc n=\vc i\cdot\vc n-2k\nrm{\vc n}^2=-\vc i\cdot\vc n=(-\vc i)\cdot\vc n$.
+Since $\nrm{\vc r}=\nrm{-\vc i}$ by (a), the two cosines are equal:
+$\cos\angg{\vc r}{\vc n}=\frac{\vc r\cdot\vc n}{\nrm{\vc r}\nrm{\vc n}}=\frac{(-\vc i)\cdot\vc n}{\nrm{-\vc i}\nrm{\vc n}}=\cos\angg{-\vc i}{\vc n}$.
+Both angles lie in $[0,\pi]$, where $\cos$ is injective (CH01-CON01), so the angles are equal.
+\item The reflection of $\vc r$ is $\vc r-2\frac{\vc r\cdot\vc n}{\nrm{\vc n}^2}\vc n=\vc r+2k\vc n=\vc i$, using (b). Geometrically, reflecting twice in the same mirror is the identity.
+\item $\vc r-\vc i=-2k\vc n\parallel\vc n$, and $(\vc r+\vc i)\cdot\vc n=2\,\vc i\cdot\vc n-2k\nrm{\vc n}^2=0$.
+So the reflection keeps the component of $\vc i$ along the mirror and reverses the component along $\vc n$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-PROOF03}
+\begin{enumerate}
+\item If $\vc u=\zv$, both sides are $0$, and $\zv$ is parallel to every vector. Otherwise, equality means that the discriminant of $p(z)=\nrm{z\vc u+\vc v}^2=\sum(u_iz+v_i)^2$ is zero.
+Then $p$ has a real (double) root $z_0$, so $\nrm{z_0\vc u+\vc v}=0$, i.e.\ $\vc v=-z_0\vc u$: the vectors are parallel.
+Conversely, if $\vc v=k\vc u$, then $\abs{\vc u\cdot\vc v}=\abs k\nrm{\vc u}^2=\nrm{\vc u}\nrm{\vc v}$.
+\item Squaring, $\nrm{\vc u+\vc v}=\nrm{\vc u}+\nrm{\vc v}$ iff $\vc u\cdot\vc v=\nrm{\vc u}\nrm{\vc v}$.
+By (a) this forces $\vc v=k\vc u$ (or $\vc u=\zv$), and then $k\nrm{\vc u}^2=\abs k\nrm{\vc u}^2$, so $k\ge0$.
+\item $\nrm{\vc u}=\nrm{(\vc u-\vc v)+\vc v}\le\nrm{\vc u-\vc v}+\nrm{\vc v}$. Swapping the roles of $\vc u$ and $\vc v$ and combining gives the claim, exactly as in CH01-PROOF03.
+\item Apply Cauchy--Schwarz to $\vc x=(x_1,\dots,x_n)$ and $\vc 1=(1,\dots,1)$: $(\sum x_i)^2\le n\sum x_i^2$. Divide by $n^2$.
+Equality holds iff $\vc x\parallel\vc 1$, i.e.\ iff all $x_i$ are equal.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-PROOF04}
+\begin{enumerate}
+\item \emph{Existence:} take $\vc a=\proj{\vc v}{\vc u}=t^\ast\vc v$ and $\vc b=\vc u-\vc a$. Then $\vc b\cdot\vc v=\vc u\cdot\vc v-t^\ast\nrm{\vc v}^2=0$.
+\emph{Uniqueness:} if $\vc a+\vc b=\vc a'+\vc b'$ are two such decompositions, then $\vc a-\vc a'=\vc b'-\vc b$ is both parallel and orthogonal to $\vc v$, hence orthogonal to itself, hence $\zv$.
+\item Write $\vc u-t\vc v=\vc b+(t^\ast-t)\vc v$ with $\vc b\perp\vc v$, and apply CH03-PROOF01:
+$\nrm{\vc u-t\vc v}^2=\nrm{\vc b}^2+(t-t^\ast)^2\nrm{\vc v}^2$.
+This is smallest exactly when $t=t^\ast$.
+\item Since $\nrm{\vc b}^2\ge0$, taking $t=0$ gives $\nrm{\vc u}^2\ge(t^\ast)^2\nrm{\vc v}^2=\frac{(\vc u\cdot\vc v)^2}{\nrm{\vc v}^2}$, which is Cauchy--Schwarz.
+\item $\sum(u_i-tv_i)^2=\nrm{\vc u-t\vc v}^2$ is minimised by $t^\ast=\frac{\sum u_iv_i}{\sum v_i^2}$.
+This is the least-squares fit of a line through the origin to the data points $(v_i,u_i)$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-PY01}
+\textbf{Mathematics.} These are direct transcriptions of the definitions.
+The clip in \code{angle} matters because $\frac{\vc v\cdot\vc v}{\nrm{\vc v}\nrm{\vc v}}$ can round to $1.0000000000000002$, and \code{math.acos} then raises \code{ValueError}.
+\begin{lstlisting}
+def dot(u, v):
+    if len(u) != len(v): raise ValueError("dimension mismatch")
+    return sum(a*b for a, b in zip(u, v))
+def norm(v):       return math.sqrt(dot(v, v))
+def angle(u, v):
+    c = dot(u, v) / (norm(u) * norm(v))
+    return math.acos(max(-1.0, min(1.0, c)))
+def proj(u, v):
+    vv = dot(v, v)
+    if vv == 0: raise ValueError("cannot project onto the zero vector")
+    k = dot(u, v) / vv
+    return [k*x for x in v]
+def perp(u, v):    return [a - b for a, b in zip(u, proj(u, v))]
+\end{lstlisting}
+\textbf{Expected output.} \code{angle([2,-1,2],[1,2,-2])} $\approx2.0314$ rad. \code{perp([2,3,1],[1,1,1])} $=[0,1,-1]$.
+\end{solution}
+
+\begin{solution}{CH03-PY02}
+\textbf{Mathematics.} For the directed edge $A\to B$ with direction $\vc d=B-A$, the vector $\vc m=(-d_y,d_x)$ points to the \emph{left} of $\vc d$.
+So $e(P)=\vc m\cdot(P-A)=d_x(P_y-A_y)-d_y(P_x-A_x)$ is positive on the left.
+For a counter-clockwise triangle, the interior is to the left of all three edges.
+For a clockwise triangle, flip all signs. The orientation is the sign of $e_{AB}(C)$, which is twice the signed area.
+\begin{lstlisting}
+def edge_function(A, B, P):
+    return (B[0]-A[0])*(P[1]-A[1]) - (B[1]-A[1])*(P[0]-A[0])
+
+def rasterize(A, B, C, width, height):
+    s = 1.0 if edge_function(A, B, C) >= 0 else -1.0
+    img = [[False]*width for _ in range(height)]
+    for j in range(height):
+        for i in range(width):
+            P = (i + 0.5, j + 0.5)
+            img[j][i] = (s*edge_function(A, B, P) >= 0 and s*edge_function(B, C, P) >= 0
+                         and s*edge_function(C, A, P) >= 0)
+    return img
+\end{lstlisting}
+\textbf{Expected output.} The triangle $(0,0),(10,0),(0,10)$ covers the pixels with $i+j\le9$; there are $\sum_{k=1}^{10}k=55$ of them.
+For the two halves of a square split by the diagonal $y=x$, the $10$ pixels with $i=j$ have their centres on the shared edge and are counted by both triangles.
+That is why GPUs use a top-left tie-breaking rule.
+\end{solution}
+
+\begin{solution}{CH03-PY03}
+\textbf{Mathematics.} Substituting $R(t)=S+t\vc d$ into $\nrm{P-C}^2=r^2$ gives ILA's $at^2+2bt+c=0$ with $a=\vc d\cdot\vc d$, $b=\vc d\cdot(S-C)$ and $c=\nrm{S-C}^2-r^2$.
+The roots are $t=(-b\pm\sqrt{b^2-ac})/a$. Take the smaller positive root: if the ray starts inside the sphere ($c<0$), the smaller root is negative and the larger one is the exit point.
+The normal at the hit point $X$ is $(X-C)/r$, and the Lambert factor is $\max(0,\vc n\cdot\vc l)$ with $\vc l$ the unit vector from $X$ to the light.
+\begin{lstlisting}
+def ray_sphere(S, d, C, r, eps=1e-9):
+    SC = [s - c for s, c in zip(S, C)]
+    a, b, c = dot(d, d), dot(d, SC), dot(SC, SC) - r*r
+    disc = b*b - a*c
+    if disc < 0: return None
+    sq = math.sqrt(disc)
+    for t in ((-b - sq) / a, (-b + sq) / a):
+        if t > eps: return t
+    return None
+\end{lstlisting}
+\textbf{Expected output.} \code{ray\_sphere((0,0,0),(0,0,-1),(0,0,-5),1)} returns \code{4.0}; starting at $(0,0,-5)$ it returns \code{1.0} (the exit point).
+The rendered image shows discs that are brightest where the normal points to the light and black on the far side.
+With shadow rays, regions occluded by another sphere become black.
+\end{solution}
+
+\begin{solution}{CH03-PY04}
+\textbf{Mathematics.} $\cos\angl uv$ is unchanged when $\vc u$ or $\vc v$ is scaled by a positive factor, so repeating a document does not change its similarity to others.
+Term counts are non-negative, so the similarity lies in $[0,1]$, and it is $0$ exactly when the documents share no vocabulary word.
+\begin{lstlisting}
+def term_vector(text, vocabulary):
+    words = text.split()
+    return [float(words.count(w)) for w in vocabulary]
+def cosine_similarity(u, v):
+    nu, nv = norm(u), norm(v)
+    return 0.0 if nu == 0 or nv == 0 else dot(u, v) / (nu * nv)
+\end{lstlisting}
+\textbf{Why not Euclidean distance?} A long document has a long vector, so it is far from a short query even when it points in the same direction.
+The cosine compares directions (topics), not lengths (document size).
+\end{solution}
+
+\begin{solution}{CH03-APP01}
+\begin{enumerate}
+\item $\vc F=(0,-196.2)\,\si{N}$ and $\vc d=5(\cos30^\circ,-\sin30^\circ)=(4.330,-2.5)\,\si{m}$, so $W=\vc F\cdot\vc d=196.2\times2.5=\SI{490.5}{J}$.
+Also $mgh=20\cdot9.81\cdot2.5=\SI{490.5}{J}$.
+\item $\vc F=(150,0)$ and $\vc d=(4.330,2.5)$, so $W=150\times4.330\approx\SI{649.5}{J}$.
+\item The normal force is perpendicular to the ramp, hence to the displacement, so the dot product is $0$.
+\item With the unit vector $\hat{\vc d}=(\cos30^\circ,\sin30^\circ)$ along the ramp, the parallel component is $(\vc F\cdot\hat{\vc d})\hat{\vc d}=129.9\,\hat{\vc d}\,\si{N}$.
+The perpendicular component is $\vc F$ minus this; it presses the crate into the ramp.
+Only the parallel component does work and causes the motion.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-APP02}
+\begin{enumerate}
+\item $\vc l=(4,0,3)/5$, so $\vc n\cdot\vc l=0.6$.
+\item The factor is $3/\sqrt{(4-s)^2+9}$, which is largest, equal to $1$, at $s=4$, when the light is directly overhead.
+\item With $-\vc n$ the dot product is $-0.6$, which is clamped to $0$: the lit face renders black.
+The clamp hides the sign error in the sense that nothing crashes or flickers, but it shows up as dark patches. Debug by checking the winding order (Chapter~4).
+\item $I(x)=\dfrac{\vc n\cdot\vc l}{\nrm{L}^2}=\dfrac{3/\sqrt{x^2+9}}{x^2+9}=\dfrac{3}{(x^2+9)^{3/2}}$ for $L=(x,0,3)$. It is largest at $x=0$, with $I=\tfrac19$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-APP03}
+\begin{enumerate}
+\item $\vc n=(3,4)$ with $S=(20,0)$ on the wall; $\hat{\vc n}=(0.6,0.8)$. The signed distance is $\hat{\vc n}\cdot(P-S)=\frac{3\cdot2+4\cdot3-60}{5}=-8.4\,\si{m}$, so the robot is on the negative side.
+\item $\hat{\vc n}\cdot\vc v=1.4\,\si{m/s}$: the signed distance increases towards $0$ at this rate.
+The centre reaches the wall after $8.4/1.4=\SI{6}{s}$, at $P+6\vc v=(8,9)$; check $24+36=60$.
+\item The body touches the wall when the distance is $0.3$: after $(8.4-0.3)/1.4\approx\SI{5.79}{s}$. With a $0.5$ margin, the robot must stop at $(8.4-0.5)/1.4\approx\SI{5.64}{s}$.
+\item $(4,-3)\cdot(3,4)=0$: the robot moves parallel to the wall, so its distance never changes.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH03-CHAL01}
+\begin{enumerate}
+\item Substituting $L+t(V-L)$ into the plane equation gives $\vc n\cdot(L-S)+t\,\vc n\cdot(V-L)=0$, which yields the formula.
+Here $\vc n=(0,1,0)$, $S=O$ and $V-L=(2,-5,1)$, so $t=\frac{-10}{-5}=2$ and $V'=(0,10,0)+2(2,-5,1)=(4,0,2)$.
+\item $t>1$: $V$ lies strictly between the light and the plane, which is a real shadow.
+$0<t<1$: the plane lies between $L$ and $V$, so $V$ is behind (under) the ground and casts no shadow on it.
+$t<0$: the ray from $L$ through $V$ moves away from the plane, and only its backward extension meets the plane. This is the ``anti-shadow'' ILA warns about.
+($t$ undefined: the ray is parallel to the plane.)
+\item The midpoint is $P-\frac{\vc n\cdot(P-S)}{\nrm{\vc n}^2}\vc n=P-\proj{\vc n}{(P-S)}$, which is the projection $Q$ of ILA Ex.~3.10 and lies in the plane. Also $\pvec{PP'}=-2\proj{\vc n}{(P-S)}\parallel\vc n$.
+For $P=(1,2,3)$, $\vc n=(1,1,1)$, $S=(1,1,1)$: $\vc n\cdot(P-S)=3$, so $P'=(1,2,3)-2(1,1,1)=(-1,0,1)$. Check: the midpoint $(0,1,2)$ satisfies $x+y+z=3$.
+\item Every point $X$ of the mirror is equidistant from $L$ and $L'$, so $\abs{LX}+\abs{XE}=\abs{L'X}+\abs{XE}\ge\abs{L'E}$, with equality iff $X$ lies on the segment $L'E$. This is Fermat's principle: light takes the shortest path.
+The incident and reflected directions are mirror images in the plane, which is exactly the formula of CH03-PROOF02.
+Renderers therefore draw a planar mirror by rendering the reflected scene, i.e.\ by ``looking through'' the mirror.
+\item The reference functions are
+\begin{lstlisting}
+def shadow_point(L, V, S, n):
+    d = sub(V, L)
+    t = dot(n, sub(S, L)) / dot(n, d)
+    return add(L, scale(t, d))
+def reflect_point(P, S, n):
+    k = 2 * dot(n, sub(P, S)) / dot(n, n)
+    return sub(P, scale(k, n))
+\end{lstlisting}
+\end{enumerate}
+\end{solution}
