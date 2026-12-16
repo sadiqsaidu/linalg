@@ -1,0 +1,49 @@
+\chapter{How to Use This Workbook}
+
+\section*{Organisation of a chapter}
+Each chapter mirrors one chapter of \emph{Immersive Linear Algebra} and contains:
+\begin{description}[font=\sffamily\bfseries]
+  \item[Chapter overview] The textbook sections covered, learning objectives and prerequisites.
+  \item[A. Mathematical Foundations] (\texttt{EX}) Definitions, calculations and standard techniques.
+  \item[B. Conceptual Understanding] (\texttt{CON}) Explaining, predicting, interpreting and spotting misconceptions.
+  \item[C. Reasoning and Proofs] (\texttt{PROOF}) From guided derivations to independent proofs.
+  \item[D. Python] (\texttt{PY}) Each exercise states its mathematical objective, programming objective, inputs, expected behaviour, constraints, tests and extensions. Starter code is provided.
+  \item[E. Applications] (\texttt{APP}) Robotics, mechanics, graphics, vision, control, signal processing and machine learning, with the mathematics doing real work.
+  \item[F. Integrated Challenge] (\texttt{CHAL}) A longer, multi-stage problem.
+  \item[Looking ahead] How the chapter connects to what comes next.
+\end{description}
+
+\section*{Exercise identifiers and levels}
+Every exercise has a permanent identifier such as \texttt{CH03-PROOF02}.
+The solutions manual, the Python files and any issue reports use the same identifier.
+Each exercise also has a level:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Level & Badge & Meaning\\\midrule
+1 & $\bullet\circ\circ$ & Foundational: direct calculations and basic understanding\\
+2 & $\bullet\bullet\circ$ & Intermediate: multi-step reasoning, interpretation, moderate code\\
+3 & $\bullet\bullet\bullet$ & Advanced: proofs, unfamiliar problems, substantial projects\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tags \enrichment{} and \cumulative{Ch.~$n$} are explained in the preface.
+
+\section*{Suggested ways to work}
+\begin{itemize}
+  \item \textbf{First pass:} read the corresponding textbook chapter and play with its interactive figures. Then do all Level~1 exercises and the conceptual questions.
+  \item \textbf{Second pass:} attempt the Level~2 exercises, at least two proofs, and one Python exercise.
+  \item \textbf{Mastery:} do the Level~3 exercises and the integrated challenge.
+\end{itemize}
+Write proofs out in full sentences.
+Before looking anything up, sketch a picture: almost every exercise in this book has a geometric meaning.
+
+\section*{The companion code}
+The directory \texttt{python/chapter\_nn/} contains, for every chapter, a starter module \texttt{chNN\_exercises.py} with function signatures, docstrings and \texttt{TODO} markers; a test file \texttt{test\_chNN.py}; and an exploration notebook.
+Running \texttt{pytest python/chapter\_03} tests \emph{your} implementation.
+Reference implementations are kept separately in \texttt{solutions/python/} and are discussed in the solutions manual.
+
+\section*{Using the solutions manual}
+Solutions are in a separate document so that they are not visible next to the questions.
+Use them to check your work \emph{after} a serious attempt.
+Many solutions include a ``Common mistakes'' box and, where it helps, an ``Alternative approach''.

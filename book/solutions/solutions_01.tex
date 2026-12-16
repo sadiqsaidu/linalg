@@ -1,0 +1,300 @@
+\chapter{Solutions: Notation and Trigonometry}
+
+% ---------------------------------------------------------------------
+\begin{solution}{CH01-EX01}
+\begin{enumerate}
+\item $3\in\{1,2,4\}$ reads ``3 is an element of the set containing 1, 2 and 4''. It is \textbf{false}.
+$-1\in[-1,2)$ is \textbf{true}, because the square bracket includes the endpoint $-1$.
+$2\in[-1,2)$ is \textbf{false}, because the round bracket excludes $2$.
+$\pi\in\R$ is \textbf{true}: $\pi$ is irrational, but it is a real number.
+\item $\{x : -3<x\le5\}=(-3,5]$, and $\{x : \abs{x}<2\}=(-2,2)$.
+\item $\sum_{i=1}^4 i^2=1+4+9+16=30$ and $\sum_{k=1}^3(2k-1)=1+3+5=9$. Also $1+4+\dots+100=\sum_{i=1}^{10}i^2$.
+\end{enumerate}
+\begin{pitfall}
+Interval brackets are about \emph{endpoints only}. $[-1,2)$ contains every real number between $-1$ and $2$, not only the integers $-1,0,1$.
+\end{pitfall}
+\end{solution}
+
+\begin{solution}{CH01-EX02}
+\begin{enumerate}
+\item The points at distance at most $2$ from $3$ form $[1,5]$.
+\item The equation says that $2x+1$ and $x-4$ have the same absolute value, so they are equal or opposite.
+$2x+1=x-4$ gives $x=-5$, and $2x+1=-(x-4)$ gives $x=1$.
+Check: $\abs{-9}=\abs{-9}$ and $\abs{3}=\abs{-3}$. The solutions are $x\in\{-5,1\}$.
+\item $\abs{x+1}=\abs{x-(-1)}$ is the distance to $-1$, and $\abs{x-2}$ is the distance to $2$.
+The inequality asks for the points \emph{closer to $2$ than to $-1$}.
+The midpoint of $-1$ and $2$ is $\tfrac12$, so the solution set is $(\tfrac12,\infty)$.
+\end{enumerate}
+\begin{altmethod}
+Both sides of (c) are non-negative, so squaring is allowed: $x^2+2x+1>x^2-4x+4\iff 6x>3\iff x>\tfrac12$.
+The distance argument explains \emph{why} the answer is a half-line starting at the midpoint.
+\end{altmethod}
+\end{solution}
+
+\begin{solution}{CH01-EX03}
+\begin{enumerate}
+\item $c=\sqrt{25+144}=13$, so $\cos\theta=\tfrac{5}{13}$, $\sin\theta=\tfrac{12}{13}$ and $\tan\theta=\tfrac{12}{5}$.
+\item A right triangle only has angles in $(0,\pi/2)$, so it cannot contain $\theta$ directly.
+Use the unity $\cos^2\theta=1-\sin^2\theta=\tfrac{16}{25}$ together with the sign information: on $(\tfrac{\pi}{2},\pi)$ the cosine is negative.
+Hence $\cos\theta=-\tfrac45$ and $\tan\theta=\sin\theta/\cos\theta=-\tfrac34$.
+The unit-circle picture replaces the right triangle: $(\cos\theta,\sin\theta)$ is a point of the unit circle in the second quadrant.
+\item Halving an equilateral triangle of side $2$ gives a right triangle with sides $1,\sqrt3,2$, so $\sin\tfrac{\pi}{3}=\tfrac{\sqrt3}{2}$ and $\tan\tfrac{\pi}{6}=\tfrac{1}{\sqrt3}=\tfrac{\sqrt3}{3}$.
+The isosceles right triangle with legs $1$ has hypotenuse $\sqrt2$, so $\cos\tfrac{\pi}{4}=\tfrac{1}{\sqrt2}=\tfrac{\sqrt2}{2}$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH01-EX04}
+\begin{enumerate}
+\item In $[0,2\pi)$ the sine equals $\tfrac12$ at $\tfrac{\pi}{6}$ and $\pi-\tfrac{\pi}{6}=\tfrac{5\pi}{6}$.
+By $2\pi$-periodicity, all solutions are $\theta=\tfrac{\pi}{6}+2k\pi$ or $\theta=\tfrac{5\pi}{6}+2k\pi$, with $k\in\Z$.
+\item $\cos\theta=-\tfrac{\sqrt3}{2}$ at $\theta=\pm\tfrac{5\pi}{6}$ in $(-\pi,\pi]$, because the cosine is even.
+All solutions are $\theta=\pm\tfrac{5\pi}{6}+2k\pi$.
+\item $\sin\tfrac{5\pi}{6}=\tfrac12$ and $\arcsin\tfrac12=\tfrac{\pi}{6}$, because $\arcsin$ only returns angles in $[-\tfrac{\pi}{2},\tfrac{\pi}{2}]$.
+Similarly, $\cos(-\tfrac{\pi}{3})=\tfrac12$ and $\arccos\tfrac12=\tfrac{\pi}{3}\in[0,\pi]$.
+In both cases the original angle lies outside the range of the inverse function.
+\item $\tfrac{\pi}{6},\ \tfrac{5\pi}{6},\ \tfrac{13\pi}{6},\ \tfrac{17\pi}{6}$.
+\item Counterexample: $\theta=\tfrac{5\pi}{6}$ solves $\sin\theta=\tfrac12$, but $\tfrac{5\pi}{6}-\arcsin\tfrac12=\tfrac{2\pi}{3}$ is not a multiple of $2\pi$.
+The correct statement is
+\[\sin\theta=a\iff\theta=\arcsin a+2k\pi\quad\text{or}\quad\theta=\pi-\arcsin a+2k\pi,\qquad k\in\Z.\]
+\end{enumerate}
+\begin{pitfall}
+Forgetting the second family $\pi-\arcsin a$ is the most common error with inverse trigonometric functions.
+A sketch of the unit circle shows two points at height $a$ whenever $\abs{a}<1$.
+\end{pitfall}
+\end{solution}
+
+\begin{solution}{CH01-EX05}
+\begin{enumerate}
+\item $c^2=25+64-2\cdot5\cdot8\cdot\tfrac12=49$, so $c=7$.
+Then $\cos\beta=\dfrac{a^2+c^2-b^2}{2ac}=\dfrac{25+49-64}{70}=\dfrac17$, which gives $\beta\approx81.79^\circ$ and $\alpha=180^\circ-60^\circ-\beta\approx38.21^\circ$.
+As a check with the law of sines: $\sin\alpha=\tfrac{5\sin60^\circ}{7}=\tfrac{5\sqrt3}{14}\approx0.6186$ gives $38.21^\circ$.
+\item The largest angle is opposite the longest side: $\cos\gamma=\dfrac{9+25-49}{2\cdot3\cdot5}=-\dfrac12$, so $\gamma=\tfrac{2\pi}{3}=120^\circ$.
+\item The law of cosines for $\alpha$ gives $a^2=b^2+c^2-2bc\cos\alpha$, that is,
+\[ 49=100+c^2-10\sqrt3\,c \iff c^2-10\sqrt3\,c+51=0. \]
+The discriminant is $300-204=96>0$, so $c=5\sqrt3\pm2\sqrt6$, approximately $13.56$ and $3.76$.
+Both roots are positive, so there are exactly \textbf{two} triangles.
+In terms of angles: $\sin\beta=\tfrac{10\sin30^\circ}{7}=\tfrac57$ gives $\beta\approx45.58^\circ$ or $134.42^\circ$, and both satisfy $\alpha+\beta<180^\circ$.
+\end{enumerate}
+\begin{altmethod}
+In (c) the quadratic in $c$ explains the ambiguity directly: two positive roots give two triangles, one positive root gives one, and none gives no triangle.
+This algebraic test is often more reliable than reasoning about angles from the law of sines.
+\end{altmethod}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\begin{solution}{CH01-CON01}
+\begin{enumerate}
+\item A function assigns exactly \emph{one} output to each input.
+Since $\sin0=\sin\pi=0$, a function $g$ with $g(\sin\theta)=\theta$ for all $\theta$ would need $g(0)=0$ and $g(0)=\pi$ at the same time, which is impossible.
+\item $\sin$ must be \emph{injective} on $I$ (no value taken twice) and must take \emph{every} value in $[-1,1]$ on $I$.
+The interval $[-\tfrac{\pi}{2},\tfrac{\pi}{2}]$ is a convenient choice: $\sin$ is increasing there and runs from $-1$ to $1$.
+\item The angle between vectors lies in $[0,\pi]$, which is exactly the range of $\arccos$.
+Moreover, $\cos$ is injective on $[0,\pi]$, so the cosine of such an angle determines the angle uniquely.
+This is why ILA defines $\angl{u}{v}=\arccos\frac{\vc u\cdot\vc v}{\norm{\vc u}\norm{\vc v}}$ (ILA Def.~3.5).
+The sine could not distinguish $\theta$ from $\pi-\theta$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH01-CON02}
+\begin{enumerate}
+\item The term $2ab\cos\gamma$ is positive, zero or negative exactly when $\gamma$ is acute, right or obtuse.
+Hence $c^2<a^2+b^2$, $c^2=a^2+b^2$ or $c^2>a^2+b^2$, respectively.
+Geometrically, closing the angle between the sides $a$ and $b$ brings their far ends together and shortens $c$; opening it pushes them apart.
+\item $\gamma=0$ gives $c^2=(a-b)^2$, that is, $c=\abs{a-b}$: the two sides lie on top of each other.
+$\gamma=\pi$ gives $c=a+b$: the sides point in opposite directions along a line.
+Both are ``flat'' triangles.
+\item For $\gamma\in[0,\pi]$, $\cos\gamma$ decreases from $1$ to $-1$.
+So $c^2$ increases from $(a-b)^2$ to $(a+b)^2$, and therefore $\abs{a-b}\le c\le a+b$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH01-CON03}
+\begin{enumerate}
+\item First, $c$ must satisfy $c<a+b=7$ and $c>\abs{a-b}=1$; that test happens to pass.
+Second, $\gamma=60^\circ$ is acute, so by CH01-CON02(a) we need $c^2<a^2+b^2=25$, i.e.\ $c<5$.
+But $6.92^2\approx47.9>25$, which is impossible.
+\item The calculator evaluated $\cos(60\text{ rad})\approx-0.952$, so it treated the angle as obtuse.
+The correct value is $c^2=25-24\cdot\tfrac12=13$, so $c=\sqrt{13}\approx3.61$.
+\item For small $\theta$ the arc and the chord almost coincide, so $\sin\theta\approx s/r$.
+The identity $s/r=\theta$ holds only in radians.
+In degrees, $s/r=\tfrac{\pi}{180}\theta$, so $\sin(\theta^\circ)\approx\tfrac{\pi}{180}\theta$, not $\theta$.
+\end{enumerate}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\begin{solution}{CH01-PROOF01}
+\begin{enumerate}
+\item With $\cos\theta=a/c$ and $\sin\theta=b/c$, we get $\cos^2\theta+\sin^2\theta=\dfrac{a^2+b^2}{c^2}=\dfrac{c^2}{c^2}=1$ by Pythagoras.
+\item Divide the unity by $\cos^2\theta\ne0$: $1+\tan^2\theta=\dfrac{1}{\cos^2\theta}$.
+\item The point $(\cos\theta,\sin\theta)$ lies on the circle $x^2+y^2=1$ by definition, so $\cos^2\theta+\sin^2\theta=1$ for every $\theta$.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH01-PROOF02}
+\begin{enumerate}
+\item $C=(0,0)$, $A=(b,0)$ and $B=(a\cos\gamma,a\sin\gamma)$, since $B$ is at distance $a$ from $C$ in the direction making angle $\gamma$ with $\pvec{CA}$.
+\item
+\[ c^2=(a\cos\gamma-b)^2+(a\sin\gamma)^2=a^2(\cos^2\gamma+\sin^2\gamma)-2ab\cos\gamma+b^2=a^2+b^2-2ab\cos\gamma. \]
+\item No. The unit-circle coordinates $(\cos\gamma,\sin\gamma)$ are valid for every $\gamma\in(0,\pi)$; for obtuse $\gamma$ the point $B$ simply has a negative $x$-coordinate.
+The proof is uniform in $\gamma$, unlike the classical proof that drops an altitude and must treat the obtuse case separately.
+\end{enumerate}
+\end{solution}
+
+\begin{solution}{CH01-PROOF03}
+\begin{enumerate}
+\item Add $-\abs a\le a\le\abs a$ and $-\abs b\le b\le\abs b$ to get $-(\abs a+\abs b)\le a+b\le\abs a+\abs b$.
+For $s\ge0$, the inequality $-s\le t\le s$ is equivalent to $\abs t\le s$, so $\abs{a+b}\le\abs a+\abs b$.
+\item Equality holds iff $a$ and $b$ do not have opposite signs, i.e.\ iff $ab\ge0$.
+If $ab\ge0$, both numbers are $\ge0$ or both are $\le0$, and the absolute values simply add.
+If $ab<0$, the terms cancel partly, so $\abs{a+b}<\abs a+\abs b$.
+\item Apply (a) to $a=(a-b)+b$: $\abs a\le\abs{a-b}+\abs b$, so $\abs a-\abs b\le\abs{a-b}$.
+Exchanging $a$ and $b$ gives $\abs b-\abs a\le\abs{a-b}$, and together these give $\bigl|\abs a-\abs b\bigr|\le\abs{a-b}$.
+\end{enumerate}
+Only the first step used the fact that $a$ and $b$ are numbers: the bound $-\abs a\le a\le\abs a$.
+For vectors, the Cauchy--Schwarz inequality replaces it (Chapter~3).
+Part (c) carries over word for word.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\begin{solution}{CH01-PY01}
+\textbf{Mathematics.} The law of cosines solved for the angle gives $\cos\alpha=\dfrac{b^2+c^2-a^2}{2bc}$, and cyclically for the other two angles.
+A triangle exists iff each side is shorter than the sum of the other two.
+\textbf{Why clip?} For valid but nearly degenerate triangles, rounding can produce a quotient such as $1.0000000000000002$, and \code{math.acos} then raises a domain error.
+\begin{lstlisting}
+def solve_sss(a, b, c):
+    if min(a, b, c) <= 0:
+        raise ValueError("sides must be positive")
+    if a + b <= c or a + c <= b or b + c <= a:
+        raise ValueError("triangle inequality violated")
+    def angle(opp, s1, s2):
+        cos_val = (s1*s1 + s2*s2 - opp*opp) / (2*s1*s2)
+        return math.acos(max(-1.0, min(1.0, cos_val)))   # clip
+    return angle(a, b, c), angle(b, a, c), angle(c, a, b)
+\end{lstlisting}
+\textbf{Expected output.} \code{solve\_sss(3,4,5)} returns approximately $(0.6435, 0.9273, 1.5708)$, i.e.\ $36.87^\circ$, $53.13^\circ$, $90^\circ$; \code{solve\_sss(3,5,7)[2]} is $2.0944=2\pi/3$.
+\end{solution}
+
+\begin{solution}{CH01-PY02}
+\textbf{Mathematics.} $\arctan(y/x)$ only sees the ratio $y/x$, so the points $(x,y)$ and $(-x,-y)$ give the same value.
+Its range is $(-\tfrac{\pi}{2},\tfrac{\pi}{2})$, which covers only the right half-plane.
+For $x<0$, add $\pi$ (upper half, $y\ge0$) or subtract $\pi$ (lower half) to move to the correct half-plane.
+For $x=0$ the angle is $\pm\tfrac{\pi}{2}$.
+\begin{lstlisting}
+def my_atan2(y, x):
+    if x > 0:
+        return math.atan(y / x)
+    if x < 0:
+        return math.atan(y / x) + (math.pi if y >= 0 else -math.pi)
+    if y > 0:
+        return math.pi / 2
+    if y < 0:
+        return -math.pi / 2
+    return 0.0
+\end{lstlisting}
+The branch \code{y >= 0} sends the negative $x$-axis to $+\pi$, which matches the range $(-\pi,\pi]$ and \code{math.atan2(0.0,-1.0)}.
+\end{solution}
+
+\begin{solution}{CH01-PY03}
+\textbf{Why the naive formula fails.} For small $d$, the number $1-d^2/2$ is stored with an absolute error of about $\varepsilon\approx1.1\times10^{-16}$.
+Near $1$, $\arccos$ is extremely sensitive: since $\arccos(1-x)\approx\sqrt{2x}$, an absolute error $\delta$ in $x$ causes an error of about $\delta/\sqrt{2x}$ in the angle.
+The relative error therefore grows like $\varepsilon/d^2$.
+Once $d^2/2<\varepsilon/2$, the expression $1-d^2/2$ rounds to exactly $1$ and $\arccos(1)=0$.
+The stable formula $2\arcsin(d/2)$ never forms the difference $1-(\text{something tiny})$.
+\begin{lstlisting}
+def apex_angle_naive(d):
+    return math.acos(1 - d*d/2)
+
+def apex_angle_stable(d):
+    return 2 * math.asin(d / 2)
+\end{lstlisting}
+\textbf{Expected output} (relative error of the naive formula; the stable one is at rounding level throughout):
+\begin{center}\small
+\begin{tabular}{@{}lccccccccc@{}}\toprule
+$d$ & $10^{-1}$&$10^{-2}$&$10^{-3}$&$10^{-4}$&$10^{-5}$&$10^{-6}$&$10^{-7}$&$10^{-8}$&$10^{-9}$\\\midrule
+naive & $3\!\times\!10^{-15}$ & $6\!\times\!10^{-14}$ & $4\!\times\!10^{-11}$ & $3\!\times\!10^{-9}$ & $4\!\times\!10^{-8}$ & $4\!\times\!10^{-5}$ & $4\!\times\!10^{-4}$ & $1$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+The exact digits depend on rounding, but the trend does not: the error is about $\varepsilon/d^2$, and the result is $0$ (relative error $1$) for $d\le10^{-8}$.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\begin{solution}{CH01-APP01}
+\begin{enumerate}
+\item The triangle has sides $l_1$, $l_2$ and $r$. The angle opposite $r$ is the interior elbow angle $\pi-\abs{\theta_2}$, so
+\[ r^2=l_1^2+l_2^2-2l_1l_2\cos(\pi-\theta_2)=l_1^2+l_2^2+2l_1l_2\cos\theta_2, \]
+which rearranges to the stated formula.
+Here $r^2=0.36+0.04=0.40$, so $\cos\theta_2=\frac{0.40-0.25-0.09}{0.30}=0.2$ and $\theta_2=\pm\arccos0.2=\pm78.46^\circ$.
+\item $\cos\psi=\dfrac{l_1^2+r^2-l_2^2}{2l_1r}=\dfrac{0.56}{2\cdot0.5\cdot0.6325}=0.8854$, so $\psi=27.69^\circ$.
+The polar angle is $\varphi=\arctan(0.2/0.6)=18.43^\circ$.
+For the elbow bent counter-clockwise ($\theta_2>0$), the first link lies \emph{below} the line to the target: $\theta_1=\varphi-\psi=-9.26^\circ$.
+For $\theta_2<0$: $\theta_1=\varphi+\psi=46.13^\circ$.
+The two solutions are $(\theta_1,\theta_2)=(-9.26^\circ,78.46^\circ)$ and $(46.13^\circ,-78.46^\circ)$.
+\item A solution exists iff $\abs{\cos\theta_2}\le1$, which is equivalent to $l_1-l_2\le r\le l_1+l_2$, i.e.\ $0.2\le r\le0.8$.
+The point $(0.1,0.1)$ has $r\approx0.141<0.2$, so it is \textbf{not} reachable: it is too close to the shoulder.
+\item For $(\theta_1,\theta_2)=(-9.26^\circ,78.46^\circ)$: $\theta_1+\theta_2=69.20^\circ$, and
+$x=0.5\cos(-9.26^\circ)+0.3\cos69.20^\circ=0.4935+0.1065=0.600$,
+$y=0.5\sin(-9.26^\circ)+0.3\sin69.20^\circ=-0.0805+0.2805=0.200$.
+\end{enumerate}
+\begin{pitfall}
+Mixing up the interior elbow angle with the joint angle $\theta_2$ flips the sign of the cosine term.
+Check your formula with the arm fully stretched: $\theta_2=0$ must give $r=l_1+l_2$.
+\end{pitfall}
+\end{solution}
+
+\begin{solution}{CH01-APP02}
+\begin{enumerate}
+\item The angle at $P$ is $180^\circ-62^\circ-71^\circ=47^\circ$.
+By the law of sines, $AP=\dfrac{200\sin71^\circ}{\sin47^\circ}\approx\SI{258.6}{m}$ and $BP=\dfrac{200\sin62^\circ}{\sin47^\circ}\approx\SI{241.5}{m}$.
+\item $h=AP\sin62^\circ\approx\SI{228.3}{m}$.
+\item With $63^\circ$, the angle at $P$ becomes $46^\circ$, $AP=200\sin71^\circ/\sin46^\circ\approx262.9$ and $h\approx262.9\sin63^\circ\approx\SI{234.2}{m}$.
+The answer changes by about $\SI{6}{m}$, or $2.6\%$, for a $1^\circ$ error.
+Because $AP\propto1/\sin P$, the result becomes very sensitive when the angle at $P$ is small, i.e.\ when the baseline is short compared with the distance to $P$.
+\end{enumerate}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\begin{solution}{CH01-CHAL01}
+\begin{enumerate}
+\item By CH01-APP01(a), $r^2=l_1^2+l_2^2+2l_1l_2\cos\theta_2$.
+As $\theta_2$ ranges over $(-\pi,\pi]$, $\cos\theta_2$ takes every value in $[-1,1]$, so $r$ takes every value in $[l_1-l_2,l_1+l_2]$ and no other.
+Rotating the whole arm with $\theta_1$ sweeps each attainable distance $r$ around a full circle.
+Hence the workspace is the closed annulus.
+\item For $r$ strictly between the bounds, $\cos\theta_2\in(-1,1)$ gives two values $\pm\theta_2\ne0,\pi$.
+For each of them, the triangle with sides $l_1,l_2,r$ determines $\psi\in(0,\pi)$, and $\theta_1=\varphi\mp\psi$ is unique modulo $2\pi$.
+So there are two solutions (elbow up and elbow down).
+On the outer circle, $\cos\theta_2=1$, so $\theta_2=0$ (arm stretched) and $\theta_1=\varphi$: one solution.
+On the inner circle, $\cos\theta_2=-1$, so $\theta_2=\pi$ (arm folded) and $\theta_1=\varphi$: one solution.
+If $l_1=l_2$ and $r=0$, the folded arm returns to the shoulder for every $\theta_1$: infinitely many solutions.
+Physically, at a boundary the arm cannot move outwards (or inwards), and at the shoulder the polar angle $\varphi$ is undefined.
+\item Reference implementation (\code{solutions/python/chapter\_01}):
+\begin{lstlisting}
+def fk_2r(l1, l2, t1, t2):
+    return (l1*math.cos(t1) + l2*math.cos(t1 + t2),
+            l1*math.sin(t1) + l2*math.sin(t1 + t2))
+
+def ik_2r(l1, l2, x, y, tol=1e-12):
+    r2 = x*x + y*y
+    c2 = (r2 - l1*l1 - l2*l2) / (2*l1*l2)
+    if c2 > 1 + tol or c2 < -1 - tol:
+        return []                                  # unreachable
+    if r2 < tol and abs(l1 - l2) < tol:
+        raise ValueError("infinitely many solutions at the shoulder")
+    c2 = max(-1.0, min(1.0, c2))
+    sols = []
+    for t2 in ([0.0] if c2 >= 1 - tol else [math.pi] if c2 <= -1 + tol
+               else [math.acos(c2), -math.acos(c2)]):
+        t1 = math.atan2(y, x) - math.atan2(l2*math.sin(t2), l1 + l2*math.cos(t2))
+        sols.append((t1, t2))
+    return sols
+\end{lstlisting}
+Here $\theta_1=\varphi-\operatorname{atan2}(l_2\sin\theta_2,\,l_1+l_2\cos\theta_2)$ is the angle formula of CH01-APP01(b) in a form that keeps the sign of $\theta_2$ automatically.
+\item With $0\le\theta_2\le150^\circ$, only the elbow-up branch is available.
+The minimum distance becomes $r_{\min}=\sqrt{l_1^2+l_2^2+2l_1l_2\cos150^\circ}=\sqrt{0.34-0.2598}\approx\SI{0.283}{m}$ instead of $\SI{0.2}{m}$.
+So the region is still an annulus, $0.283\le r\le0.8$, but each interior point now has only \emph{one} admissible configuration.
+The points with $0.2\le r<0.283$ are lost: reaching them would require folding the elbow beyond $150^\circ$.
+\item Near the outer boundary the two solutions $\pm\theta_2$ approach $0$.
+Since $\theta_2=\arccos(\cdot)$ has infinite slope at $1$, a small radial change $\delta r$ of the target produces a change $\abs{\Delta\theta_2}\sim\sqrt{\delta r}$, which is much larger than $\delta r$.
+Equivalently, at full stretch the hand cannot move radially at all, whatever the joint speeds.
+This loss of a direction of motion is a \emph{kinematic singularity}; in Chapter~7 it appears as $\det\mx J=l_1l_2\sin\theta_2=0$.
+\end{enumerate}
+\end{solution}

@@ -1,0 +1,41 @@
+\chapter{Preface}
+
+Linear algebra is easy to learn as a set of procedures and harder to learn as a way of thinking about the world.
+Most engineers first meet it through mechanical tasks: row-reduce this matrix, expand this determinant, find these eigenvalues.
+Years later, in robotics, graphics, control or machine learning, they find that the procedures were the least important part.
+What matters is understanding what a matrix \emph{does}, why a determinant measures volume, and what an eigenvector \emph{means} for a vibrating structure.
+
+This workbook was written for that second encounter.
+It accompanies the online textbook \emph{Immersive Linear Algebra} by Str\"om, \AA{}str\"om and Akenine-M\"oller~\cite{ila}, which is known for its interactive figures.
+The textbook shows you the ideas, and the workbook asks you to work with them: to compute, to explain, to prove, to program and to apply.
+
+\section*{Who this workbook is for}
+The intended reader is an undergraduate engineering student or a practising engineer who has seen linear algebra before, has forgotten much of it, and wants to rebuild it from first principles.
+You need high-school algebra and trigonometry.
+Chapter~1 refreshes both.
+For the programming exercises you need basic Python; Appendix~\ref{app:python} explains how to set up an environment.
+
+\section*{What makes these exercises different}
+Every chapter develops five capabilities:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Computational fluency}: performing the operations accurately.
+  \item \textbf{Conceptual understanding}: explaining what the objects and operations mean.
+  \item \textbf{Mathematical reasoning}: deriving identities and writing proofs.
+  \item \textbf{Geometric intuition}: seeing vectors, maps and subspaces.
+  \item \textbf{Computational implementation}: turning the mathematics into working Python code.
+\end{enumerate}
+The arithmetic is kept deliberately light.
+Where an exercise is hard, it is hard because of an idea, not because of a fraction.
+Many exercises ask you to \emph{predict} before you compute, to find a \emph{counterexample}, or to explain \emph{why} a rule holds.
+The programming exercises almost always ask you to implement a method from scratch before comparing it with NumPy, because writing the algorithm yourself is one of the best ways to understand it.
+
+\section*{Faithfulness to the textbook}
+The research notes in the source repository record, chapter by chapter, which definitions, theorems and examples the textbook contains.
+Each exercise set uses only what is available at that point in the book.
+Exercises that go further are marked \enrichment.
+Exercises that deliberately reach back to earlier chapters are marked \cumulative{Ch.~$n$}.
+In a few places the textbook leaves a proof ``to the reader''; those proofs appear here as exercises, marked \ilaref{left to reader}.
+
+\section*{Acknowledgements}
+The structure and spirit of this workbook owe everything to \emph{Immersive Linear Algebra}.
+Any errors in the exercises or solutions are the workbook's own.

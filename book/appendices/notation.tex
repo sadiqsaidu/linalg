@@ -1,0 +1,52 @@
+\chapter{Notation and Reference}\label{app:notation}
+
+The notation follows \emph{Immersive Linear Algebra} (ILA) wherever possible.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning \\\midrule
+$k, s, t, \lambda$ & scalars (real numbers unless stated otherwise)\\
+$A, B, P, S$ & points (capital italics)\\
+$\vc{u}, \vc{v}, \pvec{AB}$ & vectors; $\pvec{AB}$ is the vector from $A$ to $B$\\
+$(u_1,u_2,u_3)$ & a column vector written compactly (commas)\\
+$(u_1\ u_2\ u_3) = \vc{u}\T$ & a row vector (no commas)\\
+$\norm{\vc{v}}$ & length (norm) of $\vc{v}$\\
+$\angl{u}{v}$ & the smallest angle between $\vc{u}$ and $\vc{v}$, in $[0,\pi]$\\
+$\vc{u}\perp\vc{v}$, $\vc{u}\parallel\vc{v}$ & orthogonal, parallel\\
+$\vc{u}\cdot\vc{v}$ & dot (scalar) product\\
+$\proj{\vc{v}}{\vc{u}}$ & orthogonal projection of $\vc{u}$ onto $\vc{v}$\\
+$\vc{u}\times\vc{v}$ & vector (cross) product\\
+$\mx{A} = [a_{ij}]$ & matrix with entries $a_{ij}$ (row $i$, column $j$)\\
+$\vc{a}_{,j}$, $\vc{a}_{i,}\T$ & column $j$ and row $i$ of $\mx{A}$\\
+$\mx{I}$, $\mx{O}$ & identity matrix, zero matrix\\
+$\mx{A}\T$, $\mx{A}\inv$ & transpose, inverse\\
+$\det\mx{A}$, $\abs{\mx{A}}$ & determinant\\
+$D_{ij}$ & minor: determinant after deleting row $i$ and column $j$\\
+$\adj\mx{A}$ & the adjoint (adjugate) matrix, $(\adj\mx{A})_{ij} = (-1)^{i+j}D_{ji}$\\
+$\sigma(p)$ & signature of a permutation $p$\\
+$\rank\mx{A}$, $\nullity\mx{A}$ & rank and nullity\\
+$\vc{x}_\mathrm{p}$, $\vc{x}_\mathrm{h}$ & particular and homogeneous solutions\\
+$F: N\to M$, $V_F$ & a mapping with domain $N$, codomain $M$ and range $V_F$\\
+$p_{\mx{A}}(\lambda) = \det(\lambda\mx{I}-\mx{A})$ & characteristic polynomial\\
+$\tr\mx{A}$ & trace (sum of the diagonal entries)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{A note on the word ``adjoint''}
+ILA calls $\adj\mx{A}$ the \emph{adjoint} matrix.
+Many modern texts call it the \emph{adjugate} or \emph{classical adjoint}, and reserve ``adjoint'' for the (conjugate) transpose.
+This workbook follows ILA and mentions the alternative name where it helps.
+
+\section*{Frequently used results}
+\begin{itemize}
+  \item $\vc{u}\cdot\vc{v} = \norm{\vc u}\norm{\vc v}\cos\angl{u}{v} = \sum_i u_iv_i$ (orthonormal basis).
+  \item $\proj{\vc v}{\vc u} = \dfrac{\vc u\cdot\vc v}{\norm{\vc v}^2}\vc v$.
+  \item $\norm{\vc u\times\vc v} = \norm{\vc u}\norm{\vc v}\sin\angl{u}{v}$; $(\vc u\times\vc v)\cdot\vc w$ is a signed volume.
+  \item $\vc u\times(\vc v\times\vc w) = (\vc u\cdot\vc w)\vc v - (\vc u\cdot\vc v)\vc w$.
+  \item $(\mx{AB})\T = \mx B\T\mx A\T$, $(\mx{AB})\inv = \mx B\inv\mx A\inv$, $\det(\mx{AB}) = \det\mx A\det\mx B$.
+  \item $\rank\mx A + \nullity\mx A = n$ (the number of columns).
+  \item $\det\mx A = \prod\lambda_i$, $\tr\mx A = \sum\lambda_i$.
+\end{itemize}

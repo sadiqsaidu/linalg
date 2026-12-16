@@ -1,0 +1,42 @@
+\chapter{Python Setup and Conventions}\label{app:python}
+
+\section{Installing an environment}
+The exercises need Python~3.10 or later and the packages listed in \texttt{python/requirements.txt}: NumPy, SciPy, Matplotlib, pytest and Jupyter.
+A virtual environment keeps them separate from the rest of your system:
+\begin{lstlisting}[language=bash]
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r python/requirements.txt
+\end{lstlisting}
+
+\section{Working on an exercise}
+\begin{enumerate}[label=\arabic*.]
+  \item Open \texttt{python/chapter\_nn/chNN\_exercises.py} and find the function named in the exercise (the docstring quotes the exercise identifier).
+  \item Replace the \texttt{raise NotImplementedError} with your implementation. Respect the stated constraints: ``from scratch'' means no NumPy linear-algebra routines (\texttt{numpy.linalg}, \texttt{numpy.cross}, \texttt{numpy.dot}, \texttt{@} on arrays, \dots) unless the exercise allows them.
+  \item Run the tests:
+\begin{lstlisting}[language=bash]
+pytest python/chapter_03 -q
+pytest python/chapter_03 -q -k py02     # only tests for CH03-PY02
+\end{lstlisting}
+  \item Use the notebook \texttt{chNN\_explore.ipynb} for plots and experiments.
+\end{enumerate}
+To run the same tests against the reference implementations (for instructors):
+\begin{lstlisting}[language=bash]
+LA_IMPL=solutions pytest python -q
+\end{lstlisting}
+
+\section{Conventions}
+\begin{itemize}
+  \item Vectors are 1-D NumPy arrays or plain Python lists or tuples; matrices are 2-D arrays or lists of rows. Each docstring says which.
+  \item Floating-point comparisons use a tolerance, typically $10^{-9}$ relative or absolute. Never compare floats with \texttt{==}.
+  \item Random experiments use \texttt{numpy.random.default\_rng(seed)} with the seed given in the exercise, so that results are reproducible.
+  \item Plots use Matplotlib. Call \texttt{ax.set\_aspect("equal")} for geometric figures; without it, angles look wrong.
+\end{itemize}
+
+\section{Useful references}
+\begin{itemize}
+  \item The NumPy documentation, \url{https://numpy.org/doc/}; for the \texttt{numpy.linalg} module see also~\cite{numpy}.
+  \item For numerical aspects (pivoting, conditioning, stability), Trefethen and Bau~\cite{trefethen} and Higham~\cite{higham}.
+  \item For applications, Boyd and Vandenberghe~\cite{boyd} (data and least squares), Lynch and Park~\cite{lynch} (robotics), Akenine-M\"oller et al.~\cite{rtr} (real-time graphics) and Hartley and Zisserman~\cite{hartley} (multiple-view geometry).
+  \item For a more abstract follow-up course, Axler~\cite{axler}; for a classic engineering-oriented text, Strang~\cite{strang}.
+\end{itemize}

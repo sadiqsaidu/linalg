@@ -1,0 +1,252 @@
+\chapter{Introduction: Notation and Trigonometry}\label{ch:01}
+
+\begin{chapteroverview}
+\textbf{Textbook coverage.} ILA Chapter~1: \S1.1 \emph{Brief Note on Notation} (real numbers, scalars, sets, intervals, summation, absolute value) and \S1.2 \emph{Some Trigonometry} (right-triangle ratios, the trigonometric unity, the laws of cosines and sines, inverse trigonometric functions).
+
+\textbf{Learning objectives.} After this chapter you should be able to
+\begin{itemize}
+  \item read and write the set, interval, summation and absolute-value notation used throughout the book;
+  \item solve right and general triangles with the laws of sines and cosines, including the ambiguous case;
+  \item find \emph{all} solutions of $\sin\theta=a$ and $\cos\theta=a$, and explain why $\arcsin$ and $\arccos$ have restricted ranges;
+  \item implement robust triangle computations in floating-point arithmetic.
+\end{itemize}
+
+\textbf{Prerequisites.} High-school algebra and trigonometry.
+
+\textbf{Why it matters.} The law of cosines returns in Chapter~3 as a consequence of the dot product, $\arccos$ defines the angle between vectors, and right-triangle trigonometry gives rotation matrices (Chapter~6). The two-link robot arm introduced here returns in Chapters~6, 7 and~8.
+\end{chapteroverview}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (0,0) -- (4,0) -- (4,3) -- cycle;
+  \draw (3.7,0) -- (3.7,0.3) -- (4,0.3);
+  \draw (0.9,0) arc (0:36.87:0.9); \node at (1.2,0.32) {$\theta$};
+  \node[below] at (2,0) {$a$}; \node[right] at (4,1.5) {$b$}; \node[above left] at (2,1.5) {$c$};
+  \begin{scope}[xshift=6.5cm]
+    \coordinate (C) at (0,0); \coordinate (A) at (5,0); \coordinate (B) at (1.6,2.8);
+    \draw[thick] (C) -- (A) -- (B) -- cycle;
+    \node[below left] at (C) {$C$}; \node[below right] at (A) {$A$}; \node[above] at (B) {$B$};
+    \node[below] at (2.5,0) {$b$}; \node[left] at (0.8,1.4) {$a$}; \node[above right] at (3.3,1.4) {$c$};
+    \pic[draw,"$\gamma$",angle radius=0.55cm,angle eccentricity=1.45] {angle=A--C--B};
+    \pic[draw,"$\alpha$",angle radius=0.55cm,angle eccentricity=1.5] {angle=B--A--C};
+    \pic[draw,"$\beta$",angle radius=0.45cm,angle eccentricity=1.5] {angle=C--B--A};
+  \end{scope}
+\end{tikzpicture}
+\caption{Notation for right triangles (left) and general triangles (right). As in ILA, the side $a$ is opposite the angle $\alpha$, and so on.}
+\label{fig:ch01-triangles}
+\end{figure}
+
+% =====================================================================
+\sectionA
+
+\begin{exfound}{CH01-EX01}{1}{Reading the notation}
+\begin{enumerate}
+  \item Decide whether each statement is true or false, and read it aloud in words:
+  \[ 3\in\{1,2,4\}, \qquad -1\in[-1,2), \qquad 2\in[-1,2), \qquad \pi\in\R. \]
+  \item Write each set in interval notation: $\{x\in\R : -3 < x \le 5\}$ and $\{x\in\R : \abs{x}<2\}$.
+  \item Evaluate $\sum_{i=1}^{4} i^2$ and $\sum_{k=1}^{3}(2k-1)$. Then write $1+4+9+\dots+100$ with summation notation.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH01-EX02}{1}{Absolute value as distance}
+The number $\abs{x-a}$ is the distance between $x$ and $a$ on the real line. Use this interpretation, and sketch the real line, in each part.
+\begin{enumerate}
+  \item Solve $\abs{x-3}\le 2$ and write the solution set as an interval.
+  \item Solve $\abs{2x+1}=\abs{x-4}$ and check your answers.
+  \item Solve $\abs{x+1}>\abs{x-2}$ without squaring. Describe the solution set in words.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH01-EX03}{1}{Right triangles and exact values}
+\begin{enumerate}
+  \item In \cref{fig:ch01-triangles} (left), $a=5$ and $b=12$. Find $c$, $\cos\theta$, $\sin\theta$ and $\tan\theta$.
+  \item Given $\sin\theta=\tfrac35$ with $\theta\in(\tfrac{\pi}{2},\pi)$, find $\cos\theta$ and $\tan\theta$. Why can a right triangle not be used directly here, and what replaces it?
+  \item Give exact values of $\sin\frac{\pi}{3}$, $\cos\frac{\pi}{4}$ and $\tan\frac{\pi}{6}$, and justify each with a sketch of a suitable triangle.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH01-EX04}{2}{All solutions of a trigonometric equation}
+\begin{enumerate}
+  \item Find \emph{all} real solutions of $\sin\theta=\tfrac12$.
+  \item Find all real solutions of $\cos\theta=-\tfrac{\sqrt3}{2}$.
+  \item Evaluate $\arcsin\bigl(\sin\frac{5\pi}{6}\bigr)$ and $\arccos\bigl(\cos(-\frac{\pi}{3})\bigr)$. Explain why neither equals the angle you started with.
+  \item List the solutions of $\sin\theta=\tfrac12$ in the interval $[0,4\pi)$.
+  \item A classmate writes ``all solutions of $\sin\theta=a$ are $\theta=\arcsin a+2k\pi$, $k\in\Z$''. Give a counterexample, and correct the statement.
+\end{enumerate}
+\end{exfound}
+
+\begin{exfound}{CH01-EX05}{2}{Solving triangles}
+Use the notation of \cref{fig:ch01-triangles} (right).
+\begin{enumerate}
+  \item (SAS) $a=5$, $b=8$, $\gamma=60^\circ$. Find $c$, $\alpha$ and $\beta$.
+  \item (SSS) The sides are $3$, $5$ and $7$. Find the largest angle exactly.
+  \item (SSA, the ambiguous case) $a=7$, $b=10$, $\alpha=30^\circ$. Show that there are exactly two triangles with these data, and find the third side $c$ of each \emph{exactly}.
+\end{enumerate}
+\hint{In (c), apply the law of cosines to the angle $\alpha$; this gives a quadratic equation in $c$.}
+\end{exfound}
+
+% =====================================================================
+\sectionB
+
+\begin{exconcept}{CH01-CON01}{1}{Why must arcsin have a restricted range?}
+\begin{enumerate}
+  \item Sketch $y=\sin\theta$ on $[-2\pi,2\pi]$. Explain, using the definition of a function, why there is no function $g$ with $g(\sin\theta)=\theta$ for \emph{all} real $\theta$.
+  \item ILA chooses $\arcsin a\in[-\tfrac{\pi}{2},\tfrac{\pi}{2}]$ and $\arccos a\in[0,\pi]$. What two properties must an interval $I$ have for $\sin$ restricted to $I$ to be invertible onto $[-1,1]$?
+  \item In Chapter~3 the angle between two vectors is defined to lie in $[0,\pi]$. Which of the two inverse functions is therefore the natural one for measuring angles between vectors, and why?
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH01-CON02}{2}{The law of cosines as ``corrected Pythagoras''}
+Write the law of cosines as $c^2=(a^2+b^2)-2ab\cos\gamma$.
+\begin{enumerate}
+  \item \emph{Predict before you compute:} for an acute, a right and an obtuse angle $\gamma$, is $c^2$ smaller than, equal to or larger than $a^2+b^2$? Explain the sign of the correction term geometrically.
+  \item What does the formula give for $\gamma=0$ and for $\gamma=\pi$? Draw the degenerate ``triangles'' and interpret the results.
+  \item Use (b) to argue that $\abs{a-b}\le c\le a+b$ for every triangle. (This is a first look at the triangle inequality of Chapter~3.)
+\end{enumerate}
+\end{exconcept}
+
+\begin{exconcept}{CH01-CON03}{2}{Radians, degrees and a calculator bug}
+A student wants the third side of a triangle with $a=3$, $b=4$ and $\gamma=60^\circ$. With the calculator in radian mode they type \texttt{9+16-2*3*4*cos(60)} and get $c\approx 6.92$.
+\begin{enumerate}
+  \item Without finding the correct value, give two geometric reasons why $c\approx6.92$ must be wrong. Use (a) and (c) of CH01-CON02.
+  \item What did the calculator actually compute? Find the correct $c$.
+  \item The arc length of a circle of radius $r$ subtended by an angle $\theta$ is $s=r\theta$ \emph{only} if $\theta$ is measured in radians. Use this to explain why $\sin\theta\approx\theta$ for small $\theta$ holds in radians but not in degrees.
+\end{enumerate}
+\end{exconcept}
+
+% =====================================================================
+\sectionC
+
+\begin{exproof}{CH01-PROOF01}{1}{The trigonometric unity}
+\begin{enumerate}
+  \item For $0<\theta<\tfrac{\pi}{2}$, prove $\cos^2\theta+\sin^2\theta=1$ using the right-triangle definitions and the Pythagorean theorem.
+  \item Deduce $1+\tan^2\theta=\dfrac{1}{\cos^2\theta}$ wherever $\cos\theta\ne0$.
+  \item The unit-circle definition $(\cos\theta,\sin\theta)=$ the point at angle $\theta$ on the circle $x^2+y^2=1$ extends both functions to all real $\theta$. Explain in one sentence why the unity then holds for every $\theta$.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH01-PROOF02}{2}{The law of cosines from coordinates}
+ILA states the law of cosines without proof and proves it in Chapter~3 with dot products. Give an independent proof with coordinates.
+Place $C$ at the origin and $A$ on the positive $x$-axis.
+\begin{enumerate}
+  \item Write the coordinates of $A$ and $B$ in terms of $a$, $b$ and $\gamma$.
+  \item Compute $c^2=\abs{AB}^2$ with the distance formula and simplify to $c^2=a^2+b^2-2ab\cos\gamma$.
+  \item Does your proof need $\gamma$ to be acute? Explain.
+\end{enumerate}
+\end{exproof}
+
+\begin{exproof}{CH01-PROOF03}{2}{Triangle inequalities for real numbers}
+\begin{enumerate}
+  \item Prove that $\abs{a+b}\le\abs{a}+\abs{b}$ for all $a,b\in\R$, starting from $-\abs{a}\le a\le\abs{a}$.
+  \item Find a necessary and sufficient condition on $a$ and $b$ for equality.
+  \item Prove the reverse triangle inequality $\bigl|\abs{a}-\abs{b}\bigr|\le\abs{a-b}$.
+\end{enumerate}
+In Chapter~3 you will prove the same three statements for vectors. Note which steps of your proof used the fact that $a$ and $b$ are numbers.
+\end{exproof}
+
+% =====================================================================
+\sectionD
+
+\begin{expython}{CH01-PY01}{1}{A robust SSS triangle solver}
+\begin{pyspec}
+  \item[Mathematical objective] Use the law of cosines to recover all angles of a triangle from its three sides.
+  \item[Programming objective] Implement \code{solve\_sss(a, b, c)} in \code{python/chapter\_01/ch01\_exercises.py} using only the \code{math} module.
+  \item[Input] Three positive floats.
+  \item[Expected output] A tuple \code{(alpha, beta, gamma)} of angles in radians, where \code{alpha} is opposite \code{a}, and so on.
+  \item[Constraints] Raise \code{ValueError} if a side is non-positive or the triangle inequality fails ($a+b\le c$ or a permutation of it). Clip each cosine to $[-1,1]$ before calling \code{math.acos}, and explain in a comment why this is needed.
+  \item[Tests] $(3,4,5)$ gives a right angle opposite $5$; $(1,1,1)$ gives three angles of $\pi/3$; $(3,5,7)$ gives $\gamma=2\pi/3$; $(1,2,3)$ raises \code{ValueError}; for any valid input the angles sum to $\pi$ within $10^{-12}$.
+  \item[Extension] Return the area too, using $\tfrac12ab\sin\gamma$, and compare it with Heron's formula on random triangles.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH01-PY02}{2}{Building \texttt{atan2} from \texttt{atan}}[\enrichment]
+\begin{pyspec}
+  \item[Mathematical objective] Understand why $\arctan(y/x)$ cannot recover the polar angle of $(x,y)$, and how quadrant information fixes this.
+  \item[Programming objective] Implement \code{my\_atan2(y, x)} using \code{math.atan} and case analysis only.
+  \item[Input] Floats \code{y}, \code{x}, not both zero. Return \code{0.0} for $(0,0)$ by convention.
+  \item[Expected output] The angle $\theta\in(-\pi,\pi]$ with $(x,y)=r(\cos\theta,\sin\theta)$ for some $r>0$.
+  \item[Constraints] Do not call \code{math.atan2}. Handle $x=0$ explicitly.
+  \item[Tests] Agreement with \code{math.atan2} to $10^{-12}$ at the 8 points $(\pm1,0),(0,\pm1),(\pm1,\pm1)$ and on a grid of 400 random points (seed 1).
+  \item[Extension] Plot \code{math.atan(y/x)} and \code{my\_atan2(y,x)} around the unit circle and mark the jump discontinuity of each.
+\end{pyspec}
+\end{expython}
+
+\begin{expython}{CH01-PY03}{3}{Catastrophic cancellation in small angles}[\enrichment]
+A thin isosceles triangle has legs of length $1$ and base $d$. Its apex angle is $\theta=\arccos\bigl(1-\tfrac{d^2}{2}\bigr)$ by the law of cosines, and also $\theta=2\arcsin(d/2)$.
+\begin{pyspec}
+  \item[Mathematical objective] See that two mathematically identical formulas can behave very differently in floating point.
+  \item[Programming objective] Implement \code{apex\_angle\_naive(d)} and \code{apex\_angle\_stable(d)}, and a function \code{relative\_errors(ds)} that returns the relative errors of both with respect to a high-precision reference computed with Python's \code{decimal} or \code{fractions} module, or with the series $2\arcsin(d/2)$, which is accurate.
+  \item[Input] \code{ds = [10**-k for k in range(1, 10)]}.
+  \item[Expected output] A table of relative errors. The naive formula should lose roughly half of its significant digits near $d\approx10^{-4}$ and return exactly \code{0.0} once $d^2/2$ falls below the machine epsilon.
+  \item[Constraints] Explain in a docstring \emph{why} subtracting $1-d^2/2$ from $1$ inside $\arccos$ destroys information.
+  \item[Tests] The stable relative error is below $10^{-12}$ for all \code{ds}; the naive function returns \code{0.0} for $d=10^{-9}$.
+  \item[Extension] Use the identity $\arccos(1-x)=2\arcsin\sqrt{x/2}$ to explain the stable formula algebraically.
+\end{pyspec}
+\end{expython}
+
+% =====================================================================
+\sectionE
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,laGrey] (-0.5,0) -- (5,0) node[right] {$x$};
+  \draw[->,laGrey] (0,-0.5) -- (0,3.4) node[above] {$y$};
+  \coordinate (O) at (0,0); \coordinate (E) at (2.6,1.6); \coordinate (P) at (4.2,0.9);
+  \draw[line width=2pt,laBlue] (O) -- (E) node[midway,above left] {$l_1$};
+  \draw[line width=2pt,laOrange] (E) -- (P) node[midway,above right] {$l_2$};
+  \fill (O) circle (2.5pt) (E) circle (2.5pt); \fill[laRed] (P) circle (2.5pt) node[right] {$(x,y)$};
+  \draw[dashed] (O) -- (P);
+  \draw (1,0) arc (0:31.6:1); \node at (1.3,0.32) {$\theta_1$};
+  \draw[dotted] (E) -- ($(O)!1.35!(E)$);
+  \draw ($(E)+(31.6:0.6)$) arc (31.6:-23.6:0.6); \node at ($(E)+(5:0.95)$) {$\theta_2$};
+\end{tikzpicture}
+\caption{A two-link planar arm with joint angles $\theta_1$ (shoulder) and $\theta_2$ (elbow, measured relative to the first link).}
+\label{fig:ch01-arm}
+\end{figure}
+
+\begin{exapp}{CH01-APP01}{2}{Inverse kinematics of a two-link planar arm}
+The arm in \cref{fig:ch01-arm} has link lengths $l_1=\SI{0.50}{m}$ and $l_2=\SI{0.30}{m}$. Its end-effector must reach the point $(x,y)=(0.60,0.20)\,\mathrm{m}$.
+\begin{enumerate}
+  \item Let $r$ be the distance from the shoulder to the target. Use the law of cosines in the triangle formed by the two links and the segment of length $r$ to show that
+  \[ \cos\theta_2=\frac{r^2-l_1^2-l_2^2}{2l_1l_2}, \]
+  and compute both possible values of $\theta_2$ (``elbow down'' and ``elbow up'').
+  \item Let $\psi$ be the angle at the shoulder between the first link and the line to the target. Find $\cos\psi$ with the law of cosines, and hence both solutions for $\theta_1$. The polar angle of the target is $\varphi$, with $\tan\varphi=y/x$.
+  \item For which distances $r$ does a solution exist? Is the point $(0.10,0.10)$ reachable?
+  \item Check one of your solutions by computing the end-effector position $\bigl(l_1\cos\theta_1+l_2\cos(\theta_1+\theta_2),\ l_1\sin\theta_1+l_2\sin(\theta_1+\theta_2)\bigr)$.
+\end{enumerate}
+\end{exapp}
+
+\begin{exapp}{CH01-APP02}{2}{Triangulating a landmark}
+Two surveyors stand at the ends $A$ and $B$ of a straight baseline of length $\SI{200}{m}$. They sight a landmark $P$ on the same side of the baseline and measure the angles $\angle PAB=62^\circ$ and $\angle PBA=71^\circ$.
+\begin{enumerate}
+  \item Find the distances $AP$ and $BP$ with the law of sines.
+  \item Find the perpendicular distance from $P$ to the baseline.
+  \item If the angle at $A$ is mismeasured as $63^\circ$, by how much does the answer to (b) change? What does this suggest about the sensitivity of triangulation when the angle at $P$ is small?
+\end{enumerate}
+\end{exapp}
+
+% =====================================================================
+\sectionF
+
+\begin{exchallenge}{CH01-CHAL01}{3}{The workspace of a two-link arm}
+Consider the arm of \cref{fig:ch01-arm} with general link lengths $l_1\ge l_2>0$.
+\begin{enumerate}
+  \item \textbf{Geometry.} Prove that the set of reachable points (the \emph{workspace}) is the closed annulus $l_1-l_2\le r\le l_1+l_2$, where $r$ is the distance from the shoulder.
+  \item \textbf{Counting solutions.} Show that a point strictly inside the annulus has exactly two inverse-kinematics solutions $(\theta_1,\theta_2)$ with $\theta_2\in(-\pi,\pi]$, that a point on either boundary circle has exactly one, and that when $l_1=l_2$ the shoulder point $r=0$ has infinitely many. Interpret each case physically.
+  \item \textbf{Implementation.} In \code{ch01\_exercises.py}, implement \code{fk\_2r(l1, l2, t1, t2)} and \code{ik\_2r(l1, l2, x, y)}. The second returns a list of $0$, $1$ or $2$ solutions; it may raise \code{ValueError} in the degenerate case $r=0$, $l_1=l_2$. Verify with random reachable targets (seed 7) that $\mathrm{fk}(\mathrm{ik}(x,y))=(x,y)$ to $10^{-9}$.
+  \item \textbf{Joint limits.} Real elbows cannot turn through a full circle. With $l_1=0.5$, $l_2=0.3$ and the elbow limited to $0\le\theta_2\le150^\circ$, sample the joint space and plot the reachable points. Explain the shape of the region you obtain and why part of the annulus is now lost.
+  \item \textbf{Reflection.} Near the outer boundary the two IK solutions merge. What happens to $\theta_1$ and $\theta_2$ under a small change of the target there? This is a first sign of a \emph{singularity}, which you will meet again with determinants in Chapter~7.
+\end{enumerate}
+\end{exchallenge}
+
+% =====================================================================
+\begin{lookingahead}
+\begin{itemize}
+  \item In Chapter~2 the vector from the shoulder to the end-effector will be the \emph{sum} of two link vectors. Inverse kinematics then becomes a question about adding vectors.
+  \item In Chapter~3 the law of cosines will follow from the dot product in three lines, and $\arccos$ will define the angle between vectors in any dimension.
+  \item The angle-sum formulas behind $\cos(\theta_1+\theta_2)$ will give the rotation matrix in Chapter~6, and rotating the elbow will become multiplying matrices.
+  \item The merging IK solutions of CH01-CHAL01 reappear in Chapter~7 as the vanishing of a determinant.
+\end{itemize}
+\end{lookingahead}

@@ -1,0 +1,33 @@
+% =====================================================================
+%  Exercises for Immersive Linear Algebra -- Solutions Manual
+%  Build:  latexmk -pdf solutions_main.tex
+% =====================================================================
+\documentclass[11pt,twoside,openright]{book}
+\input{preamble}
+\newif\ifsolutions \solutionstrue
+\hypersetup{pdftitle={Exercises for Immersive Linear Algebra: Solutions Manual}}
+
+\begin{document}
+\frontmatter
+\input{frontmatter/titlepage_solutions}
+\input{frontmatter/copyright}
+\tableofcontents
+\input{solutions/solutions_intro}
+
+\mainmatter
+\input{solutions/solutions_01}
+\input{solutions/solutions_02}
+\input{solutions/solutions_03}
+\input{solutions/solutions_04}
+\input{solutions/solutions_05}
+\input{solutions/solutions_06}
+\input{solutions/solutions_07}
+\input{solutions/solutions_08}
+\input{solutions/solutions_09}
+\input{solutions/solutions_10}
+
+\backmatter
+\bibliographystyle{plainnat}
+\nocite{*}
+\bibliography{bibliography}
+\end{document}
